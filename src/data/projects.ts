@@ -92,7 +92,7 @@ export const items: Item[] = [
     color: 'write',
     face: 3,
     summary: 'A tutorial that teaches <strong>first-time players</strong> the card game SET one feature at a time, designed around <strong>cognitive load</strong>.',
-    role: 'Ideation lead, beginner flow, Figma prototype',
+    role: 'Team lead, ideation, beginner flow, Figma prototype',
     tags: ['HCI', 'Cognitive load', 'Prototyping'],
     cover: '/images/set/one-feature.webp',
     stats: [['Beginner screens', '5'], ['Cognitive loads', '3'], ['Team', '4']],
