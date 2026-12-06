@@ -17,11 +17,11 @@ const rounds = [
   tagline="Reorganizing the WashU Nursery School website so parents find answers on the first try, guided by <strong>information scent</strong> and three rounds of <strong>user testing</strong>."
   hero={img('home-after')}
   heroAlt="The redesigned Nursery School home page: a reorganized nav bar and the school philosophy in a card over the hero photo, above a Visit Our School call to action"
-  overview={[['Role', 'Summer Camp redesign, nav labels, front-end code'], ['Context', 'Human-centered design course · team of 4'], ['Methods', 'Affinity diagram, information foraging tests'], ['Tools', 'HTML, CSS, VS Code']]}
+  overview={[['Role', 'Consensus builder, About + Summer Camp pages, front-end code'], ['Context', 'Human-centered design course · team of 4'], ['Methods', 'Affinity diagram, information foraging tests'], ['Tools', 'HTML, CSS, VS Code']]}
 >
   <WhatIDid heading="Reorganize, test, recode, repeat." items={[
     ['Mapped the content', 'Helped break the site into topics with an <strong>affinity diagram</strong> and regroup it around what parents need.'],
-    ['Owned Summer Camp', 'Redesigned the <strong>Summer Camp page</strong> and its path, plus nav relabels like Staff to <strong>Meet Us</strong>.'],
+    ['Owned two pages', 'Redesigned the <strong>About</strong> and <strong>Summer Camp</strong> pages, plus nav relabels like Staff to <strong>Meet Us</strong>.'],
     ['Coded it', 'Built the changes in <strong>HTML and CSS</strong> in VS Code, then tested and iterated each round.'],
   ]} />
 
@@ -72,6 +72,14 @@ const rounds = [
   </section>
 
   <section class="chapter">
+    <h2>My focus: About</h2>
+    <p class="lead">One place to understand the school.</p>
+    <p>About became the home for general school information: <strong>history and mission</strong>, community, research and teacher training, and the campus. Parent survey quotes moved here from the home, tuition and classroom pages, where they got in the way of what users came for.</p>
+    <p>A row of <strong>quick links</strong> under the intro points to Tuition, Meet Us, the Parent Handbook and Hours of Operation, so parents can jump to related pages without going back to the nav.</p>
+    <figure class="band"><img class="tall" src={img('about-after')} alt="The redesigned About page: Our History and Mission beside a photo of two children, quick links to Tuition, Meet Us, Parent Handbook and Hours of Operation, Research and Teacher Training, Our Campus, and parent survey quotes" loading="lazy" /></figure>
+  </section>
+
+  <section class="chapter">
     <h2>Before and after</h2>
     <p class="lead">Labels with stronger scent.</p>
     <h3>Navigation</h3>
@@ -98,6 +106,7 @@ const rounds = [
     <h2>Challenges</h2>
     <p class="lead">Agreeing on what belongs where.</p>
     <p>With four people sorting the same content, the hardest part was <strong>reaching consensus</strong> on which cluster each topic belonged in.</p>
+    <p>I became the <strong>consensus builder</strong>. I kept the group moving through disagreements and got us to the finish line with a redesign we were proud of.</p>
   </section>
 
   <section class="chapter">
@@ -127,6 +136,7 @@ const rounds = [
   .ba img { width: 100%; max-height: 560px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 12px; }
   .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; }
   .tag.b { background: #8a8a8a; } .tag.a { background: #a51417; }
+  .tall { max-height: 900px; object-fit: cover; object-position: top; border: 1px solid var(--line); }
   .decide { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
   .decide li { padding-left: 16px; border-left: 3px solid var(--line); color: var(--ink-2); line-height: 1.55; }
   .decide b { color: var(--ink); }

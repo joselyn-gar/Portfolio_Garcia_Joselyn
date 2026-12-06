@@ -108,7 +108,7 @@ export const items: Item[] = [
     color: 'design',
     face: 4,
     summary: 'Reorganizing the WashU Nursery School website with an <strong>affinity diagram</strong> and three rounds of <strong>user testing</strong>.',
-    role: 'Summer Camp redesign, nav labels, front-end code',
+    role: 'Consensus builder, About + Summer Camp pages, front-end code',
     tags: ['HCI', 'Information architecture', 'User testing'],
     cover: '/images/nursery/home-after.webp',
     stats: [['Testing rounds', '3'], ['Help task', '0 → 2 of 3'], ['Team', '4']],
