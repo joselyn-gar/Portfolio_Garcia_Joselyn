@@ -136,8 +136,28 @@ const featured = featuredSlugs.map(byslug);
   .s-sum { display: block; color: var(--ink-2); font-size: 1.05rem; line-height: 1.5; }
   .s-go { display: inline-flex; margin-top: 22px; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-weight: 600; font-size: 0.95rem; }
   .dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
-  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background 0.2s, width 0.2s; }
-  .dots i.on { width: 22px; border-radius: 4px; background: var(--ink); }
+  .dots i { position: relative; width: 8px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; transition: width 0.3s var(--ease); }
+  .dots i.on { width: 34px; }
+  .dots i.on::after { content: ''; position: absolute; inset: 0; background: var(--ink); transform-origin: left; animation: dot-fill var(--dur, 5.5s) linear forwards; }
+  .feat.paused .dots i.on::after { animation-play-state: paused; }
+  @keyframes dot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* motion: the active slide comes forward, its text rises in and its cover slowly zooms */
+  .slide { transform: scale(0.94); opacity: 0.5; transition: transform 0.7s var(--ease), opacity 0.7s var(--ease); }
+  .slide.is-active { transform: none; opacity: 1; }
+  .s-txt > * { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+  .slide.is-active .s-txt > * { opacity: 1; transform: none; }
+  .slide.is-active .s-txt > :nth-child(2) { transition-delay: 0.08s; }
+  .slide.is-active .s-txt > :nth-child(3) { transition-delay: 0.16s; }
+  .slide.is-active .s-txt > :nth-child(4) { transition-delay: 0.24s; }
+  .slide.is-active .s-img img { animation: kenburns 9s ease-out forwards; }
+  .slide:hover .s-img img { animation-play-state: paused; }
+  @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .slide .s-txt > * { transform: none !important; opacity: 1 !important; transition: none; }
+    .slide.is-active .s-img img, .dots i.on::after { animation: none; }
+    .dots i.on::after { transform: none; }
+  }
 
   /* statement */
   .statement { width: min(100% - 40px, 1180px); margin: 0 auto; padding: 150px 0 40px; }
@@ -197,16 +217,45 @@ const featured = featuredSlugs.map(byslug);
   if (track && prev && next) {
     const slides = [...track.children] as HTMLElement[];
     const step = () => slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+    const feat = track.closest<HTMLElement>('.feat')!;
+    const DUR = 5500;
+    feat.style.setProperty('--dur', `${DUR}ms`);
+    let cur = -1;
     const sync = () => {
-      const i = Math.round(track.scrollLeft / step());
-      dots.forEach((d, j) => d.classList.toggle('on', j === Math.min(i, dots.length - 1)));
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      const i = atEnd ? slides.length - 1 : Math.round(track.scrollLeft / step());
+      if (i !== cur) {
+        cur = i;
+        slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
+        // restart the dot timer on the new slide
+        dots.forEach((d, j) => { d.classList.remove('on'); if (j === i) { void d.offsetWidth; d.classList.add('on'); } });
+      }
       prev.disabled = track.scrollLeft < 4;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      next.disabled = atEnd;
     };
-    prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
-    next.addEventListener('click', () => track.scrollBy({ left: step() }));
+    const go = (i: number) => track.scrollTo({ left: slides[(i + slides.length) % slides.length].offsetLeft - slides[0].offsetLeft });
+    prev.addEventListener('click', () => { go(cur - 1); restart(); });
+    next.addEventListener('click', () => { go(cur + 1); restart(); });
     track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
     addEventListener('resize', sync);
     sync();
+
+    // autoplay: advances every DUR ms, loops back to the first slide,
+    // pauses on hover, keyboard focus, touch and while off-screen; off for reduced motion
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let timer = 0, hold = false, visible = false;
+    const stop = () => { clearInterval(timer); timer = 0; feat.classList.add('paused'); };
+    const start = () => {
+      if (calm.matches || hold || !visible || timer) return;
+      feat.classList.remove('paused');
+      timer = window.setInterval(() => go(cur + 1), DUR);
+    };
+    function restart() { stop(); start(); }
+    feat.addEventListener('mouseenter', () => { hold = true; stop(); });
+    feat.addEventListener('mouseleave', () => { hold = false; start(); });
+    feat.addEventListener('focusin', () => { hold = true; stop(); });
+    feat.addEventListener('focusout', () => { hold = false; start(); });
+    track.addEventListener('touchstart', () => { hold = true; stop(); }, { passive: true });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }, { threshold: 0.4 }).observe(feat);
   }
 </script>
