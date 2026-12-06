@@ -1,31 +1,34 @@
 ---
-// A card: a bold front, flips on hover/focus/tap to reveal the back.
-interface Props { front: string; kicker?: string; back: string; color?: string; img?: string; fit?: 'cover' | 'contain'; pos?: string; }
-const { front, kicker = 'Hobby', back, color = 'lyft', img, fit = 'cover', pos = 'center' } = Astro.props;
+// A card: a gray tile with a sunset app icon and the name; flips on hover/focus/tap to reveal the back.
+interface Props { front: string; kicker?: string; back: string; color?: string; img?: string; fit?: 'cover' | 'contain'; pos?: string; icon?: string; }
+const { front, back, img, fit = 'cover', pos = 'center', icon = 'M12 5v14M5 12h14' } = Astro.props;
 ---
-<button class="flip" type="button" style={`--c:var(--${color});--t:var(--${color}-tint);--ct:var(--${color}-text)`} aria-label={img ? `${front}: tap to flip` : `${front}: ${back}`} aria-pressed="false" data-flip data-photo={img ? '' : undefined}>
+<button class="flip" type="button" aria-label={img ? `${front}: tap to flip` : `${front}: ${back}`} aria-pressed="false" data-flip data-photo={img ? '' : undefined}>
   <span class="flip-inner" aria-hidden="true">
-    <span class="flip-face front"><span class="k">{kicker}</span><span class="f">{front}</span></span>
+    <span class="flip-face front">
+      <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24"><path d={icon} fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+      <span class="f">{front}</span>
+    </span>
     {img ? <span class:list={["flip-face back photo", { contain: fit === "contain" }]} style={`background-image:url(${img});background-position:${pos}`}></span> : <span class="flip-face back"><span class="k">{front}</span><span class="b">{back}</span></span>}
   </span>
 </button>
 
 <style>
-  .flip { position: relative; display: block; width: 100%; aspect-ratio: 5 / 3.4; border: 0; padding: 0; background: none; perspective: 900px; cursor: pointer; text-align: left; }
+  .flip { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; border: 0; padding: 0; background: none; perspective: 900px; cursor: pointer; text-align: left; }
   .flip-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.7s var(--ease); }
   /* hover, keyboard focus or tap all flip the card, photo cards included */
   @media (hover: hover) { .flip:hover .flip-inner { transform: rotateY(180deg); } }
   .flip:focus-visible .flip-inner, .flip.on .flip-inner { transform: rotateY(180deg); }
-  .flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; border-radius: 18px; border: 1.5px solid color-mix(in srgb, var(--c) 50%, transparent); backface-visibility: hidden; }
-  /* clean card: flat surface, thin border, one accent color on the label */
-  .flip-face { border: 1px solid var(--line); background: var(--white); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); transition: border-color 0.2s; }
-  .flip:hover .flip-face { border-color: var(--ct); }
-  .front { border-top: 3px solid var(--ct); }
-  .back { justify-content: flex-start; overflow: auto; background: var(--paper); transform: rotateY(180deg); }
-  .k { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ct); margin-bottom: 6px; }
-  .f { font-family: var(--serif); font-weight: 650; letter-spacing: -0.015em; font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.1; overflow-wrap: normal; hyphens: none; }
+  .flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 20px; border-radius: 28px; backface-visibility: hidden; }
+  /* front: gray tile like the Home buckets, a sunset app icon, the name at the bottom */
+  .front { background: var(--paper-2); }
+  .ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, var(--sunset-a), var(--sunset-b)); box-shadow: 0 10px 22px rgba(176, 18, 91, 0.25); }
+  .f { margin-top: auto; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.15; overflow-wrap: anywhere; }
+  /* back: clean white card */
+  .back { background: var(--paper); border: 1px solid var(--line); overflow: auto; transform: rotateY(180deg); }
+  .k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sunset-a); margin-bottom: 8px; }
   .b { font-size: 0.92rem; color: var(--ink-2); line-height: 1.45; }
-  .back.photo { padding: 0; background-size: cover; background-position: center; background-repeat: no-repeat; background-color: var(--white); }
+  .back.photo { padding: 0; border: 0; background-size: cover; background-position: center; background-repeat: no-repeat; background-color: var(--paper-2); }
   .back.photo.contain { background-size: contain; }
 </style>
 
