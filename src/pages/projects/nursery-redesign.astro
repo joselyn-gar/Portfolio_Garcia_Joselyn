@@ -74,9 +74,12 @@ const rounds = [
   <section class="chapter">
     <h2>My focus: About</h2>
     <p class="lead">One place to understand the school.</p>
-    <p>About became the home for general school information: <strong>history and mission</strong>, community, research and teacher training, and the campus. Parent survey quotes moved here from the home, tuition and classroom pages, where they got in the way of what users came for.</p>
+    <p>The original page was one long block of text with a stray photo. About became the home for general school information, with <strong>labeled sections</strong> for history and mission, community, research and teacher training, and the campus. Parent survey quotes moved here from the home, tuition and classroom pages, where they got in the way of what users came for.</p>
     <p>A row of <strong>quick links</strong> under the intro points to Tuition, Meet Us, the Parent Handbook and Hours of Operation, so parents can jump to related pages without going back to the nav.</p>
-    <figure class="band"><img class="tall" src={img('about-after')} alt="The redesigned About page: Our History and Mission beside a photo of two children, quick links to Tuition, Meet Us, Parent Handbook and Hours of Operation, Research and Teacher Training, Our Campus, and parent survey quotes" loading="lazy" /></figure>
+    <div class="band ba">
+      <figure><img src={img('about-before')} alt="Before: the About page with a wide photo banner, one long block of text, a small photo floating in the paragraphs and a sidebar of links" loading="lazy" /><figcaption><b class="tag b">Before</b> One long block of text.</figcaption></figure>
+      <figure><img src={img('about-after')} alt="After: the About page with Our History and Mission beside a photo, labeled sections, a row of quick links and parent survey quotes" loading="lazy" /><figcaption><b class="tag a">After</b> Labeled sections and quick links.</figcaption></figure>
+    </div>
   </section>
 
   <section class="chapter">
@@ -136,7 +139,6 @@ const rounds = [
   .ba img { width: 100%; max-height: 560px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 12px; }
   .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; }
   .tag.b { background: #8a8a8a; } .tag.a { background: #a51417; }
-  .tall { max-height: 900px; object-fit: cover; object-position: top; border: 1px solid var(--line); }
   .decide { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
   .decide li { padding-left: 16px; border-left: 3px solid var(--line); color: var(--ink-2); line-height: 1.55; }
   .decide b { color: var(--ink); }
