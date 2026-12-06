@@ -94,7 +94,7 @@ export const items: Item[] = [
     summary: 'A tutorial that teaches <strong>first-time players</strong> the card game SET one feature at a time, designed around <strong>cognitive load</strong>.',
     role: 'Team lead, ideation, beginner flow, Figma prototype',
     tags: ['HCI', 'Cognitive load', 'Prototyping'],
-    cover: '/images/set/fig-complete.webp',
+    cover: '/images/set/cover.webp',
     stats: [['Beginner screens', '5'], ['Cognitive loads', '3'], ['Team', '4']],
   },
   {
@@ -110,7 +110,7 @@ export const items: Item[] = [
     summary: 'Reorganizing the WashU Nursery School website with an <strong>affinity diagram</strong> and three rounds of <strong>user testing</strong>.',
     role: 'Consensus builder, About + Summer Camp pages, front-end code',
     tags: ['HCI', 'Information architecture', 'User testing'],
-    cover: '/images/nursery/home-after.webp',
+    cover: '/images/nursery/cover.webp',
     stats: [['Testing rounds', '3'], ['Help task', '0 → 2 of 3'], ['Team', '4']],
   },
   {
@@ -126,7 +126,7 @@ export const items: Item[] = [
     summary: 'Redesigning a file-permissions dialog for underserved users with <strong>cognitive facets</strong> and <strong>cognitive walkthroughs</strong>.',
     role: 'Facet analysis, walkthroughs, redesign',
     tags: ['HCI', 'Inclusive design', 'Cognitive walkthrough'],
-    cover: '/images/permissions/final.webp',
+    cover: '/images/permissions/cover.webp',
     stats: [['Checkboxes → dropdown', '12 → 1'], ['Iterations', '2'], ['Facets', '4']],
   },
   {

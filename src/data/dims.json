@@ -215,6 +215,10 @@
   1123,
   1971
  ],
+ "/images/nursery/cover.webp": [
+  1600,
+  1100
+ ],
  "/images/nursery/enrich-after.webp": [
   1269,
   1979
@@ -238,6 +242,10 @@
  "/images/nursery/menu-before.webp": [
   1183,
   603
+ ],
+ "/images/permissions/cover.webp": [
+  1600,
+  1100
  ],
  "/images/permissions/final.webp": [
   1913,
@@ -350,6 +358,10 @@
  "/images/releaf/tradeshow.webp": [
   1080,
   1080
+ ],
+ "/images/set/cover.webp": [
+  1600,
+  1100
  ],
  "/images/set/fig-build.webp": [
   1600,
