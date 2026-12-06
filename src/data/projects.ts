@@ -5,7 +5,7 @@ export type Item = {
   title: string;
   short: string; // tile label
   kind: 'Project' | 'Playground';
-  category: 'Startup' | 'Client work' | 'HCI' | 'Competition' | 'Creative content' | 'Vibe coding';
+  category: 'Startup' | 'Client work' | 'HCI' | 'Marketing' | 'Competition' | 'Creative content' | 'Vibe coding';
   sub: string; // what the work was, shown next to the category
   color: string; // CSS var prefix, e.g. 'lyft' -> --lyft, --lyft-tint, --lyft-text
   face: 1 | 2 | 3 | 4 | 5 | 6; // legacy ordering id
@@ -130,6 +130,22 @@ export const items: Item[] = [
     stats: [['Checkboxes → dropdown', '12 → 1'], ['Iterations', '2'], ['Facets', '4']],
   },
   {
+    slug: 'lush',
+    href: '/projects/lush',
+    title: 'LUSH: Packaging That Matches the Product',
+    short: 'LUSH',
+    kind: 'Project',
+    category: 'Marketing',
+    sub: 'Market research',
+    color: 'releaf',
+    face: 6,
+    summary: 'Why a <strong>$45 body spray</strong> looked cheap: a survey and redesign test for Lush, where <strong>71.4%</strong> saw a household cleaner.',
+    role: 'Survey design, synthesis, trend research',
+    tags: ['Marketing', 'Market research', 'Cosmetics'],
+    cover: '/images/lush/cover.webp',
+    stats: [['Survey respondents', '35'], ['Saw a cleaner', '71.4%'], ['Picked Design B', '65.7%']],
+  },
+  {
     slug: 'social',
     href: '/projects/social',
     title: 'Social Media',
@@ -198,7 +214,7 @@ export const items: Item[] = [
 export const projects = items.filter((i) => i.kind === 'Project');
 // Featured case studies, in order: the Home carousel and the top of the Projects page.
 export const featuredSlugs = ['releaf', 'set-redesign', 'lyft', 'skate-for-girls', 'nursery-redesign'];
-export const categories = ['Startup', 'Client work', 'HCI', 'Competition', 'Creative content'] as const;
+export const categories = ['Startup', 'Client work', 'HCI', 'Marketing', 'Competition', 'Creative content'] as const;
 export const playground = items.filter((i) => i.kind === 'Playground');
 
 export function nextItem(slug: string) {

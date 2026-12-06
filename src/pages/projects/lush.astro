@@ -1,0 +1,94 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import Callouts from '../../components/Callouts.astro';
+
+const img = (f: string) => `/images/lush/${f}.webp`;
+---
+<ProductLayout
+  slug="lush"
+  eyebrow="Course project · Marketing"
+  title="LUSH: Packaging That Matches the Product"
+  tagline="Why do shoppers walk past a <strong>$45 body spray</strong>? Our research found the bottle, not the product, was the problem."
+  hero={img('cover')}
+  heroAlt="Title slide: Packaging that matches the product, beside a lineup of Lush products including Sticky Dates body spray"
+  overview={[['Type', 'Principles of Marketing'], ['Team', 'Tillie Szwartz, Mark Zhang, Apo Celik and me'], ['My role', 'Survey design, synthesis, trend research'], ['Methods', 'Marketing audit, 4 Ps, SWOT, 35-person survey']]}
+  brief={{
+    goal: 'Find out why Lush’s premium body spray feels cheap, and recommend packaging that justifies its <strong>$40 to $50</strong> price.',
+    results: '<strong>71.4%</strong> of respondents said the bottle looks like a household cleaner. <strong>65.7%</strong> picked our Design B, and <strong>0%</strong> chose the current bottle.',
+  }}
+>
+  <section class="chapter">
+    <h2>A premium spray in a cleaning bottle</h2>
+    <p class="lead">The product was fine. The packaging wasn’t.</p>
+    <p>Lush sells fresh, handmade, ethical cosmetics. Its body sprays cost <strong>$40 to $50</strong>, as much as a premium fragrance, yet they come in a trigger bottle that looks like Windex.</p>
+    <p>I’m interested in the cosmetics industry, so I knew this was a real complaint. Some fans <strong>hide their bottles</strong> or pour the spray into nicer ones. That kills word of mouth, which matters for a brand that stopped paid social ads in 2021.</p>
+    <Callouts src={img('cleaner')} alt="Slide: Cleaning bottle association. A Lush Zesty spray next to a Windex bottle, with notes on perception, price and design, and a TikTok calling the packaging a monstrosity to hide in a cabinet" notes={[
+      { x: 13, y: 74, text: 'The trigger nozzle reads as a <strong>household cleaner</strong>.' },
+      { x: 40, y: 58.5, text: 'A cheap look undercuts a <strong>premium price</strong>.' },
+      { x: 79, y: 60, text: 'TikTok: fans call it ugly and <strong>hide it in a cabinet</strong>.' },
+    ]} />
+  </section>
+
+  <section class="chapter">
+    <h2>I tracked what shoppers were saying online</h2>
+    <p class="lead">TikTok and Reddit confirmed the hunch.</p>
+    <p>I dug into <strong>current internet trends</strong>: r/LushCosmetics threads and TikToks where fans mocked the bottle, and the wider shift to aesthetic packaging from brands like Sol de Janeiro and Glow Recipe. These comments shaped the four redesigns we tested.</p>
+    <p>We paired that with a full audit. Per fluid ounce, Lush costs <strong>$6.27</strong>, more than Phlur, Sol de Janeiro and Bath &amp; Body Works. In the 4 Ps, price, promotion and place all hold up. <strong>Product</strong> is the weak link.</p>
+    <figure class="band"><img class="shot" src={img('research')} alt="Slide: Our research. Price per fluid ounce, Lush 6.27 dollars, Phlur 4.88, Sol de Janeiro 4.69, Bath and Body Works 2.37; the 4 Ps with Product highlighted; and four redesigned bottles for the survey" loading="lazy" /></figure>
+  </section>
+
+  <section class="chapter">
+    <h2>I helped build and analyze the survey</h2>
+    <p class="lead">11 questions, 35 people in Lush’s target market.</p>
+    <p>I helped write an <strong>11-question survey</strong> on brand perception, first impressions of the bottle, four AI-generated redesigns and demographics. We surveyed WashU students, squarely in Lush’s 18 to 35, eco-conscious segment. Then I helped <strong>synthesize the results</strong> into the findings below.</p>
+    <div class="band bigstats">
+      <div><b>71.4%</b><span>said the bottle resembles a household cleaner</span></div>
+      <div><b>88.6%</b><span>wouldn’t buy it based on packaging alone</span></div>
+      <div><b>82.9%</b><span>rated its visual appeal as low</span></div>
+    </div>
+    <figure class="band"><img class="shot" src={img('first-impressions')} alt="Survey chart: first impressions of the current bottle from 35 responses. Similar to a household cleaning product 71.4 percent, simple or functional 57.1 percent, cheap or low quality 48.6 percent, premium only 8.6 percent" loading="lazy" /></figure>
+  </section>
+
+  <section class="chapter">
+    <h2>Looking like a cleaner kills purchase intent</h2>
+    <p class="lead">The finding that made the case.</p>
+    <p>Among people who saw a cleaner, <strong>92%</strong> had low purchase intent, and <strong>64%</strong> gave the lowest score possible. People who didn’t see a cleaner were far more open to buying.</p>
+    <figure class="band"><img class="shot" src={img('intent')} alt="Chart: high cleaner resemblance correlates with very low purchase intent. Of 25 respondents with high resemblance, 64 percent very low intent and 28 percent low intent; the 10 with low resemblance were mostly low to moderate intent" loading="lazy" /></figure>
+  </section>
+
+  <section class="chapter">
+    <h2>We tested four redesigns. B won.</h2>
+    <p class="lead">A clear perfume bottle, still unmistakably Lush.</p>
+    <p>Each mockup moved further from the original. <strong>Design B</strong>, a clear cylinder with a perfume nozzle, won by a wide margin. Nobody picked the current bottle.</p>
+    <figure class="band"><img class="shot" src={img('redesigns')} alt="Slide: we tested four redesigns, B won. Current bottle 0 percent, Design A 14.3 percent, Design B 65.7 percent, Design C 8.6 percent, Design D 11.4 percent" loading="lazy" /></figure>
+  </section>
+
+  <section class="chapter">
+    <h2>Recommendation: Design B, then test it</h2>
+    <p class="lead">Same scent, same price, a bottle worth showing off.</p>
+    <ul class="decide">
+      <li><b>Change only the bottle.</b> Formula, scent, name and the $40 to $50 price stay the same.</li>
+      <li><b>Keep it recognizable.</b> Design B keeps the Lush logo and lettering, so loyal buyers still know it.</li>
+      <li><b>Roll it out without waste.</b> Sell through current stock and switch at the next production run.</li>
+      <li><b>Prove it before committing.</b> Test in a few stores against the current bottle, track it as a new SKU, and survey past buyers.</li>
+    </ul>
+    <figure class="band"><img class="shot" src={img('recommendation')} alt="Slide: Design B plus further testing. An amber glass Sticky Dates bottle with a perfume cap, and goals: bridge product quality and bottle design, match high-end cosmetic standards, attract new customers through word of mouth, and protect brand recognition" loading="lazy" /></figure>
+  </section>
+
+  <section class="chapter">
+    <h2>What I learned</h2>
+    <ul class="decide">
+      <li><b>Packaging is part of the product.</b> A great formula can’t sell if the bottle tells the wrong story.</li>
+      <li><b>Online chatter is research.</b> TikTok and Reddit pointed us to the problem before the survey proved it.</li>
+      <li><b>Good survey design pays off.</b> Writing clear questions made the results easy to synthesize into one strong recommendation.</li>
+      <li><b>Bringing my interests in helps.</b> My knowledge of the cosmetics industry helped us spot the trends that mattered.</li>
+    </ul>
+  </section>
+</ProductLayout>
+
+<style>
+  .shot { border-radius: 14px; }
+  .decide { list-style: none; padding: 0; margin: 16px 0 24px; display: grid; gap: 14px; }
+  .decide li { padding-left: 16px; border-left: 3px solid var(--line); color: var(--ink-2); line-height: 1.55; }
+  .decide b { color: var(--ink); }
+</style>

@@ -11,10 +11,6 @@
   900,
   675
  ],
- "/images/about/portrait-face.webp": [
-  400,
-  400
- ],
  "/images/about/portrait.webp": [
   900,
   858
@@ -154,6 +150,38 @@
  "/images/lockin/phone-08-game.webp": [
   390,
   948
+ ],
+ "/images/lush/brand.webp": [
+  1600,
+  900
+ ],
+ "/images/lush/cleaner.webp": [
+  1600,
+  900
+ ],
+ "/images/lush/cover.webp": [
+  1600,
+  900
+ ],
+ "/images/lush/first-impressions.webp": [
+  1600,
+  900
+ ],
+ "/images/lush/intent.webp": [
+  1600,
+  900
+ ],
+ "/images/lush/recommendation.webp": [
+  1600,
+  900
+ ],
+ "/images/lush/redesigns.webp": [
+  1600,
+  900
+ ],
+ "/images/lush/research.webp": [
+  1600,
+  900
  ],
  "/images/lyft/billboard.webp": [
   1600,
