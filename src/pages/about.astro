@@ -67,7 +67,7 @@ const hobbies = [
     <p class="eyebrow">Clifton Strengths</p>
     <h2 id="str-h">How I show up on a team.</h2>
     <p class="hint">Hover or tap a card to flip it.</p>
-    <div class="cards five glass">
+    <div class="cards five">
       {strengths.map(([s, b], i) => <FlipCard kicker={`Strength ${i + 1}`} front={s} back={b} color={['skate', 'write', 'lyft', 'stl', 'tex'][i]} />)}
     </div>
   </section>
@@ -96,7 +96,7 @@ const hobbies = [
     <p class="eyebrow">Off the clock</p>
     <h2 id="away-h">Away from the desk.</h2>
     <p class="hint">Hover or tap a card to flip it.</p>
-    <div class="cards three glass">
+    <div class="cards three">
       {hobbies.map((h) => <FlipCard kicker="Hobby" front={h.front} back={h.back} color={h.color} img={h.img} fit={h.fit} pos={h.pos} />)}
     </div>
     {site.pinterest && <p><a class="btn ghost" href={site.pinterest} target="_blank" rel="noopener">See my Pinterest boards ↗</a></p>}
@@ -123,10 +123,6 @@ const hobbies = [
   .cards { display: grid; gap: 18px; margin-top: 24px; }
   .cards.five { grid-template-columns: repeat(5, 1fr); }
   .cards.three { grid-template-columns: repeat(3, 1fr); }
-  /* flowing sunset glow behind the glass cards: soft blurred smudges, no hard panel edges */
-  .cards.glass { position: relative; isolation: isolate; }
-  .cards.glass::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(42px); opacity: 0.5;
-    background: radial-gradient(40% 70% at 12% 40%, #b0125b, transparent 70%), radial-gradient(45% 80% at 55% 70%, #e8743b, transparent 70%), radial-gradient(35% 70% at 90% 30%, #c2410c, transparent 70%), radial-gradient(30% 60% at 35% 0%, #f2a7c3, transparent 70%); }
   .cards.five { gap: 12px; }
   .cards.five :global(.flip) { aspect-ratio: 1 / 1.05; }
   .cards.five :global(.flip-face) { padding: 16px; }
