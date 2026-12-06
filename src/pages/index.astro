@@ -1,17 +1,12 @@
 ---
-// Home, modeled on Mobbin: a bold headline with inline icons, a browsable "library" window with
-// filters, a big statement, highlight cards, and a grid of every side of the portfolio.
+// Home: a bold headline, a featured-work carousel, a big statement, highlight cards,
+// and a grid of every side of the portfolio.
 import Base from '../layouts/Base.astro';
 import RotatingText from '../components/RotatingText.astro';
-import { items, projects, playground } from '../data/projects';
+import { items, featuredSlugs } from '../data/projects';
 import { site } from '../data/site';
 
 const words = ['curiosity and creativity.', 'innovation and impact.', 'purpose and passion.'];
-const groups: Record<string, string[]> = {
-  lyft: ['UX', 'Marketing'], releaf: ['Brand', 'Marketing'], 'skate-for-girls': ['UX'], 'lock-in': ['UX', 'AI'],
-  'circular-stl': ['Marketing'], social: ['Marketing'], design: ['Design'], motifme: ['AI', 'Design'], 'set-redesign': ['UX', 'Design'], 'nursery-redesign': ['UX'], 'permissions-redesign': ['UX'],
-};
-const filters = ['All', 'UX', 'Marketing', 'Brand', 'AI', 'Design'];
 // small "app icon" crops of each project's own artwork
 const icon: Record<string, [string, string]> = {
   lyft: ['/images/lyft/hero.webp', '62% 40%'], releaf: ['/images/releaf/cover.webp', '8% 50%'],
@@ -22,13 +17,13 @@ const icon: Record<string, [string, string]> = {
   'nursery-redesign': ['/images/nursery/home-after.webp', '50% 30%'],
   'permissions-redesign': ['/images/permissions/original.webp', '50% 20%'],
 };
-const skills = [['User research', 'research'], ['Prototyping', 'prototype'], ['Campaign strategy', 'campaign'], ['Branding', 'brand'], ['Prompt design', 'AI']];
 const highlights = [
   ['lyft', '720%', 'projected ROI for a feature built on what Lyft already owns'],
   ['releaf', 'Top 16', 'of 131 startups at the Skandalaris Venture Competition'],
   ['skate-for-girls', '45%', 'couldn’t find Donate, so I redesigned the nav around it'],
 ];
 const byslug = (s: string) => items.find((i) => i.slug === s)!;
+const featured = featuredSlugs.map(byslug);
 ---
 <Base active="home">
   <section class="hero" aria-label="Intro">
@@ -45,50 +40,30 @@ const byslug = (s: string) => items.find((i) => i.slug === s)!;
     </div>
   </section>
 
-  <!-- the library window -->
-  <section class="window-wrap" id="library" aria-label="Browse my work">
-    <div class="window">
-      <div class="w-bar">
-        <span class="w-logo" aria-hidden="true">JG</span>
-        <span class="w-tabs"><a href="/projects">Projects</a><a href="/playground">Playground</a></span>
-        <button class="w-search" type="button" data-search-open>
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          Search my work, skills or tools…
-        </button>
-        <a class="w-avatar" href="/about" aria-label="About me"><img src="/images/about/portrait.webp" alt="" /></a>
-      </div>
-
-      <div class="mega">
-        <div><p>Categories</p><ul>{filters.slice(1).map((f) => <li><button type="button" data-pick={f}>{f === 'AI' ? 'AI + vibe coding' : f}</button></li>)}</ul></div>
-        <div><p>Projects</p><ul>{projects.map((c) => <li><a href={c.href}>{c.short}</a></li>)}</ul></div>
-        <div><p>Skills</p><ul>{skills.map(([label, q]) => <li><button type="button" data-search-open data-q={q}>{label}</button></li>)}</ul></div>
-        <div><p>More</p><ul>{playground.map((c) => <li><a href={c.href}>{c.short}</a></li>)}<li><a href="/about">About me</a></li><li><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
-      </div>
-
-      <div class="w-filters">
-        <div class="seg" role="tablist" aria-label="Filter by type" data-kinds>
-          <button type="button" role="tab" aria-selected="true" data-k="All">All</button>
-          <button type="button" role="tab" aria-selected="false" data-k="Project">Projects</button>
-          <button type="button" role="tab" aria-selected="false" data-k="Playground">Playground</button>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Filter by topic" data-topics>
-          {filters.map((f, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-f={f}>{f}</button>)}
-        </div>
-      </div>
-
-      <div class="grid" data-grid>
-        {items.map((p) => (
-          <a class="card" href={p.href} data-g={groups[p.slug].join(' ')} data-kind={p.kind} data-face={p.face}>
-            <span class="frame"><img src={p.cover} alt="" loading="lazy" /></span>
-            <span class="meta">
-              <span class="app"><img src={icon[p.slug][0]} alt="" style={`object-position:${icon[p.slug][1]}`} loading="lazy" /></span>
-              <span><b>{p.title}</b><small>{p.category} · {p.sub}</small></span>
-            </span>
-          </a>
-        ))}
-        <p class="empty" hidden data-empty>Nothing here yet. Try another filter.</p>
+  <!-- featured work carousel -->
+  <section class="feat" id="library" aria-labelledby="feat-h">
+    <div class="feat-head">
+      <h2 id="feat-h">Featured work</h2>
+      <div class="feat-ctrl">
+        <a class="pill" href="/projects">See all projects <span aria-hidden="true">→</span></a>
+        <button class="arrow" type="button" data-prev aria-label="Previous project">←</button>
+        <button class="arrow" type="button" data-next aria-label="Next project">→</button>
       </div>
     </div>
+    <div class="track" data-track tabindex="0" aria-label="Featured projects, scroll sideways">
+      {featured.map((p) => (
+        <a class="slide" href={p.href}>
+          <span class="s-img"><img src={p.cover} alt="" loading="lazy" /></span>
+          <span class="s-txt">
+            <span class="s-tag">{p.category} · {p.sub}</span>
+            <b>{p.title}</b>
+            <span class="s-sum" set:html={p.summary}></span>
+            <span class="s-go">Read the case study <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="dots" data-dots aria-hidden="true">{featured.map(() => <i></i>)}</div>
   </section>
 
   <!-- statement -->
@@ -141,37 +116,28 @@ const byslug = (s: string) => items.find((i) => i.slug === s)!;
   .pill.dark { background: var(--ink); color: var(--on-ink); }
   .pill.dark:hover { background: var(--ink-2); }
 
-  /* library window */
-  .window-wrap { width: min(100% - 32px, 1480px); margin: 20px auto 0; padding: 48px 48px 0; border-radius: 44px; background: var(--paper-2); }
-  .window { background: var(--paper); border-radius: 28px 28px 0 0; padding: 22px 30px 40px; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.04); }
-  .w-bar { display: flex; align-items: center; gap: 22px; }
-  .w-logo { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: var(--on-ink); font: 700 0.75rem var(--sans); }
-  .w-tabs { display: flex; gap: 18px; } .w-tabs a { color: var(--ink); text-decoration: none; font-weight: 500; } .w-tabs a + a { color: var(--ink-3); }
-  .w-search { flex: 1; max-width: 460px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 13px 18px; border: 0; border-radius: 999px; background: var(--paper-2); color: var(--ink-3); font: inherit; font-size: 0.98rem; text-align: left; cursor: text; }
-  .w-avatar { flex: none; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; } .w-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .mega { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 44px 0 40px; }
-  .mega p { font-size: 0.9rem; color: var(--ink-3); margin-bottom: 10px; }
-  .mega ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .mega a, .mega button { padding: 0; border: 0; background: none; color: var(--ink); font: 500 clamp(1.15rem, 1.6vw, 1.45rem) var(--sans); letter-spacing: -0.02em; text-decoration: none; cursor: pointer; text-align: left; }
-  .mega a:hover, .mega button:hover { color: var(--ink-3); }
-  .w-filters { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-bottom: 26px; }
-  .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--paper-2); }
-  .seg button { padding: 7px 14px; border: 0; border-radius: 999px; background: none; color: var(--ink-3); font: 500 0.92rem var(--sans); cursor: pointer; }
-  .seg button[aria-selected='true'] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
-  .tabs { display: flex; gap: 22px; flex-wrap: wrap; }
-  .tabs button { padding: 6px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-3); font: 500 1rem var(--sans); cursor: pointer; }
-  .tabs button[aria-selected='true'] { color: var(--ink); border-color: var(--ink); }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 22px; }
-  .card { display: block; text-decoration: none; color: var(--ink); }
-  .card[hidden] { display: none; }
-  .frame { display: grid; place-items: center; aspect-ratio: 16 / 11; padding: 22px; border-radius: 26px; background: var(--paper-2); overflow: hidden; }
-  .frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); transition: transform 0.5s var(--ease); }
-  .card:hover .frame img { transform: translateY(-4px); }
-  .meta { display: flex; align-items: center; gap: 12px; padding: 14px 4px 0; }
-  .app { display: block; flex: none; width: 42px; height: 42px; border-radius: 11px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
-  .app img { width: 100%; height: 100%; object-fit: cover; }
-  .meta b { display: block; font-weight: 600; } .meta small { color: var(--ink-3); font-size: 0.86rem; }
-  .empty { grid-column: 1 / -1; color: var(--ink-3); }
+  /* featured carousel */
+  .feat { width: min(100% - 40px, 1280px); margin: 30px auto 0; }
+  .feat-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .feat-head h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700; letter-spacing: -0.04em; }
+  .feat-ctrl { display: flex; align-items: center; gap: 10px; }
+  .arrow { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 1.2rem; cursor: pointer; transition: background 0.2s; }
+  .arrow:hover { background: var(--paper-2); }
+  .arrow:disabled { opacity: 0.35; cursor: default; }
+  .track { display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 980px); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 8px; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { scroll-snap-align: start; display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: center; padding: 22px; border-radius: 32px; background: var(--paper-2); color: var(--ink); text-decoration: none; }
+  .s-img { display: block; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: var(--paper); }
+  .s-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .slide:hover .s-img img { transform: scale(1.03); }
+  .s-txt { display: block; padding-right: 12px; }
+  .s-tag { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .s-txt b { display: block; margin: 8px 0 10px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -0.03em; line-height: 1.1; }
+  .s-sum { display: block; color: var(--ink-2); font-size: 1.05rem; line-height: 1.5; }
+  .s-go { display: inline-flex; margin-top: 22px; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-weight: 600; font-size: 0.95rem; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background 0.2s, width 0.2s; }
+  .dots i.on { width: 22px; border-radius: 4px; background: var(--ink); }
 
   /* statement */
   .statement { width: min(100% - 40px, 1180px); margin: 0 auto; padding: 150px 0 40px; }
@@ -209,41 +175,38 @@ const byslug = (s: string) => items.find((i) => i.slug === s)!;
   .doc i { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); } .doc i:first-child { width: 55%; height: 16px; background: var(--ink); } .doc i:nth-child(3) { width: 80%; } .doc i:nth-child(5) { width: 65%; }
 
   @media (max-width: 1000px) {
-    .mega { grid-template-columns: repeat(2, 1fr); }
-    .grid, .side-grid { grid-template-columns: repeat(2, 1fr); }
+    .side-grid { grid-template-columns: repeat(2, 1fr); }
+    .slide { grid-template-columns: 1fr; gap: 18px; }
   }
   @media (max-width: 640px) {
     .hero { padding-top: 120px; }
-    .window-wrap { padding: 14px 10px 0; border-radius: 28px; }
-    .window { padding: 16px 16px 28px; border-radius: 20px 20px 0 0; }
-    .w-tabs, .w-avatar { display: none; }
-    .w-search { font-size: 0.9rem; }
-    .grid, .side-grid, .hl-row { grid-template-columns: 1fr; }
-    .frame { padding: 16px; }
+    .side-grid, .hl-row { grid-template-columns: 1fr; }
+    .track { grid-auto-columns: 88%; gap: 14px; }
+    .slide { padding: 14px; border-radius: 24px; }
+    .feat-ctrl .arrow { display: none; }
     .side { aspect-ratio: 1.2; }
   }
 </style>
 
 <script>
-  // Filters: type (segmented) + topic (tabs); Categories in the menu set the topic.
-  const grid = document.querySelector<HTMLElement>('[data-grid]');
-  const kinds = document.querySelector<HTMLElement>('[data-kinds]');
-  const topics = document.querySelector<HTMLElement>('[data-topics]');
-  let kind = 'All', topic = 'All';
-  const apply = () => {
-    let shown = 0;
-    grid?.querySelectorAll<HTMLElement>('.card').forEach((c) => {
-      const ok = (kind === 'All' || c.dataset.kind === kind) && (topic === 'All' || c.dataset.g!.split(' ').includes(topic));
-      c.hidden = !ok;
-      if (ok) shown++;
-    });
-    grid!.querySelector<HTMLElement>('[data-empty]')!.hidden = shown > 0;
-  };
-  const select = (root: HTMLElement | null, btn: HTMLElement) => root?.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-  kinds?.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!b) return; kind = b.dataset.k!; select(kinds, b); apply(); });
-  topics?.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!b) return; topic = b.dataset.f!; select(topics, b); apply(); });
-  document.querySelectorAll<HTMLElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => {
-    const t = topics?.querySelector<HTMLElement>(`[data-f="${b.dataset.pick}"]`);
-    if (t) { topic = b.dataset.pick!; select(topics, t); apply(); grid?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  }));
+  // Featured carousel: arrows scroll one slide, dots follow the scroll position.
+  const track = document.querySelector<HTMLElement>('[data-track]');
+  const prev = document.querySelector<HTMLButtonElement>('[data-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-next]');
+  const dots = [...document.querySelectorAll<HTMLElement>('[data-dots] i')];
+  if (track && prev && next) {
+    const slides = [...track.children] as HTMLElement[];
+    const step = () => slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+    const sync = () => {
+      const i = Math.round(track.scrollLeft / step());
+      dots.forEach((d, j) => d.classList.toggle('on', j === Math.min(i, dots.length - 1)));
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() }));
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
 </script>

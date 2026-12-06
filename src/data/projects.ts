@@ -196,6 +196,8 @@ export const items: Item[] = [
 ];
 
 export const projects = items.filter((i) => i.kind === 'Project');
+// Featured case studies, in order: the Home carousel and the top of the Projects page.
+export const featuredSlugs = ['releaf', 'set-redesign', 'lyft', 'skate-for-girls', 'nursery-redesign'];
 export const categories = ['Startup', 'Client work', 'HCI', 'Competition', 'Creative content'] as const;
 export const playground = items.filter((i) => i.kind === 'Playground');
 
