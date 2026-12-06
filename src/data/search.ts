@@ -21,7 +21,7 @@ const work: Entry[] = items.map((i) => ({
 
 const pages: Entry[] = [
   { title: 'About me', href: '/about', group: 'Pages', keywords: 'about bio who story strengths clifton hobbies' },
-  { title: 'All projects', href: '/projects', group: 'Pages', keywords: 'projects case studies work portfolio startup client work competition creative content social media design' },
+  { title: 'All projects', href: '/projects', group: 'Pages', keywords: 'projects case studies work portfolio startup client work hci human-computer interaction competition creative content social media design' },
   { title: 'Playground', href: '/playground', group: 'Pages', keywords: 'playground passion products vibe coding ai apps side projects' },
 ];
 pages.push({ title: 'Resume', href: '/resume', group: 'Pages', keywords: 'resume cv experience pdf' });

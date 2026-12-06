@@ -5,7 +5,7 @@ export type Item = {
   title: string;
   short: string; // tile label
   kind: 'Project' | 'Playground';
-  category: 'Startup' | 'Client work' | 'Competition' | 'Creative content' | 'Vibe coding';
+  category: 'Startup' | 'Client work' | 'HCI' | 'Competition' | 'Creative content' | 'Vibe coding';
   sub: string; // what the work was, shown next to the category
   color: string; // CSS var prefix, e.g. 'lyft' -> --lyft, --lyft-tint, --lyft-text
   face: 1 | 2 | 3 | 4 | 5 | 6; // legacy ordering id
@@ -82,6 +82,22 @@ export const items: Item[] = [
     stats: [['Favorability', '4.15 / 5'], ['Tagline landed', '~80%'], ['Respondents', '31']],
   },
   {
+    slug: 'set-redesign',
+    href: '/projects/set-redesign',
+    title: 'SET! Redesign',
+    short: 'SET! Redesign',
+    kind: 'Project',
+    category: 'HCI',
+    sub: 'Cognitive load design',
+    color: 'write',
+    face: 3,
+    summary: 'A redesign of the card game SET built around <strong>cognitive load</strong>: a tutorial for <strong>beginners</strong> and a speed round for <strong>advanced</strong> players.',
+    role: 'Ideation lead + Figma prototyping',
+    tags: ['HCI', 'Cognitive load', 'Prototyping'],
+    cover: '/images/set/find-a-set.webp',
+    stats: [['Player levels', '2'], ['Cognitive loads', '3'], ['Team', '4']],
+  },
+  {
     slug: 'social',
     href: '/projects/social',
     title: 'Social Media',
@@ -148,7 +164,7 @@ export const items: Item[] = [
 ];
 
 export const projects = items.filter((i) => i.kind === 'Project');
-export const categories = ['Startup', 'Client work', 'Competition', 'Creative content'] as const;
+export const categories = ['Startup', 'Client work', 'HCI', 'Competition', 'Creative content'] as const;
 export const playground = items.filter((i) => i.kind === 'Playground');
 
 export function nextItem(slug: string) {

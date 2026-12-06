@@ -1,0 +1,187 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import WhatIDid from '../../components/WhatIDid.astro';
+
+const proto = 'https://www.figma.com/proto/dujyVQK4IhsJItflQMvmQF/Screens-for-high-fidelty?node-id=94-294&starting-point-node-id=94%3A294';
+const img = (f: string) => `/images/set/${f}.webp`;
+---
+<ProductLayout
+  slug="set-redesign"
+  eyebrow="HCI · Cognitive load design"
+  title="SET! Redesign"
+  tagline="A redesign of the card game SET built around <strong>cognitive load</strong>, so beginners build memory and advanced players build speed."
+  hero={img('find-a-set')}
+  heroAlt="The redesigned SET practice round: a nine-card board with three cards selected and numbered, a running timer and a search tip beside it"
+  links={[['Try the Figma prototype →', proto]]}
+  overview={[['Role', 'Ideation lead + Figma prototyping'], ['Context', 'CLT final project'], ['Tools', 'Figma'], ['Team', 'Team of 4']]}
+>
+  <WhatIDid heading="Ideas, screens, a working prototype." items={[
+    ['Led ideation', 'Ran our brainstorm on how to lower cognitive load for <strong>beginners</strong> and <strong>advanced</strong> players.'],
+    ['Designed the screens', 'Built the <strong>high-fidelity screens</strong> in Figma for the tutorial and the practice round.'],
+    ['Made it work', `Wired them into a <a href="${proto}" target="_blank" rel="noopener">clickable prototype ↗</a> anyone can play through.`],
+  ]} />
+
+  <section class="chapter">
+    <h2>The game</h2>
+    <p class="lead">Simple rules. Heavy on memory.</p>
+    <p>Every SET card has four features: <strong>color, shape, number and shading</strong>. Each has three options. A SET is three cards where every feature is either all the same or all different.</p>
+    <p>Easy to say. Hard to hold in your head while scanning a board of 12 cards. The original game made it harder: the rules sat in a <strong>separate tab</strong>, and new players faced the full board on their first try.</p>
+  </section>
+
+  <section class="chapter">
+    <h2>Two players</h2>
+    <p class="lead">One game, two different problems.</p>
+    <div class="band players">
+      <div>
+        <h3>Beginners</h3>
+        <p>No familiarity with SET.</p>
+        <ul class="list">
+          <li>Can’t retain the rules and the four features</li>
+          <li>Trouble spotting valid combinations</li>
+          <li>Lean on trial and error</li>
+          <li>Overloaded by a full 12-card board</li>
+        </ul>
+        <p class="skill"><b>Skill to build:</b> predict the third card needed to complete a SET.</p>
+      </div>
+      <div>
+        <h3>Advanced players</h3>
+        <p>Know the rules. Want to get faster.</p>
+        <ul class="list">
+          <li>Want quicker SET recognition</li>
+          <li>Struggle to scan larger boards</li>
+          <li>Have to adjust to changing layouts</li>
+          <li>Miss multiple SET combinations</li>
+        </ul>
+        <p class="skill"><b>Skill to build:</b> quickly find a valid SET as the board changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2>Three loads</h2>
+    <p class="lead">Learning is building memory.</p>
+    <p>Cognitive load theory splits mental effort into three kinds. Every screen we designed had to answer to all three.</p>
+    <ul class="band loads">
+      <li><b>Intrinsic</b><span>How hard the material is. We kept it <strong>manageable</strong> by adding difficulty one step at a time.</span></li>
+      <li><b>Extraneous</b><span>Effort the interface wastes. We <strong>cut it</strong>: rules on screen, feedback in place, no restarts.</span></li>
+      <li><b>Germane</b><span>Effort that turns practice into <strong>long-term memory</strong>. We spent it on follow-up questions and reflection.</span></li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <h2>Sketch, then score</h2>
+    <p class="lead">Every screen got a load check first.</p>
+    <p>Before any pixels, we sketched each screen on paper and wrote down its <strong>intrinsic, extraneous and germane</strong> load underneath. If a screen added effort that didn’t build memory, it changed.</p>
+    <div class="band cols">
+      <figure><img src={img('lofi-beginner')} alt="Hand-drawn beginner screen: two cards and a blank third, a checklist of features already filled in, color choices and a check button, with notes on each load below" loading="lazy" /><figcaption>Beginner screen 2</figcaption></figure>
+      <figure><img src={img('lofi-advanced')} alt="Hand-drawn advanced screen: a nine-card board with three cards selected, a round counter, a timer and a tip box, with notes on each load below" loading="lazy" /><figcaption>Advanced screen 2</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2>Beginner walkthrough</h2>
+    <p class="lead">Tutorial mode: one feature at a time.</p>
+    <h3>1 · Learn what a SET is</h3>
+    <p>The rules and the four features sit <strong>right beside the cards</strong>. No hunting for a rules tab, and nothing to remember from another page.</p>
+    <div class="band cols">
+      <figure><img src={img('what-is-a-set')} alt="Tutorial screen titled What is a SET, with three example cards and a panel listing the four features: color, shape, number and shading" loading="lazy" /><figcaption><b class="tag ex">Extraneous ↓</b> Rules on the same screen.</figcaption></figure>
+      <figure><img src={img('one-feature')} alt="Let's Complete a Set screen: two cards and a blank third, a What's filled in checklist for shape, number and shading, and red, green and purple choices" loading="lazy" /><figcaption><b class="tag in">Intrinsic</b> Only color is tested. A checklist holds the rest.</figcaption></figure>
+    </div>
+    <h3>2 · Check what you know</h3>
+    <p>After a correct answer, players name the feature that changed. Putting the pattern into words <strong>turns a lucky guess into understanding</strong>. Wrong answers get marked where they happened, with a hint on demand and no restart. The loop repeats for all four features.</p>
+    <div class="band cols">
+      <figure><img src={img('knowledge-check')} alt="Great job screen after completing a SET, asking which feature is different across all three cards, with color, shape, number and shading buttons" loading="lazy" /><figcaption><b class="tag ge">Germane ↑</b> A follow-up question after each win.</figcaption></figure>
+      <figure><img src={img('hint')} alt="Not quite, try again screen: the wrong card and red option are outlined in red, and a hint asks which color has not been used" loading="lazy" /><figcaption><b class="tag ge">Germane ↑</b> The hint prompts reasoning, not the answer.</figcaption></figure>
+    </div>
+    <h3>3 · Put it all together</h3>
+    <p>Now players build the whole missing card. Difficulty rises only here, after each feature is learned. <strong>Five correct in a row</strong> masters the skill, and a 5/5 badge leads into the real game.</p>
+    <div class="band cols">
+      <figure><img src={img('build-the-card')} alt="Bring every feature together screen: card plus card equals your card, with selectors for color, shape, number and shading and a progress tracker of five circles" loading="lazy" /><figcaption><b class="tag in">Intrinsic ↑</b> All four features, built up to step by step.</figcaption></figure>
+      <figure><img src={img('try-again')} alt="Try again screen highlighting the wrong color, shape, number and shading choices in red, with a hint to base the card on features not yet shown" loading="lazy" /><figcaption><b class="tag ge">Germane ↑</b> Repeating five times moves the rule into long-term memory.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2>Advanced walkthrough</h2>
+    <p class="lead">Practice round: same rules, faster.</p>
+    <h3>1 · Start small, then scan</h3>
+    <p>The board opens with <strong>9 cards, not 12</strong>, and “How it works” sits beside it. A timer counts up to the side. Selected cards are outlined and numbered, so players don’t have to remember what they picked.</p>
+    <div class="band cols">
+      <figure><img src={img('speed-landing')} alt="Let's improve your speed screen with a nine-card board, a How it works panel and a Start speed practice button" loading="lazy" /><figcaption><b class="tag ex">Extraneous ↓</b> Instructions beside the board, not on another page.</figcaption></figure>
+      <figure><img src={img('find-a-set')} alt="Find a SET screen with three numbered cards selected, a 6.2 second timer and a tip to find two cards that work together, then the third" loading="lazy" /><figcaption><b class="tag in">Intrinsic ↑</b> Time pressure is the only new difficulty.</figcaption></figure>
+    </div>
+    <p>The tip suggests a strategy: <strong>pick two cards, predict the third</strong>. That’s the beginner skill, now applied at speed.</p>
+    <h3>2 · Learn from every try</h3>
+    <p>A wrong pick names the exact feature that broke the rule. The board stays put, so players fix their scanning habit instead of starting over. A right pick pauses the timer and shows <strong>why it works</strong>, feature by feature.</p>
+    <div class="band cols">
+      <figure><img src={img('what-to-fix')} alt="Not a SET yet screen: three selected cards outlined in red and a What to fix panel explaining the shading does not follow the rule" loading="lazy" /><figcaption><b class="tag ge">Germane ↑</b> Self-correction, not a blind retry.</figcaption></figure>
+      <figure><img src={img('why-it-works')} alt="Correct screen: three cards outlined in green, the timer paused at 8.4 seconds and a Why it works panel showing all four features are different" loading="lazy" /><figcaption><b class="tag ge">Germane ↑</b> Seeing why builds a faster mental check.</figcaption></figure>
+    </div>
+    <h3>3 · New board, then reflect</h3>
+    <p>All nine cards change each round, so players <strong>scan again</strong> instead of remembering positions. Results wait until the end, so nothing distracts mid-round.</p>
+    <div class="band cols">
+      <figure><img src={img('new-board')} alt="New board screen with nine new cards, the timer reset to zero and 1 of 5 boards complete" loading="lazy" /><figcaption><b class="tag in">Intrinsic</b> Same difficulty, fresh layout.</figcaption></figure>
+      <figure><img src={img('summary')} alt="Practice complete screen showing a 7.0 second average per board, 83 percent accuracy and a board-by-board table of times and attempts" loading="lazy" /><figcaption><b class="tag ex">Extraneous ↓</b> One recap at the end.</figcaption></figure>
+    </div>
+    <div class="band bigstats">
+      <div><b>7.0 s</b><span>average per board</span></div>
+      <div><b>83%</b><span>accuracy</span></div>
+      <div><b>8.4 → 6.2 s</b><span>board 1 to board 5</span></div>
+    </div>
+    <p class="note">Numbers from the sample session in our prototype, not a user study.</p>
+  </section>
+
+  <section class="chapter">
+    <h2>How it builds memory</h2>
+    <p class="lead">From working memory to long-term memory.</p>
+    <p>Every choice moves knowledge out of short-term juggling and into something players keep. That plays out differently for each kind of player.</p>
+    <ul class="decide">
+      <li><b>Beginners learn the rules for good.</b> One feature at a time, with a question after each win, stores the rules in long-term memory instead of a tab.</li>
+      <li><b>Returning players get a step up.</b> Building the full card works as an intermediate challenge for anyone who has played before.</li>
+      <li><b>Advanced players train recall at speed.</b> Timed boards, new layouts and “what to fix” feedback sharpen how fast they pull up what they know.</li>
+      <li><b>Everyone saves effort.</b> A consistent layout, spaced-out elements and feedback in place keep attention on the cards.</li>
+    </ul>
+    <h3>What we planned to test next</h3>
+    <ul class="list">
+      <li>Beginners: find a SET where no features are shared, and spot boards with no SET at all</li>
+      <li>Advanced: boards that grow from 12 to 15 to 18 cards</li>
+      <li>Advanced: switch search strategies as the rule changes each round</li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <h2>What I learned</h2>
+    <ul class="decide">
+      <li><b>Name the load before you design the screen.</b> Scoring sketches on all three loads caught problems before Figma.</li>
+      <li><b>Feedback is teaching.</b> A hint or a “why it works” panel does more than a correct or wrong message.</li>
+      <li><b>One design can’t fit every player.</b> Beginners needed structure. Advanced players needed it out of the way.</li>
+    </ul>
+    <p class="ctas"><a class="btn" href={proto} target="_blank" rel="noopener">Try the Figma prototype →</a></p>
+  </section>
+</ProductLayout>
+
+<style>
+  .chapter h3 { margin: 32px 0 8px; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .players { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .players > div { padding: 24px; border-radius: 20px; background: var(--white); }
+  .players h3 { margin-top: 0; }
+  .players p { margin: 0 0 8px; color: var(--ink-2); }
+  .skill { margin-top: 14px !important; color: var(--ink) !important; }
+  .list { padding-left: 1.2em; margin: 8px 0 0; color: var(--ink-2); font-size: 1.02rem; line-height: 1.6; }
+  .list li { margin-bottom: 4px; }
+  .loads { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .loads li { padding: 22px; border-radius: 20px; background: var(--white); border-top: 4px solid var(--c); }
+  .loads li:nth-child(1) { --c: #c0392b; } .loads li:nth-child(2) { --c: #7d3c98; } .loads li:nth-child(3) { --c: #2e7d32; }
+  .loads b { display: block; font-size: 1.2rem; margin-bottom: 6px; }
+  .loads span { color: var(--ink-2); line-height: 1.5; }
+  .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #fff; }
+  .tag.in { background: #c0392b; } .tag.ex { background: #7d3c98; } .tag.ge { background: #2e7d32; }
+  .cols figure img { border: 1px solid var(--line); }
+  .chapter > .cols + p { margin-top: 24px; }
+  .decide { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
+  .decide li { padding-left: 16px; border-left: 3px solid var(--line); color: var(--ink-2); line-height: 1.55; }
+  .decide b { color: var(--ink); }
+  .note { color: var(--ink-3); font-size: 0.92rem; }
+  .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px !important; }
+  @media (max-width: 760px) { .players, .loads { grid-template-columns: 1fr; } }
+</style>
