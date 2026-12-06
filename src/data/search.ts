@@ -76,13 +76,6 @@ const answers: Entry[] = [
     keywords: 'fun facts hobbies dodgers baseball jazz video production agriculture board games',
     answer: 'Dodgers fan, jazz lover, video producer, curious about agriculture operations, and a board game lover.',
   },
-  {
-    title: 'How did you build this site?',
-    href: '/about#site',
-    group: 'Quick answers',
-    keywords: 'build site code how made developed',
-    answer: 'Designed and built with Claude Code. The little dog following your cursor can be switched off in the footer.',
-  },
 ];
 
 export const searchIndex: Entry[] = [...answers, ...work, ...pages];
