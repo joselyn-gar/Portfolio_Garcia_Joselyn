@@ -249,7 +249,7 @@
  ],
  "/images/permissions/iter-discard.webp": [
   1304,
-  732
+  716
  ],
  "/images/permissions/iter-info.webp": [
   1304,
@@ -351,13 +351,45 @@
   1080,
   1080
  ],
- "/images/set/build-the-card.webp": [
-  882,
-  582
+ "/images/set/fig-build.webp": [
+  1600,
+  924
  ],
- "/images/set/find-a-set.webp": [
-  900,
-  590
+ "/images/set/fig-complete.webp": [
+  1600,
+  927
+ ],
+ "/images/set/fig-correct-1of5.webp": [
+  1600,
+  930
+ ],
+ "/images/set/fig-mastered.webp": [
+  1600,
+  921
+ ],
+ "/images/set/fig-next-stage.webp": [
+  1600,
+  878
+ ],
+ "/images/set/fig-pattern-right.webp": [
+  1600,
+  924
+ ],
+ "/images/set/fig-pattern-wrong.webp": [
+  1600,
+  925
+ ],
+ "/images/set/fig-pattern.webp": [
+  1600,
+  928
+ ],
+ "/images/set/fig-try-again.webp": [
+  1600,
+  928
+ ],
+ "/images/set/fig-what-is.webp": [
+  1600,
+  887
  ],
  "/images/set/hint.webp": [
   884,
@@ -366,10 +398,6 @@
  "/images/set/icon.webp": [
   220,
   220
- ],
- "/images/set/knowledge-check.webp": [
-  882,
-  582
  ],
  "/images/set/lofi-1.webp": [
   1290,
@@ -391,17 +419,9 @@
   1290,
   540
  ],
- "/images/set/one-feature.webp": [
-  884,
-  582
- ],
- "/images/set/try-again.webp": [
-  884,
-  582
- ],
- "/images/set/what-is-a-set.webp": [
-  882,
-  582
+ "/images/set/original-game.webp": [
+  920,
+  830
  ],
  "/images/skate/about-sketches.webp": [
   1600,

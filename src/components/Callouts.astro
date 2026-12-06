@@ -1,0 +1,28 @@
+---
+// A screenshot with numbered markers on the key details and a matching list below,
+// so readers see what matters without hunting. x and y are percentages of the image.
+interface Props { src: string; alt: string; notes: { x: number; y: number; text: string }[]; caption?: string }
+const { src, alt, notes, caption } = Astro.props;
+---
+<figure class="callouts band">
+  <div class="co-img">
+    <img src={src} alt={alt} loading="lazy" />
+    {notes.map((n, i) => <span class="co-dot" style={`left:${n.x}%;top:${n.y}%`} aria-hidden="true">{i + 1}</span>)}
+  </div>
+  <ol class="co-list">
+    {notes.map((n) => <li set:html={n.text}></li>)}
+  </ol>
+  {caption && <figcaption set:html={caption}></figcaption>}
+</figure>
+
+<style>
+  .callouts { margin: 0; }
+  .co-img { position: relative; }
+  .co-img img { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .co-dot { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #c2410c; color: #fff; font: 700 0.9rem var(--sans); box-shadow: 0 0 0 3px #fff, 0 4px 12px rgba(0, 0, 0, 0.3); }
+  .co-list { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: co; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .co-list li { counter-increment: co; position: relative; padding: 12px 14px 12px 48px; border-radius: 14px; background: var(--white); color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
+  .co-list li::before { content: counter(co); position: absolute; left: 12px; top: 11px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #c2410c; color: #fff; font-size: 0.78rem; font-weight: 700; }
+  .co-list :global(strong) { color: var(--ink); }
+  @media (max-width: 640px) { .co-dot { width: 22px; height: 22px; font-size: 0.72rem; box-shadow: 0 0 0 2px #fff; } }
+</style>

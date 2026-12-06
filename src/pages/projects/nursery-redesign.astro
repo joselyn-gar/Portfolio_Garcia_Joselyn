@@ -1,6 +1,7 @@
 ---
 import ProductLayout from '../../layouts/ProductLayout.astro';
 import ShotTabs from '../../components/ShotTabs.astro';
+import Callouts from '../../components/Callouts.astro';
 
 const img = (f: string) => `/images/nursery/${f}.webp`;
 
@@ -84,6 +85,11 @@ const rounds = [
       <li><b>The home page leads with the philosophy</b> and a stronger Visit Our School button.</li>
       <li><b>Enrichment became four cards,</b> one per subject, instead of a wall of links.</li>
     </ul>
+    <Callouts src={img('menu-after')} alt="The redesigned Classrooms mega menu: Curriculum Overview and School Year Extended Day, Enrichment Programs by subject, and each class with its age range and session" notes={[
+      { x: 38.2, y: 38.4, text: 'Curriculum and extended day get their <strong>own column</strong>.' },
+      { x: 65, y: 38.6, text: 'Enrichment is grouped by <strong>subject</strong>.' },
+      { x: 80.6, y: 41.7, text: 'Every class shows its <strong>ages and session</strong>.' },
+    ]} />
     <ShotTabs tall tabs={[
       { label: 'Nav before', src: img('menu-before'), alt: 'Before: a single Classrooms dropdown listing class names with no ages, plus Bear Tracks and Enrichment Program' },
       { label: 'Nav after', src: img('menu-after'), alt: 'After: a Classrooms mega menu with Curriculum Overview, Enrichment Programs by subject, and each class with its age range and session' },

@@ -1,6 +1,7 @@
 ---
 import ProductLayout from '../../layouts/ProductLayout.astro';
 import ShotTabs from '../../components/ShotTabs.astro';
+import Callouts from '../../components/Callouts.astro';
 
 const img = (f: string) => `/images/permissions/${f}.webp`;
 
@@ -72,7 +73,15 @@ const facets = [
   <section class="chapter">
     <h2>The final design: one decision per user</h2>
     <p class="lead">Simple by default, detailed on demand.</p>
-    <p>The grid became a table. Each user gets <strong>one access-level dropdown</strong> and their own Remove button. The full checkboxes still live under <strong>Customizable Permissions</strong>, collapsed until needed. Compare all three versions:</p>
+    <p>The grid became a table. Each user gets <strong>one access-level dropdown</strong> and their own Remove button. The full checkboxes still live under <strong>Customizable Permissions</strong>, collapsed until needed.</p>
+    <Callouts src={img('final')} alt="The final dialog: an Add new user button and an inheritance toggle, a table with an access level dropdown and Remove button for each user, and a collapsed Customizable Permissions section" notes={[
+      { x: 25.4, y: 14.5, text: '<strong>Add new user</strong>, labeled for what it does.' },
+      { x: 49.3, y: 10.2, text: '<strong>Inheritance</strong> is a visible toggle, not buried in Advanced.' },
+      { x: 46.2, y: 28.1, text: '<strong>One dropdown</strong> per user replaces 12 checkboxes.' },
+      { x: 69.2, y: 28.1, text: 'Each user has their own <strong>Remove</strong> button.' },
+      { x: 36.8, y: 47.3, text: 'Fine-grained control waits under <strong>Customizable Permissions</strong>.' },
+    ]} />
+    <p>Compare all three versions:</p>
     <ShotTabs tabs={[
       { label: 'Original', src: img('original'), alt: 'The original permissions dialog: a list of employees, Add and Remove buttons, and a grid of Allow and Deny checkboxes for six permissions' },
       { label: 'Iteration 1', src: img('iter-dialog'), alt: 'Iteration 1: the same grid with Add new user and Remove user buttons, an Include inheritance toggle and question mark icons beside every permission' },

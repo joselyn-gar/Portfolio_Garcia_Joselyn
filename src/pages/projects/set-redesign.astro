@@ -1,6 +1,7 @@
 ---
 import ProductLayout from '../../layouts/ProductLayout.astro';
 import ShotTabs from '../../components/ShotTabs.astro';
+import Callouts from '../../components/Callouts.astro';
 
 const proto = 'https://www.figma.com/proto/dujyVQK4IhsJItflQMvmQF/Screens-for-high-fidelty?node-id=94-294&starting-point-node-id=94%3A294';
 const img = (f: string) => `/images/set/${f}.webp`;
@@ -10,19 +11,19 @@ const screens = [
   {
     n: 1, title: 'What is a SET?',
     lofi: 'Sketch: three blank cards beside a table of the four features and a Let’s practice button',
-    hifi: 'what-is-a-set', hifiAlt: 'Figma screen: three example cards and a panel listing color, shape, number and shading, with a Let’s practice button',
+    hifi: 'fig-what-is', hifiAlt: 'Figma screen: three example cards and a panel listing color, shape, number and shading, with a Let’s practice button',
     loads: ['Shows a feature summary, not the full rules, so the first step stays small.', 'The rules sit on the same screen as the cards. No separate tab to hunt for.', 'Example cards start a mental model of same and different.'],
   },
   {
     n: 2, title: 'Complete a set',
     lofi: 'Sketch: two cards and a blank third card with a question mark, a checklist of features already filled in, and three color circles',
-    hifi: 'one-feature', hifiAlt: 'Figma screen: two cards and a gray third card, a What’s filled in checklist for shape, number and shading, and red, green and purple buttons',
+    hifi: 'fig-complete', hifiAlt: 'Figma screen: two cards and a gray third card, a What’s filled in checklist for shape, number and shading, and red, green and purple buttons',
     loads: ['Only one feature, color, is tested. The other three are already filled in.', 'The checklist holds the solved features, so players don’t keep them in working memory.', 'Players predict the color from the pattern, which builds the all-same-or-all-different rule.'],
   },
   {
     n: 3, title: 'Name the pattern',
     lofi: 'Sketch: three cards outlined in green under Great job you completed a set, and four feature buttons asking what is different',
-    hifi: 'knowledge-check', hifiAlt: 'Figma screen: a green Great job banner over three completed cards, asking which feature is different, with color, shape, number and shading buttons',
+    hifi: 'fig-pattern', hifiAlt: 'Figma screen: a green Great job banner over three completed cards, asking which feature is different, with color, shape, number and shading buttons',
     loads: ['The follow-up stays on the same three cards, so complexity doesn’t grow.', 'A green highlight and short text confirm success with nothing extra to read.', 'Naming the feature that changed turns a lucky guess into understanding.'],
   },
   {
@@ -34,7 +35,7 @@ const screens = [
   {
     n: 5, title: 'Build the whole card',
     lofi: 'Sketch: card plus card equals a blank card, selectors for color, shape, number and shading, and a progress tracker of five circles',
-    hifi: 'build-the-card', hifiAlt: 'Figma screen: card plus card equals your card, grouped selectors for the four features, and a Your progress tracker with five circles',
+    hifi: 'fig-build', hifiAlt: 'Figma screen: card plus card equals your card, grouped selectors for the four features, and a Your progress tracker with five circles',
     loads: ['Difficulty rises only now, after each feature was learned on its own.', 'Selectors are grouped by feature with icons, and the tracker shows progress without text.', 'Combining all four pulls the practice into one rule. Five in a row moves it into long-term memory.'],
   },
 ];
@@ -44,7 +45,7 @@ const screens = [
   eyebrow="Course project · HCI"
   title="SET! Redesign"
   tagline="A tutorial that teaches <strong>first-time players</strong> the card game SET one feature at a time, designed around <strong>cognitive load</strong>."
-  hero={img('one-feature')}
+  hero={img('fig-complete')}
   heroAlt="The redesigned SET tutorial: two cards and a blank third, a checklist of the features already filled in, and red, green and purple choices for the missing color"
   links={[['Try the Figma prototype →', proto]]}
   overview={[['Type', 'CLT final project'], ['Team', '4 students'], ['My role', 'Team lead, beginner flow, lo-fi to hi-fi, Figma prototype'], ['Tools', 'Paper, Figma']]}
@@ -57,7 +58,12 @@ const screens = [
     <h2>SET overloads new players</h2>
     <p class="lead">Simple rules. Heavy on memory.</p>
     <p>Every card has four features: <strong>color, shape, number and shading</strong>. A SET is three cards where each feature is all the same or all different. Easy to say. Hard to hold in your head while scanning 12 cards.</p>
-    <p>The original game made it harder. The rules lived in a <strong>separate tab</strong>, and beginners faced the full board on their first try.</p>
+    <p>The original game made it harder:</p>
+    <Callouts src={img('original-game')} alt="The original SET game on smart-games.org: a Rules link in the top bar, a 12-card board, and a pink banner that says It's not a set" notes={[
+      { x: 27.5, y: 6, text: 'The rules sit behind a <strong>separate tab</strong>, so players must remember them.' },
+      { x: 51.5, y: 48, text: 'Beginners face the <strong>full 12-card board</strong> on their first try.' },
+      { x: 74, y: 89.4, text: '“It’s not a set.” <strong>No explanation</strong> of what went wrong.' },
+    ]} caption="The original game on smart-games.org." />
   </section>
 
   <section class="chapter">
@@ -112,7 +118,12 @@ const screens = [
       <li><b>Mistakes point to the exact choice.</b> Each wrong feature gets its own red outline.</li>
       <li><b>One clear next step.</b> “Let’s practice”, “Check My Card”, “Continue”: one button per screen.</li>
     </ul>
-    <figure class="band"><img class="shot" src={img('try-again')} alt="Figma screen: Try again, with the wrong color, shape, number and shading choices each outlined in red and a hint to base the card on features not yet shown" loading="lazy" /><figcaption>Every wrong feature is outlined. The right ones stay selected.</figcaption></figure>
+    <Callouts src={img('fig-try-again')} alt="Figma screen: Try again. The built card is outlined in red, the wrong shading choice is outlined in red, a hint explains that color, shape and number match so shading must differ, and the progress tracker shows 1 of 5" notes={[
+      { x: 61.1, y: 36.6, text: 'The card turns <strong>red</strong>, so the error is marked where it happened.' },
+      { x: 66.7, y: 78, text: 'Only the <strong>wrong feature</strong> is outlined. Correct choices stay selected.' },
+      { x: 94.6, y: 58.6, text: 'The <strong>hint</strong> explains the rule for this exact card, without giving the answer.' },
+      { x: 92.5, y: 26.7, text: '<strong>Progress</strong> is kept. A mistake never sends players back to the start.' },
+    ]} />
   </section>
 
   <section class="chapter">
@@ -123,6 +134,17 @@ const screens = [
       <li><b>One feature at a time</b><span>Complete a card, name the pattern, recover with hints. Repeats for all four features.</span></li>
       <li><b>Put it together</b><span>Build the whole card. Five in a row earns a Mastered badge and opens the full game.</span></li>
     </ol>
+    <ShotTabs tabs={[
+      { label: 'Right answer', src: img('fig-pattern-right'), alt: 'Great job banner in green, with Color outlined in green as the feature that differs across all three cards', caption: 'Green confirms success at a glance.' },
+      { label: 'Wrong answer', src: img('fig-pattern-wrong'), alt: 'Not quite banner in red, with Number outlined in red and a hint asking players to compare the color on all three cards', caption: 'A hint prompts reasoning instead of handing over the answer.' },
+      { label: 'Next stage', src: img('fig-next-stage'), alt: 'Great work, you identified all four features. Now it’s time to put all features together, with a Start Step 8 button', caption: 'A clear handoff before difficulty rises.' },
+      { label: 'Progress', src: img('fig-correct-1of5'), alt: 'Bring every feature together screen with a correct card built and a message saying 1 of 5 complete', caption: 'Five in a row moves the rule into long-term memory.' },
+    ]} />
+    <Callouts src={img('fig-mastered')} alt="Congrats, you mastered this skill: all five progress dots filled in green, a gold trophy with 5/5 Mastered, and a Continue button to play the game" notes={[
+      { x: 76, y: 21, text: 'All <strong>five</strong> progress dots filled.' },
+      { x: 76, y: 32.2, text: 'A <strong>5/5 Mastered</strong> badge rewards the skill.' },
+      { x: 59.7, y: 96.7, text: '<strong>Continue</strong> leads straight into the real game.' },
+    ]} />
     <p>My teammates designed the other half: a <strong>timed practice round</strong> for advanced players that reuses the beginner strategy, pick two cards and predict the third.</p>
   </section>
 
