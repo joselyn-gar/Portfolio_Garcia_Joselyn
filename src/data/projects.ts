@@ -46,7 +46,7 @@ export const items: Item[] = [
     summary: 'The <strong>startup I founded</strong>: a candle jar that <strong>twists open into a planter</strong> once the candle burns out.',
     role: 'Founder + CEO',
     tags: ['Product', 'Brand', 'Startup'],
-    cover: '/images/releaf/cover.webp',
+    cover: '/images/releaf/cover-card.webp',
     stats: [['Skandalaris Venture Comp.', 'Top 16 of 131'], ['Survey responses', '146'], ['Customers', '26']],
   },
   {
