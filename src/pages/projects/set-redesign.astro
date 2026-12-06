@@ -1,6 +1,6 @@
 ---
 import ProductLayout from '../../layouts/ProductLayout.astro';
-import WhatIDid from '../../components/WhatIDid.astro';
+import ShotTabs from '../../components/ShotTabs.astro';
 
 const proto = 'https://www.figma.com/proto/dujyVQK4IhsJItflQMvmQF/Screens-for-high-fidelty?node-id=94-294&starting-point-node-id=94%3A294';
 const img = (f: string) => `/images/set/${f}.webp`;
@@ -41,85 +41,59 @@ const screens = [
 ---
 <ProductLayout
   slug="set-redesign"
-  eyebrow="HCI · Cognitive load design"
+  eyebrow="Course project · HCI"
   title="SET! Redesign"
   tagline="A tutorial that teaches <strong>first-time players</strong> the card game SET one feature at a time, designed around <strong>cognitive load</strong>."
   hero={img('one-feature')}
   heroAlt="The redesigned SET tutorial: two cards and a blank third, a checklist of the features already filled in, and red, green and purple choices for the missing color"
   links={[['Try the Figma prototype →', proto]]}
-  overview={[['My focus', 'Beginner tutorial'], ['Role', 'Team lead, ideation, lo-fi to hi-fi, Figma prototype'], ['Context', 'CLT final project · team of 4'], ['Tools', 'Paper sketches, Figma']]}
+  overview={[['Type', 'CLT final project'], ['Team', '4 students'], ['My role', 'Team lead, beginner flow, lo-fi to hi-fi, Figma prototype'], ['Tools', 'Paper, Figma']]}
+  brief={{
+    goal: 'Help <strong>first-time players</strong> learn SET’s rules and keep them, without overloading working memory.',
+    results: 'A clickable <strong>3-stage tutorial</strong> in Figma. Each of its <strong>5 beginner screens</strong> was scored on all three cognitive loads before it was built.',
+  }}
 >
-  <WhatIDid heading="From sketch to clickable tutorial." items={[
-    ['Led the team', 'Led our group of 4 through <strong>ideation</strong> and <strong>quick prototyping</strong> on how to make SET learnable for first-time players.'],
-    ['Designed the beginner flow', 'Took the tutorial from <strong>paper sketches</strong> to <strong>high-fidelity screens</strong> in Figma.'],
-    ['Made it work', `Wired the screens into a <a href="${proto}" target="_blank" rel="noopener">clickable prototype ↗</a> with hover and click states.`],
-  ]} />
-
   <section class="chapter">
-    <h2>The problem</h2>
+    <h2>SET overloads new players</h2>
     <p class="lead">Simple rules. Heavy on memory.</p>
-    <p>Every SET card has four features: <strong>color, shape, number and shading</strong>. Each has three options. A SET is three cards where every feature is either all the same or all different.</p>
-    <p>Easy to say. Hard to hold in your head. The original game made it harder: the rules sat in a <strong>separate tab</strong>, and new players faced a full 12-card board on their first try. How do you learn a game when the interface makes you memorize it first?</p>
-    <p class="hmw"><b>How might we</b> help first-time players learn SET’s rules and keep them, without overloading their memory?</p>
+    <p>Every card has four features: <strong>color, shape, number and shading</strong>. A SET is three cards where each feature is all the same or all different. Easy to say. Hard to hold in your head while scanning 12 cards.</p>
+    <p>The original game made it harder. The rules lived in a <strong>separate tab</strong>, and beginners faced the full board on their first try.</p>
   </section>
 
   <section class="chapter">
-    <h2>The user</h2>
-    <p class="lead">A first-time player.</p>
-    <div class="band user">
-      <div>
-        <h3>Who they are</h3>
-        <p>Beginners with <strong>no familiarity</strong> with SET.</p>
-        <h3>Skill to build</h3>
-        <p>Predict the features of the third card needed to complete a SET.</p>
-      </div>
-      <div>
-        <h3>Pain points</h3>
-        <ul class="list">
-          <li>Can’t retain the rules and the four features</li>
-          <li>Trouble spotting valid combinations</li>
-          <li>Lean on trial and error</li>
-          <li>Overloaded by a full 12-card board</li>
-        </ul>
-      </div>
-    </div>
+    <h2>We found 4 pain points</h2>
+    <p class="lead">What first-time players struggle with.</p>
+    <ul class="pains band">
+      <li>They can’t <strong>retain the rules</strong> and the four features</li>
+      <li>They have trouble <strong>spotting valid combinations</strong></li>
+      <li>They lean on <strong>trial and error</strong></li>
+      <li>A full 12-card board <strong>overloads</strong> them</li>
+    </ul>
+    <p class="hmw"><b>How might we</b> help first-time players learn SET’s rules and keep them?</p>
   </section>
 
   <section class="chapter">
-    <h2>Design principles</h2>
+    <h2>Three loads became our rules</h2>
     <p class="lead">Learning is building memory.</p>
-    <p>Cognitive load theory splits mental effort into three kinds. Every screen had to answer to all three.</p>
+    <p>I brought <strong>cognitive load theory</strong> from my human-centered design course into the project. Every screen had to answer to all three loads.</p>
     <ul class="band loads">
-      <li><b>Intrinsic</b><span>How hard the material is. <strong>Keep it manageable</strong>: add difficulty one step at a time.</span></li>
-      <li><b>Extraneous</b><span>Effort the interface wastes. <strong>Cut it</strong>: rules on screen, feedback in place, no restarts.</span></li>
-      <li><b>Germane</b><span>Effort that builds <strong>long-term memory</strong>. Spend it on follow-up questions and hints.</span></li>
+      <li><b>Intrinsic</b><span>How hard the material is. <strong>Add difficulty one step at a time.</strong></span></li>
+      <li><b>Extraneous</b><span>Effort the interface wastes. <strong>Cut it:</strong> rules on screen, feedback in place.</span></li>
+      <li><b>Germane</b><span>Effort that builds memory. <strong>Spend it</strong> on follow-up questions and hints.</span></li>
     </ul>
   </section>
 
   <section class="chapter">
-    <h2>Process</h2>
-    <p class="lead">Sketch, score, build, wire.</p>
-    <ol class="band process">
-      <li><b>Ideate</b><span>Mapped what first-time players struggle with</span></li>
-      <li><b>Sketch</b><span>Drew each tutorial screen on paper</span></li>
-      <li><b>Score</b><span>Checked every sketch against all three loads</span></li>
-      <li><b>Hi-fi</b><span>Rebuilt the screens in Figma</span></li>
-      <li><b>Prototype</b><span>Made every button and option clickable</span></li>
-    </ol>
-  </section>
-
-  <section class="chapter">
-    <h2>Lo-fi to hi-fi</h2>
-    <p class="lead">Five screens, scored on three loads.</p>
-    <p>Each sketch had to justify itself before it moved to Figma. Here’s every beginner screen, from <strong>paper</strong> to <strong>high fidelity</strong>.</p>
+    <h2>I sketched and scored 5 screens</h2>
+    <p class="lead">Paper first, then Figma.</p>
+    <p>I led the team through quick sketches. Each screen had to justify itself on all three loads before it moved to Figma. Switch between the <strong>sketch</strong> and the <strong>Figma</strong> version of each.</p>
     {screens.map((s) => (
       <div class="band step">
         <h3><span class="sn">{s.n}</span> {s.title}</h3>
-        <div class="pair">
-          <figure><img src={img(`lofi-${s.n}`)} alt={s.lofi} loading="lazy" /><figcaption>Lo-fi</figcaption></figure>
-          <span class="arrow" aria-hidden="true">→</span>
-          <figure><img src={img(s.hifi)} alt={s.hifiAlt} loading="lazy" /><figcaption>Hi-fi</figcaption></figure>
-        </div>
+        <ShotTabs tabs={[
+          { label: 'Sketch', src: img(`lofi-${s.n}`), alt: s.lofi },
+          { label: 'Figma', src: img(s.hifi), alt: s.hifiAlt },
+        ]} />
         <dl class="why">
           <div><dt class="in">Intrinsic</dt><dd>{s.loads[0]}</dd></div>
           <div><dt class="ex">Extraneous</dt><dd>{s.loads[1]}</dd></div>
@@ -130,114 +104,67 @@ const screens = [
   </section>
 
   <section class="chapter">
-    <h2>What changed in hi-fi</h2>
+    <h2>Figma sharpened 4 details</h2>
     <p class="lead">Sketches set the logic. Figma set the details.</p>
     <ul class="decide">
-      <li><b>Real game colors.</b> The sketch’s red, green and blue became red, green and purple, so the tutorial matches the real deck.</li>
-      <li><b>Hints stay closed until asked.</b> The hint became a dropdown, so players try first and only open it when stuck.</li>
-      <li><b>Mistakes point to the exact choice.</b> On the full card, each wrong feature gets its own red outline.</li>
-      <li><b>Clear next steps.</b> Buttons became “Let’s practice”, “Check My Card” and “Continue”, one per screen.</li>
+      <li><b>Real game colors.</b> Red, green and blue became red, green and purple, to match the real deck.</li>
+      <li><b>Hints stay closed until asked.</b> Players try first and open the hint only when stuck.</li>
+      <li><b>Mistakes point to the exact choice.</b> Each wrong feature gets its own red outline.</li>
+      <li><b>One clear next step.</b> “Let’s practice”, “Check My Card”, “Continue”: one button per screen.</li>
     </ul>
-    <figure class="band"><img src={img('try-again')} alt="Figma screen: Try again, with the wrong color, shape, number and shading choices each outlined in red and a hint to base the card on features not yet shown" loading="lazy" /><figcaption>Hi-fi recovery state: every wrong feature is outlined, and the right ones stay selected.</figcaption></figure>
+    <figure class="band"><img class="shot" src={img('try-again')} alt="Figma screen: Try again, with the wrong color, shape, number and shading choices each outlined in red and a hint to base the card on features not yet shown" loading="lazy" /><figcaption>Every wrong feature is outlined. The right ones stay selected.</figcaption></figure>
   </section>
 
   <section class="chapter">
-    <h2>The flow</h2>
-    <p class="lead">Three stages, then the real game.</p>
+    <h2>The tutorial ends in the real game</h2>
+    <p class="lead">Three stages, built to stick.</p>
     <ol class="band stages">
-      <li><b>Stage 1 · Learn</b><span>What a SET is, with the four features on screen.</span></li>
-      <li><b>Stage 2 · One feature at a time</b><span>Complete a card, name the pattern, recover with hints. Repeats for color, shape, number and shading.</span></li>
-      <li><b>Stage 3 · Put it together</b><span>Build the whole card. Five correct earns a 5/5 Mastered badge and opens the full 12-card game.</span></li>
+      <li><b>Learn</b><span>What a SET is, with the four features on screen.</span></li>
+      <li><b>One feature at a time</b><span>Complete a card, name the pattern, recover with hints. Repeats for all four features.</span></li>
+      <li><b>Put it together</b><span>Build the whole card. Five in a row earns a Mastered badge and opens the full game.</span></li>
     </ol>
+    <p>My teammates designed the other half: a <strong>timed practice round</strong> for advanced players that reuses the beginner strategy, pick two cards and predict the third.</p>
   </section>
 
   <section class="chapter">
-    <h2>How it builds memory</h2>
-    <p class="lead">From working memory to long-term memory.</p>
+    <h2>Results and lessons</h2>
+    <p class="lead">A playable tutorial, and three lessons.</p>
+    <p>We delivered a <a href={proto} target="_blank" rel="noopener">clickable Figma prototype ↗</a> of the full beginner flow. We didn’t run user tests, so the next step is to test it with first-time players, along with more skills like spotting a board with no SET.</p>
     <ul class="decide">
-      <li><b>Rules move off the tab and into memory.</b> Learning one feature at a time, with a question after each win, helps players keep the rules.</li>
-      <li><b>Mistakes become lessons.</b> Hints and in-place feedback keep players reasoning instead of guessing.</li>
-      <li><b>Returning players get a step up.</b> Building the full card works as an intermediate challenge for anyone who has played before.</li>
-      <li><b>Players arrive ready.</b> By the time they reach the full board, they’ve already practiced the core skill.</li>
+      <li><b>Design with intention.</b> Every design choice needs a reason. Scoring screens on three loads made us explain why each element earned its place.</li>
+      <li><b>Theory works in practice.</b> I turned what I learned about cognitive load into real screens.</li>
+      <li><b>Leading a team.</b> Leading a group of 4 taught me how to keep a team moving through ideation and quick prototyping.</li>
     </ul>
-  </section>
-
-  <section class="chapter">
-    <h2>The other half</h2>
-    <p class="lead">Advanced players, designed by my teammates.</p>
-    <p>My teammates designed a <strong>timed practice round</strong> for experienced players who want more speed. It reuses the beginner strategy: <strong>pick two cards, predict the third</strong>.</p>
-    <figure class="band"><img src={img('find-a-set')} alt="The advanced practice round designed by teammates: a nine-card board with three cards selected, a timer and a search tip" loading="lazy" /></figure>
-  </section>
-
-  <section class="chapter">
-    <h2>What’s next</h2>
-    <p class="lead">More beginner skills to test.</p>
-    <ul class="list">
-      <li>Find a SET where none of the four features are shared</li>
-      <li>Narrow the search to cards with a shared feature, like three red cards</li>
-      <li>Find multiple SETs that share the same starting card</li>
-      <li>Decide whether a board has a valid SET at all</li>
-    </ul>
-  </section>
-
-  <section class="chapter">
-    <h2>What I learned</h2>
-    <ul class="decide">
-      <li><b>Design with intention.</b> Every design choice needs a reason. Scoring each screen on three loads meant we had to explain why every element earned its place.</li>
-      <li><b>Cognitive load, in practice.</b> I brought what I learned in my <strong>human-centered design course</strong> into this project and turned the theory into real screens.</li>
-      <li><b>Project management.</b> Leading a group of 4 taught me how to keep a team moving through <strong>ideation and quick prototyping</strong>.</li>
-    </ul>
-    <p class="ctas"><a class="btn" href={proto} target="_blank" rel="noopener">Try the Figma prototype →</a></p>
   </section>
 </ProductLayout>
 
 <style>
-  .chapter h3 { margin: 28px 0 8px; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .chapter h3 { margin: 0 0 12px; font-size: 1.2rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
   .hmw { margin-top: 20px !important; padding: 16px 20px; border-radius: 16px; background: var(--white); color: var(--ink) !important; }
-  .hmw b { margin-right: 4px; }
-  .user { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .user > div { padding: 22px 24px; border-radius: 20px; background: var(--white); }
-  .user h3 { margin: 0 0 4px; font-size: 1rem; }
-  .user h3 + p { margin: 0 0 16px; color: var(--ink-2); }
-  .list { padding-left: 1.2em; margin: 8px 0 0; color: var(--ink-2); font-size: 1.02rem; line-height: 1.6; }
-  .list li { margin-bottom: 4px; }
+  .pains { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .pains li { padding: 16px 18px; border-radius: 16px; background: var(--white); color: var(--ink-2); line-height: 1.5; }
+  .pains strong { color: var(--ink); }
   .loads { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .loads li { padding: 22px; border-radius: 20px; background: var(--white); border-top: 4px solid var(--c); }
   .loads li:nth-child(1) { --c: #c0392b; } .loads li:nth-child(2) { --c: #7d3c98; } .loads li:nth-child(3) { --c: #2e7d32; }
-  .loads b { display: block; font-size: 1.2rem; margin-bottom: 6px; }
+  .loads b { display: block; font-size: 1.15rem; margin-bottom: 6px; }
   .loads span { color: var(--ink-2); line-height: 1.5; }
-  .process { list-style: none; padding: 0; counter-reset: p; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  .process li { counter-increment: p; padding: 18px; border-radius: 18px; background: var(--white); }
-  .process li::before { content: '0' counter(p); display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink-3); margin-bottom: 8px; }
-  .process b { display: block; margin-bottom: 4px; }
-  .process span { color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
-  .step { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
-  .step h3 { margin-top: 0; display: flex; align-items: center; gap: 10px; }
+  .step { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--line); }
   .sn { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-size: 0.85rem; font-weight: 700; }
-  .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; }
-  .pair figure { margin: 0; }
-  .pair img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-  .pair figcaption { margin-top: 8px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-  .arrow { font-size: 1.6rem; color: var(--ink-3); }
-  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 0; }
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; }
   .why div { padding: 14px 16px; border-radius: 14px; background: var(--white); }
   .why dt { display: inline-block; margin-bottom: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; }
   .why dt.in { background: #c0392b; } .why dt.ex { background: #7d3c98; } .why dt.ge { background: #2e7d32; }
   .why dd { margin: 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.5; }
-  .stages { list-style: none; padding: 0; display: grid; gap: 12px; }
-  .stages li { padding: 18px 20px; border-radius: 18px; background: var(--white); }
+  .shot { border: 1px solid var(--line); border-radius: 12px; }
+  .stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; counter-reset: s; }
+  .stages li { counter-increment: s; padding: 18px; border-radius: 18px; background: var(--white); }
+  .stages li::before { content: 'Stage ' counter(s); display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
   .stages b { display: block; margin-bottom: 4px; }
-  .stages span { color: var(--ink-2); line-height: 1.5; }
+  .stages span { color: var(--ink-2); line-height: 1.5; font-size: 0.96rem; }
   .decide { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
   .decide li { padding-left: 16px; border-left: 3px solid var(--line); color: var(--ink-2); line-height: 1.55; }
   .decide b { color: var(--ink); }
-  .chapter > figure.band { margin-top: 28px; }
-  .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px !important; }
-  @media (max-width: 860px) {
-    .process { grid-template-columns: repeat(2, 1fr); }
-    .pair { grid-template-columns: 1fr; }
-    .arrow { transform: rotate(90deg); justify-self: center; }
-    .why { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) { .user, .loads { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .why, .stages { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .pains, .loads { grid-template-columns: 1fr; } }
 </style>

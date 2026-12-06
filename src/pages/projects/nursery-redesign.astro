@@ -1,6 +1,6 @@
 ---
 import ProductLayout from '../../layouts/ProductLayout.astro';
-import WhatIDid from '../../components/WhatIDid.astro';
+import ShotTabs from '../../components/ShotTabs.astro';
 
 const img = (f: string) => `/images/nursery/${f}.webp`;
 
@@ -12,135 +12,113 @@ const rounds = [
 ---
 <ProductLayout
   slug="nursery-redesign"
-  eyebrow="HCI · Information architecture"
+  eyebrow="Course project · HCI"
   title="Nursery School Redesign"
   tagline="Reorganizing the WashU Nursery School website so parents find answers on the first try, guided by <strong>information scent</strong> and three rounds of <strong>user testing</strong>."
   hero={img('home-after')}
   heroAlt="The redesigned Nursery School home page: a reorganized nav bar and the school philosophy in a card over the hero photo, above a Visit Our School call to action"
-  overview={[['Role', 'Consensus builder, About + Summer Camp pages, front-end code'], ['Context', 'Human-centered design course · team of 4'], ['Methods', 'Affinity diagram, information foraging tests'], ['Tools', 'HTML, CSS, VS Code']]}
+  overview={[['Type', 'Human-centered design course'], ['Team', 'Bea, Karth, Soha and me'], ['My role', 'Consensus builder, About + Summer Camp pages, HTML/CSS'], ['Methods', 'Affinity diagram, 3 rounds of user testing']]}
+  brief={{
+    goal: 'In Round 1, <strong>no tester</strong> found how the school helps a child who needs support. We wanted parents to reach every answer by following the labels.',
+    results: 'After we added a <strong>Student Support</strong> page, that task went from <strong>0 to 2 of 3</strong> testers. Labels now say when and who information applies to.',
+  }}
 >
-  <WhatIDid heading="Reorganize, test, recode, repeat." items={[
-    ['Mapped the content', 'Helped break the site into topics with an <strong>affinity diagram</strong> and regroup it around what parents need.'],
-    ['Owned two pages', 'Redesigned the <strong>About</strong> and <strong>Summer Camp</strong> pages, plus nav relabels like Staff to <strong>Meet Us</strong>.'],
-    ['Coded it', 'Built the changes in <strong>HTML and CSS</strong> in VS Code, then tested and iterated each round.'],
-  ]} />
-
   <section class="chapter">
-    <h2>The problem</h2>
-    <p class="lead">Information lived where parents didn’t look.</p>
-    <p>A parent looking for the handbook would click <strong>Parent Resources</strong>. It lived under About. Enrichment programs sat under Classrooms, while Bear Tracks showed up under both Classrooms and Summer Camp. Every wrong guess meant backtracking.</p>
-    <p>That’s an <strong>information foraging</strong> problem. People follow the label that “smells” most like their goal. When the label doesn’t lead to the answer, they burn time and give up.</p>
-    <p class="hmw"><b>How might we</b> organize the site so every label leads parents straight to what they expect?</p>
+    <h2>Answers lived where parents didn’t look</h2>
+    <p class="lead">An information foraging problem.</p>
+    <p>A parent looking for the handbook would click <strong>Parent Resources</strong>. It lived under About. Enrichment sat under Classrooms, and Bear Tracks showed up in two places. Every wrong guess meant backtracking.</p>
+    <p>People follow the label that “smells” most like their goal. When it doesn’t lead to the answer, they burn time and give up.</p>
   </section>
 
   <section class="chapter">
-    <h2>Affinity diagram</h2>
+    <h2>An affinity diagram rebuilt the site map</h2>
     <p class="lead">Break it apart, then regroup by goal.</p>
-    <p>We split every page, and the PDFs, into <strong>individual topics</strong> instead of treating pages as fixed units. Then we clustered them by what a parent is trying to do. That became a new hierarchy: Home, About, Programs, Meet Us, Classrooms, Calendar, Admission, Get Involved and Parent Resources.</p>
-    <div class="band cols">
-      <figure><img src={img('affinity-programs')} alt="Affinity diagram cluster for Programs: Summer Camp, Enrichment Programs and Bear Tracks, each with sticky notes for descriptions, PDFs, photos and staff" loading="lazy" /><figcaption>Programs: offerings outside the regular classroom, grouped together.</figcaption></figure>
-      <figure><img src={img('affinity-classrooms')} alt="Affinity diagram cluster for Classrooms: the curriculum overview and each classroom by age group, with notes for descriptions, newsletters, goals, schedules and teachers" loading="lazy" /><figcaption>Classrooms: organized by age, so parents find their child’s class.</figcaption></figure>
-    </div>
-    <p class="note">The final site shifted as testing changed the layout, but these clusters set the starting structure.</p>
+    <p>We split every page and PDF into <strong>individual topics</strong>, then clustered them by what a parent is trying to do. That became 9 sections: Home, About, Programs, Meet Us, Classrooms, Calendar, Admission, Get Involved and Parent Resources.</p>
+    <ShotTabs tabs={[
+      { label: 'Programs', src: img('affinity-programs'), alt: 'Affinity diagram cluster for Programs: Summer Camp, Enrichment Programs and Bear Tracks, each with sticky notes for descriptions, PDFs, photos and staff', caption: 'Programs: everything outside the regular classroom, together.' },
+      { label: 'Classrooms', src: img('affinity-classrooms'), alt: 'Affinity diagram cluster for Classrooms: the curriculum overview and each classroom by age group, with notes for descriptions, newsletters, goals, schedules and teachers', caption: 'Classrooms: organized by age, so parents find their child’s class.' },
+    ]} />
   </section>
 
   <section class="chapter">
-    <h2>Testing</h2>
+    <h2>Testing exposed 3 failure points</h2>
     <p class="lead">Three rounds, tracked click by click.</p>
-    <p>Each round, users completed real parent tasks, like finding summer camp hours or how the school supports a child who needs help. We logged their <strong>clicks, scrolls and paths</strong>, then mapped where they got lost.</p>
+    <p>Testers completed real parent tasks while we logged their <strong>clicks, scrolls and paths</strong>. Where they got lost told us what to fix.</p>
+    <ul class="band fails">
+      <li><b>Answers hidden in PDFs.</b> The book topics lived only in newsletter PDFs. Testers reached the right page and still left empty-handed.</li>
+      <li><b>No label for “help”.</b> One tester visited <strong>6 pages</strong> looking for how the school supports a child. No label described it.</li>
+      <li><b>Strong label, wrong content.</b> Testers looking for camp hours landed on the school-year Hours page and answered with the wrong times.</li>
+    </ul>
     <div class="band rounds">
       {rounds.map((x) => (
         <div><b>{x.r}</b><span class="t">Tested: {x.tested}</span><p>{x.result}</p><p class="why">{x.why}</p></div>
       ))}
     </div>
-    <div class="band bigstats">
-      <div><b>0 → 2</b><span>of 3 users completed the Help task after we added Student Support</span></div>
-      <div><b>6</b><span>pages one Round 1 tester visited without finding the Help answer</span></div>
-      <div><b>3</b><span>rounds of testing and iteration</span></div>
-    </div>
   </section>
 
   <section class="chapter">
-    <h2>My focus: Summer Camp</h2>
-    <p class="lead">One label, two sets of hours.</p>
-    <p>Parents asking “what are the camp hours?” kept landing on the school-year <strong>Hours</strong> page. It matched their keyword exactly, so they answered 9 to 3:15 instead of the camp’s 9:00 to 12:30. A strong label pointing to the wrong content is worse than a weak one.</p>
-    <p>I moved Summer Camp into its own nav item and rebuilt the page so <strong>dates and hours come first</strong>, in a clearly labeled section. Later rounds renamed the competing pages to “School Year Hours” and “School Year - Extended Day”, so the two sets of hours stopped competing.</p>
-    <div class="band ba">
-      <figure><img src={img('camp-before')} alt="Before: the Summer Camp page with the logo, registration note, photos and paragraphs stacked in one column, and hours and tuition at the bottom" loading="lazy" /><figcaption><b class="tag b">Before</b> Hours and tuition at the bottom of one long column.</figcaption></figure>
-      <figure><img src={img('camp-after')} alt="After: the Summer Camp page with Summer Camp, Facilities and Swimming Lessons sections and a Registration sidebar with the camp brochure" loading="lazy" /><figcaption><b class="tag a">After</b> Clear sections and a registration sidebar.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="chapter">
-    <h2>My focus: About</h2>
+    <h2>I rebuilt About around labeled sections</h2>
     <p class="lead">One place to understand the school.</p>
-    <p>The original page was one long block of text with a stray photo. About became the home for general school information, with <strong>labeled sections</strong> for history and mission, community, research and teacher training, and the campus. Parent survey quotes moved here from the home, tuition and classroom pages, where they got in the way of what users came for.</p>
-    <p>A row of <strong>quick links</strong> under the intro points to Tuition, Meet Us, the Parent Handbook and Hours of Operation, so parents can jump to related pages without going back to the nav.</p>
-    <div class="band ba">
-      <figure><img src={img('about-before')} alt="Before: the About page with a wide photo banner, one long block of text, a small photo floating in the paragraphs and a sidebar of links" loading="lazy" /><figcaption><b class="tag b">Before</b> One long block of text.</figcaption></figure>
-      <figure><img src={img('about-after')} alt="After: the About page with Our History and Mission beside a photo, labeled sections, a row of quick links and parent survey quotes" loading="lazy" /><figcaption><b class="tag a">After</b> Labeled sections and quick links.</figcaption></figure>
-    </div>
+    <p>The original About page was one long block of text. I split it into <strong>labeled sections</strong>, moved parent quotes here from pages where they got in the way, and added <strong>quick links</strong> to Tuition, Meet Us, the Parent Handbook and Hours.</p>
+    <ShotTabs tall tabs={[
+      { label: 'Before', src: img('about-before'), alt: 'Before: the About page with a wide photo banner, one long block of text, a small photo floating in the paragraphs and a sidebar of links' },
+      { label: 'After', src: img('about-after'), alt: 'After: the About page with Our History and Mission beside a photo, labeled sections, a row of quick links and parent survey quotes' },
+    ]} />
   </section>
 
   <section class="chapter">
-    <h2>Before and after</h2>
-    <p class="lead">Labels with stronger scent.</p>
-    <h3>Navigation</h3>
-    <p>The Classrooms menu now shows <strong>ages and sessions</strong>, so a parent of a 3-year-old in the mornings knows which class is theirs. Enrichment programs and the extended day moved to their own columns.</p>
-    <div class="band ba">
-      <figure><img src={img('menu-before')} alt="Before: a single Classrooms dropdown listing class names like Teddy Bears and Bear Cubs with no ages, plus Bear Tracks and Enrichment Program" loading="lazy" /><figcaption><b class="tag b">Before</b> Class names only.</figcaption></figure>
-      <figure><img src={img('menu-after')} alt="After: a Classrooms mega menu with Curriculum Overview, Enrichment Programs by subject, and each class with its age range and morning or afternoon session" loading="lazy" /><figcaption><b class="tag a">After</b> Ages, sessions and grouped programs.</figcaption></figure>
-    </div>
-    <h3>Home page</h3>
-    <p>The school’s philosophy moved into the hero, the call to visit got a <strong>stronger button</strong>, and parent quotes moved to About, where they fit.</p>
-    <div class="band ba">
-      <figure><img src={img('home-before')} alt="Before: the home page with a large hero photo, the philosophy as plain text below it, a pale Contact Us link and a red parent quote carousel" loading="lazy" /><figcaption><b class="tag b">Before</b></figcaption></figure>
-      <figure><img src={img('home-after')} alt="After: the home page with the philosophy in a card over the hero photo and a solid red Contact Us button" loading="lazy" /><figcaption><b class="tag a">After</b></figcaption></figure>
-    </div>
-    <h3>Enrichment programs</h3>
-    <p>A wall of text and links became <strong>four cards</strong>, one per subject, with the details a click away.</p>
-    <div class="band ba">
-      <figure><img src={img('enrich-before')} alt="Before: the Enrichment Programs page with long paragraphs and dozens of lesson links for art, music, Spanish and nature in one column" loading="lazy" /><figcaption><b class="tag b">Before</b></figcaption></figure>
-      <figure><img src={img('enrich-after')} alt="After: the Enrichment Programs page with four cards, Art, Music, Spanish and Nature, each with a Learn more link, above the staff list" loading="lazy" /><figcaption><b class="tag a">After</b></figcaption></figure>
-    </div>
+    <h2>I moved camp hours where parents look</h2>
+    <p class="lead">One label, two sets of hours.</p>
+    <p>Testers asking for camp hours kept matching the school-year <strong>Hours</strong> page and answering 9 to 3:15 instead of 9:00 to 12:30. I gave Summer Camp its own nav item and rebuilt the page with clear sections. Later rounds renamed the competing pages “<strong>School Year</strong> Hours” and “<strong>School Year</strong> - Extended Day”.</p>
+    <ShotTabs tall tabs={[
+      { label: 'Before', src: img('camp-before'), alt: 'Before: the Summer Camp page with the logo, registration note, photos and paragraphs stacked in one column, and hours and tuition at the bottom' },
+      { label: 'After', src: img('camp-after'), alt: 'After: the Summer Camp page with Summer Camp, Facilities and Swimming Lessons sections and a Registration sidebar with the camp brochure' },
+    ]} />
   </section>
 
   <section class="chapter">
-    <h2>Challenges</h2>
-    <p class="lead">Agreeing on what belongs where.</p>
-    <p>With four people sorting the same content, the hardest part was <strong>reaching consensus</strong> on which cluster each topic belonged in.</p>
-    <p>I became the <strong>consensus builder</strong>. I kept the group moving through disagreements and got us to the finish line with a redesign we were proud of.</p>
-  </section>
-
-  <section class="chapter">
-    <h2>What I learned</h2>
+    <h2>Stronger labels across the site</h2>
+    <p class="lead">Every label says where it leads.</p>
     <ul class="decide">
-      <li><b>User testing reveals what you can’t see.</b> Watching real paths showed exactly where people foraged, backtracked and gave up.</li>
-      <li><b>Labeling is key.</b> A label has to say what’s on the page, and when it applies, or it sends people the wrong way.</li>
+      <li><b>Classrooms show ages and sessions,</b> so a parent of a 3-year-old in the mornings knows which class is theirs.</li>
+      <li><b>The home page leads with the philosophy</b> and a stronger Visit Our School button.</li>
+      <li><b>Enrichment became four cards,</b> one per subject, instead of a wall of links.</li>
+    </ul>
+    <ShotTabs tall tabs={[
+      { label: 'Nav before', src: img('menu-before'), alt: 'Before: a single Classrooms dropdown listing class names with no ages, plus Bear Tracks and Enrichment Program' },
+      { label: 'Nav after', src: img('menu-after'), alt: 'After: a Classrooms mega menu with Curriculum Overview, Enrichment Programs by subject, and each class with its age range and session' },
+      { label: 'Home before', src: img('home-before'), alt: 'Before: the home page with a large hero photo, the philosophy as plain text, a pale Contact Us link and a parent quote carousel' },
+      { label: 'Home after', src: img('home-after'), alt: 'After: the home page with the philosophy in a card over the hero photo and a solid red Contact Us button' },
+      { label: 'Enrichment before', src: img('enrich-before'), alt: 'Before: the Enrichment Programs page with long paragraphs and dozens of lesson links in one column' },
+      { label: 'Enrichment after', src: img('enrich-after'), alt: 'After: the Enrichment Programs page with four cards, Art, Music, Spanish and Nature, above the staff list' },
+    ]} />
+  </section>
+
+  <section class="chapter">
+    <h2>Results and lessons</h2>
+    <p class="lead">A site you can navigate by label.</p>
+    <p>The clearest win: the Help task went from <strong>0 to 2 of 3</strong> testers once it had its own Student Support page. Summer Camp and Teacher Tenure stayed mixed in Round 2, which drove the Round 3 relabels.</p>
+    <p>With four people sorting the same content, <strong>reaching consensus</strong> was the hardest part. I became the consensus builder and got us to the finish line with a redesign we were proud of.</p>
+    <ul class="decide">
+      <li><b>User testing reveals what you can’t see.</b> Real paths showed exactly where people foraged, backtracked and gave up.</li>
+      <li><b>Labeling is key.</b> A label has to say what’s on the page, and when it applies.</li>
       <li><b>Strong information scent makes a site intuitive.</b> When the first plausible link is also the right one, people stop guessing.</li>
     </ul>
   </section>
 </ProductLayout>
 
 <style>
-  .chapter h3 { margin: 32px 0 8px; font-size: 1.25rem; letter-spacing: -0.02em; }
-  .hmw { margin-top: 20px !important; padding: 16px 20px; border-radius: 16px; background: var(--white); color: var(--ink) !important; }
-  .hmw b { margin-right: 4px; }
-  .cols figure img { border: 1px solid var(--line); background: #fff; }
-  .note { color: var(--ink-3); font-size: 0.92rem; margin-top: 16px !important; }
-  .rounds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .rounds > div { padding: 22px; border-radius: 20px; background: var(--white); }
-  .rounds b { display: block; font-size: 1.15rem; }
-  .rounds .t { display: block; margin: 4px 0 10px; font-size: 0.85rem; color: var(--ink-3); }
-  .rounds p { margin: 0 0 8px; color: var(--ink); line-height: 1.5; font-size: 0.98rem; }
+  .fails { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .fails li { padding: 18px 20px; border-radius: 18px; background: var(--white); color: var(--ink-2); line-height: 1.5; font-size: 0.98rem; }
+  .fails b { display: block; margin-bottom: 4px; color: var(--ink); }
+  .rounds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .rounds > div { padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line); }
+  .rounds b { display: block; font-size: 1.05rem; }
+  .rounds .t { display: block; margin: 4px 0 8px; font-size: 0.85rem; color: var(--ink-3); }
+  .rounds p { margin: 0 0 6px; color: var(--ink); line-height: 1.5; font-size: 0.95rem; }
   .rounds .why { color: var(--ink-2); }
-  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-  .ba figure { margin: 0; }
-  .ba img { width: 100%; max-height: 560px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 12px; }
-  .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; }
-  .tag.b { background: #8a8a8a; } .tag.a { background: #a51417; }
-  .decide { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
+  .decide { list-style: none; padding: 0; margin: 16px 0 24px; display: grid; gap: 14px; }
   .decide li { padding-left: 16px; border-left: 3px solid var(--line); color: var(--ink-2); line-height: 1.55; }
   .decide b { color: var(--ink); }
-  @media (max-width: 760px) { .rounds, .ba { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .fails, .rounds { grid-template-columns: 1fr; } }
 </style>

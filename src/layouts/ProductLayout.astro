@@ -16,8 +16,9 @@ interface Props {
   section?: 'projects' | 'playground';
   heroTall?: boolean;
   overview?: [string, string][]; // at-a-glance facts: context, deliverable, tools, team // portrait hero: shown narrower so it fits the screen
+  brief?: { goal: string; results: string }; // case study brief: the goal and key results, under the overview (may contain <strong>)
 }
-const { slug, eyebrow, title, tagline, hero, heroAlt, summary = [], section = 'projects', heroTall = false, overview = [], links = [] } = Astro.props;
+const { slug, eyebrow, title, tagline, hero, heroAlt, summary = [], section = 'projects', heroTall = false, overview = [], links = [], brief } = Astro.props;
 const item = items.find((i) => i.slug === slug)!;
 const next = nextItem(slug);
 ---
@@ -36,6 +37,12 @@ const next = nextItem(slug);
         <dl class="overview" aria-label="Project overview">
           {overview.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
+      )}
+      {brief && (
+        <div class="brief">
+          <div><h2>The goal</h2><p set:html={brief.goal}></p></div>
+          <div><h2>Key results</h2><p set:html={brief.results}></p></div>
+        </div>
       )}
       <img class:list={['p-hero-img', { tall: heroTall }]} src={hero} alt={heroAlt} />
     </header>
@@ -75,6 +82,12 @@ const next = nextItem(slug);
   .role { display: inline-flex; align-items: center; gap: 10px; margin: 0 auto 22px; padding: 7px 16px 7px 7px; border-radius: 999px; background: var(--paper-2); font-weight: 600; font-size: 0.95rem; color: var(--ink); }
   .overview { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; max-width: 900px; margin: 30px auto 0; padding: 18px 0 0; border-top: 1px solid var(--line); text-align: left; }
   .overview div { min-width: 0; }
+  .brief { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; text-align: left; }
+  .brief > div { padding: 18px 20px; border-radius: 18px; background: var(--white); }
+  .brief h2 { margin: 0 0 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .brief p { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+  .brief p :global(strong) { color: var(--ink); }
+  @media (max-width: 640px) { .brief { grid-template-columns: 1fr; } }
   .overview dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
   .overview dd { margin: 2px 0 0; font-weight: 600; font-size: 0.98rem; }
   .role { max-width: calc(100% - 8px); text-align: left; }
