@@ -1,0 +1,108 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const img = (f: string) => `/images/permissions/${f}.webp`;
+
+const facets = [
+  ['Attitude toward risk', 'Risk-averse users avoid clicking things they don’t understand. Risk-tolerant users try and see.'],
+  ['Information processing', 'Comprehensive users read everything before acting. Selective users act on the first promising cue.'],
+  ['Confidence', 'Users with low computer self-efficacy blame themselves when something goes wrong, and give up sooner.'],
+  ['Learning style', 'Tinkerers explore by clicking around. Process-oriented users want a clear path to follow.'],
+];
+---
+<ProductLayout
+  slug="permissions-redesign"
+  eyebrow="HCI · Inclusive design"
+  title="Admin Permissions Redesign"
+  tagline="Redesigning a file-permissions dialog for the users it left behind, using <strong>cognitive facets</strong> and <strong>cognitive walkthroughs</strong>."
+  hero={img('final')}
+  heroAlt="The final permissions dialog: an Add new user button and an inherit permissions toggle at the top, a table of users with an access level dropdown and a Remove button for each, and a collapsible Customizable Permissions section"
+  overview={[['Context', 'Human-centered design course'], ['Methods', 'Cognitive facets, cognitive walkthroughs'], ['Focus', 'Admin permission settings']]}
+>
+  <section class="chapter">
+    <h2>The problem</h2>
+    <p class="lead">Built for one kind of user.</p>
+    <p>The original permissions dialog is a grid of <strong>12 unlabeled checkboxes</strong>. Allow or Deny, for six permissions, per user. No explanations. No warning before you lose changes. Inheritance is hidden behind “Advanced.”</p>
+    <p>That works if you’re confident and comfortable experimenting. What about an admin who is careful, reads everything first, and worries about breaking access for their whole team?</p>
+    <figure class="band narrow"><img src={img('original')} alt="The original permissions dialog: a list of employees, Add and Remove buttons, and a grid of Allow and Deny checkboxes for Read, Write, Read_Execute, Modify, Full_control and Special_permissions" loading="lazy" /><figcaption><b class="tag b">Original</b> A checkbox grid with no guidance.</figcaption></figure>
+  </section>
+
+  <section class="chapter">
+    <h2>The lens</h2>
+    <p class="lead">Cognitive facets: who gets left behind?</p>
+    <p>People approach software differently. We used <strong>cognitive facets</strong> to find which users the interface underserves.</p>
+    <div class="band facets">
+      {facets.map(([k, v]) => <div><b>{k}</b><span>{v}</span></div>)}
+    </div>
+    <p>The original design rewards the <strong>risk-tolerant tinkerer</strong>. It underserves users who are risk-averse, process-oriented, comprehensive and less confident.</p>
+  </section>
+
+  <section class="chapter">
+    <h2>The method</h2>
+    <p class="lead">Cognitive walkthroughs instead of user tests.</p>
+    <p>When user testing isn’t feasible, UX designers step through a task as a specific user and ask, at every step: <strong>Will they know what to do? Will they see how? Will they understand the feedback?</strong> We walked through permission tasks as the underserved user and marked every place they’d stall.</p>
+  </section>
+
+  <section class="chapter">
+    <h2>Iteration 1</h2>
+    <p class="lead">Explain, label, protect.</p>
+    <ol class="band changes">
+      <li><b>Clearer labels.</b> “Add…” became <strong>Add new user</strong>, and a hint says to select a user to edit their permissions.</li>
+      <li><b>Inheritance up front.</b> An <strong>Include inheritance</strong> toggle moved next to Add and Remove, out of the Advanced menu.</li>
+      <li><b>“?” on every permission.</b> Hover to read what Read, Write or Modify actually allows.</li>
+      <li><b>A safety net.</b> A <strong>Discard changes?</strong> pop-up stops you from losing unsaved edits.</li>
+    </ol>
+    <div class="band cols">
+      <figure><img src={img('iter-info')} alt="Iteration 1: an info tooltip next to Group or user names explaining that selecting a user shows their permissions and that group permissions apply to every member" loading="lazy" /><figcaption>Tooltips explain before users commit.</figcaption></figure>
+      <figure><img src={img('iter-tooltip')} alt="Iteration 1: a tooltip on the Read permission saying it allows users to open and view files or folders, with the inheritance toggle switched on" loading="lazy" /><figcaption>Every permission says what it does.</figcaption></figure>
+    </div>
+    <figure class="band"><img src={img('iter-discard')} alt="Iteration 1: a Discard changes pop-up warning about unsaved permission changes, with Keep editing and Discard changes buttons" loading="lazy" /><figcaption>No more silently lost work.</figcaption></figure>
+  </section>
+
+  <section class="chapter">
+    <h2>Final design</h2>
+    <p class="lead">One decision per user.</p>
+    <p>The checkbox grid became a table. Each user gets <strong>one access-level dropdown</strong> and their own Remove button. The full set of checkboxes still lives under <strong>Customizable Permissions</strong>, collapsed until needed, so experts keep control without overwhelming everyone else.</p>
+    <div class="band ba">
+      <figure><img src={img('original')} alt="Before: the original checkbox grid dialog" loading="lazy" /><figcaption><b class="tag b">Before</b></figcaption></figure>
+      <figure><img src={img('final')} alt="After: the final dialog with a user table, access level dropdowns, an inheritance toggle and collapsible custom permissions" loading="lazy" /><figcaption><b class="tag a">After</b></figcaption></figure>
+    </div>
+    <h3>How each change serves a facet</h3>
+    <ul class="decide">
+      <li><b>Risk-averse.</b> The discard warning and per-user Remove buttons make every action reversible and clear.</li>
+      <li><b>Comprehensive.</b> Tooltips put the explanation right where the decision is made.</li>
+      <li><b>Low confidence.</b> One dropdown per user replaces 12 checkboxes, so there’s less to get wrong.</li>
+      <li><b>Process-oriented.</b> A clear order: add a user, choose a level, customize only if needed.</li>
+      <li><b>Tinkerers still win.</b> Custom permissions and Advanced are one click away.</li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <h2>What I learned</h2>
+    <ul class="decide">
+      <li><b>Design for the user who isn’t like you.</b> Facets made it obvious who the original interface quietly excluded.</li>
+      <li><b>Walkthroughs are a real research tool.</b> Stepping through as a specific user surfaces problems even without live testing.</li>
+      <li><b>Inclusive design helps everyone.</b> Clearer labels and safety nets don’t slow down confident users.</li>
+    </ul>
+  </section>
+</ProductLayout>
+
+<style>
+  .chapter h3 { margin: 32px 0 8px; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .chapter > figure.narrow { max-width: 380px; margin-left: 0; margin-right: auto; }
+  .narrow img, .cols img, .ba img, .chapter > figure.band img { border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .facets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .facets div { padding: 18px 20px; border-radius: 18px; background: var(--white); }
+  .facets b { display: block; margin-bottom: 4px; }
+  .facets span { color: var(--ink-2); line-height: 1.5; font-size: 0.98rem; }
+  .changes { padding-left: 1.3em; display: grid; gap: 10px; color: var(--ink-2); line-height: 1.55; }
+  .changes b { color: var(--ink); }
+  .ba { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: start; }
+  .ba figure { margin: 0; }
+  .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; }
+  .tag.b { background: #8a8a8a; } .tag.a { background: #2f5aa8; }
+  .decide { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
+  .decide li { padding-left: 16px; border-left: 3px solid var(--line); color: var(--ink-2); line-height: 1.55; }
+  .decide b { color: var(--ink); }
+  @media (max-width: 760px) { .facets, .ba { grid-template-columns: 1fr; } }
+</style>
