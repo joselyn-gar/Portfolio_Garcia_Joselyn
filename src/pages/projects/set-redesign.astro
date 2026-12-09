@@ -58,9 +58,8 @@ const screens = [
   <Phase n={1} title="Discover" sub="Why new players give up on SET." />
 <section class="chapter split">
     <h2>Initial research</h2>
-    <p class="lead">Simple rules. Heavy on memory.</p>
-    <p>Every card has four features: <strong>color, shape, number and shading</strong>. A SET is three cards where each feature is all the same or all different. Easy to say. Hard to hold in your head while scanning 12 cards.</p>
-    <p>The original game made it harder:</p>
+    <p>SET looks simple. Every card has four features: <strong>color, shape, number and shading</strong>. A SET is three cards where each feature is all the same or all different. Easy to say. Hard to hold in your head while scanning 12 cards.</p>
+    <p>The online version we started from made it even harder for beginners.</p>
     <Callouts src={img('original-game')} alt="The original SET game on smart-games.org: a Rules link in the top bar, a 12-card board, and a pink banner that says It's not a set" notes={[
       { x: 27.5, y: 6, text: 'The rules sit behind a <strong>separate tab</strong>, so players must remember them.' },
       { x: 51.5, y: 48, text: 'Beginners face the <strong>full 12-card board</strong> on their first try.' },
@@ -70,7 +69,7 @@ const screens = [
 
 <section class="chapter split">
     <h2>Pain points</h2>
-    <p class="lead">What first-time players struggle with.</p>
+    <p>We looked at where first-time players get stuck and found four pain points.</p>
     <ul class="pains band">
       <li>They can’t <strong>retain the rules</strong> and the four features</li>
       <li>They have trouble <strong>spotting valid combinations</strong></li>
@@ -79,7 +78,7 @@ const screens = [
     </ul>
   </section>
 
-  <Phase n={2} title="Define" sub="The problem, the rules we designed by, and the flow." />
+  <Phase n={2} title="Define" sub="What we needed to solve, and how we planned it." />
   <section class="chapter split">
     <h2>Problem and solution</h2>
     <div class="ps band">
@@ -91,8 +90,7 @@ const screens = [
 
 <section class="chapter split">
     <h2>Design principles</h2>
-    <p class="lead">Learning is building memory.</p>
-    <p>I brought <strong>cognitive load theory</strong> from my human-centered design course into the project. Every screen had to answer to all three loads.</p>
+    <p>Learning a game means building memory. So I brought <strong>cognitive load theory</strong> from my human-centered design course into the project. Every screen had to answer to all three loads.</p>
     <ul class="band loads">
       <li><b>Intrinsic</b><span>How hard the material is. <strong>Add difficulty one step at a time.</strong></span></li>
       <li><b>Extraneous</b><span>Effort the interface wastes. <strong>Cut it:</strong> rules on screen, feedback in place.</span></li>
@@ -102,7 +100,7 @@ const screens = [
 
   <section class="chapter split">
     <h2>User flow</h2>
-    <p class="lead">Three stages. Difficulty rises only when the last stage sticks.</p>
+    <p>We split the tutorial into three stages. Players only move on once the current stage sticks.</p>
     <ol class="band stages">
       <li><b>Learn</b><span>What a SET is, with the four features on screen.</span></li>
       <li><b>One feature at a time</b><span>Complete a card, name the pattern, recover with hints. Repeats for all four features.</span></li>
@@ -110,11 +108,10 @@ const screens = [
     </ol>
   </section>
 
-  <Phase n={3} title="Design" sub="Paper sketches, scored, then built in Figma." />
+  <Phase n={3} title="Design" sub="From paper sketches to Figma screens." />
 <section class="chapter split">
-    <h2>Sketches to screens</h2>
-    <p class="lead">Paper first, then Figma.</p>
-    <p>I led the team through quick sketches. Each screen had to justify itself on all three loads before it moved to Figma. Switch between the <strong>sketch</strong> and the <strong>Figma</strong> version of each.</p>
+    <h2>Sketches and screens</h2>
+    <p>I led the team through quick paper sketches. Before a screen moved to Figma, we checked it against all three loads. Use the tabs to compare each <strong>sketch</strong> with its <strong>Figma</strong> version.</p>
     {screens.map((s) => (
       <div class="band step">
         <h3><span class="sn">{s.n}</span> {s.title}</h3>
@@ -133,7 +130,7 @@ const screens = [
 
 <section class="chapter split">
     <h2>Refining in Figma</h2>
-    <p class="lead">Sketches set the logic. Figma set the details.</p>
+    <p>The sketches set the logic. Figma is where we worked out the details. Four changes made the biggest difference.</p>
     <ul class="decide">
       <li><b>Real game colors.</b> Red, green and blue became red, green and purple, to match the real deck.</li>
       <li><b>Hints stay closed until asked.</b> Players try first and open the hint only when stuck.</li>
@@ -151,7 +148,7 @@ const screens = [
   <Phase n={4} title="Deliver" sub="A clickable Figma prototype of the beginner flow." />
   <section class="chapter split">
     <h2>Feedback states</h2>
-    <p class="lead">Every answer gets a clear response.</p>
+    <p>Every answer gets a clear response, right or wrong.</p>
     <ShotTabs tabs={[
       { label: 'Right answer', src: img('fig-pattern-right'), alt: 'Great job banner in green, with Color outlined in green as the feature that differs across all three cards', caption: 'Green confirms success at a glance.' },
       { label: 'Wrong answer', src: img('fig-pattern-wrong'), alt: 'Not quite banner in red, with Number outlined in red and a hint asking players to compare the color on all three cards', caption: 'A hint prompts reasoning instead of handing over the answer.' },
@@ -162,7 +159,7 @@ const screens = [
 
   <section class="chapter split">
     <h2>High-fidelity prototype</h2>
-    <p class="lead">The tutorial ends in the real game.</p>
+    <p>Once players finish all five rounds, the tutorial sends them straight into the real game.</p>
     <Callouts src={img('fig-mastered')} alt="Congrats, you mastered this skill: all five progress dots filled in green, a gold trophy with 5/5 Mastered, and a Continue button to play the game" notes={[
       { x: 76, y: 21, text: 'All <strong>five</strong> progress dots filled.' },
       { x: 76, y: 32.2, text: 'A <strong>5/5 Mastered</strong> badge rewards the skill.' },
@@ -174,9 +171,8 @@ const screens = [
 
   <Phase n={5} title="Next steps" />
   <section class="chapter split">
-    <h2>What comes next</h2>
-    <p class="lead">Test it with real beginners.</p>
-    <p>We didn’t run user tests. Would first-time players actually remember the rules a day later? That’s the next question.</p>
+    <h2>Testing and more skills</h2>
+    <p>We didn’t get to run user tests, so that comes first. Would first-time players still remember the rules a day later?</p>
     <ul class="decide">
       <li><b>Usability test</b> the beginner flow with people who have never played SET.</li>
       <li><b>Add more skills,</b> like spotting a board with no SET.</li>
