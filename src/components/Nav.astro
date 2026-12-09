@@ -18,14 +18,7 @@ const bar = color === 'ink' ? 'var(--white)' : `var(--${color})`;
       <span class="mark-pfp" aria-hidden="true">
         <span class="pfp-card">
           <img class="pfp-front" src="/images/about/avatar.webp" alt="" width="28" height="28" />
-          <svg class="pfp-back" viewBox="0 0 28 28" width="28" height="28">
-            <circle cx="14" cy="14" r="14" class="pfp-sky" />
-            <path d="M7.5 12.5h13V22h-13z" fill="#f6b26b" />
-            <path d="M4.5 13.5L14 5.5l9.5 8" fill="none" stroke="#b0125b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M11.3 22v-3.6a2.7 2.7 0 0 1 5.4 0V22z" fill="#5a3520" />
-            <path d="M14 16.4l-1.7-1.6a1 1 0 0 1 1.7-1.2 1 1 0 0 1 1.7 1.2z" fill="#fff" />
-            <path d="M5 22h18" stroke="#c2410c" stroke-width="1.6" stroke-linecap="round" />
-          </svg>
+          <img class="pfp-back" src="/images/dog/house.webp" alt="" width="28" height="28" />
         </span>
       </span>
       <script is:inline>
@@ -95,9 +88,7 @@ const bar = color === 'ink' ? 'var(--white)' : `var(--${color})`;
   .pfp-card { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.55s var(--ease); }
   .pfp-front, .pfp-back { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .pfp-front { object-fit: cover; }
-  .pfp-back { transform: rotateY(180deg); }
-  .pfp-sky { fill: #fde1d2; }
-  :global(html[data-theme='dark']) .pfp-sky { fill: #3a2230; }
+  .pfp-back { transform: rotateY(180deg); object-fit: cover; background: #fff; }
   .mark:hover .pfp-card, .mark:focus-visible .pfp-card { transform: rotateY(180deg); }
   /* home page: the big photo in the hello introduces you, so the nav photo stays hidden there */
   :global(html.hero-face) .mark-pfp { width: 0; margin-right: -9px; opacity: 0; transform: translateY(10px) scale(0.4); }
