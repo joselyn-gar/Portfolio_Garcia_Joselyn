@@ -2,8 +2,11 @@
 // Home: a personal hello, an "ask me anything" bar wired to the site search,
 // four doors into the work, then a featured-work carousel.
 import Base from '../layouts/Base.astro';
+import RotatingText from '../components/RotatingText.astro';
 import { items, featuredSlugs } from '../data/projects';
 
+// see: marketing, use: human-computer interaction, trust: client relations, love: all of it
+const verbs = ['see.', 'use.', 'trust.', 'love.'];
 // questions the site search can answer, shown as tappable suggestions under the ask bar
 const prompts = ['Show me UX work', 'Show me marketing work', 'What are you studying?', 'How do I get in touch?'];
 const doors = [
@@ -19,7 +22,7 @@ const featured = featuredSlugs.map(byslug);
   <section class="hero" aria-label="Intro">
     <h1>Hi, I’m <img class="face" src="/images/about/avatar.webp" alt="" width="96" height="96" /> Joselyn.</h1>
     <script is:inline>document.documentElement.classList.add('hero-face');</script>
-    <p class="driven">I turn ideas into things people can <span class="accent">see and test.</span></p>
+    <p class="driven">I turn ideas into things people can <RotatingText words={verbs} /></p>
     <p class="sub">Marketing + Entrepreneurship + Human-Computer Interaction at WashU.</p>
 
     <form class="ask" role="search" aria-label="Ask about me">
@@ -78,7 +81,10 @@ const featured = featuredSlugs.map(byslug);
   .hero h1:hover .face { transform: rotate(-8deg) scale(1.06); }
   .driven { margin: 0 0 14px; font-size: clamp(1.5rem, 3.2vw, 2.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; }
   /* sunset gradient: berry into creamsicle */
-  .hero .accent { background: linear-gradient(90deg, var(--sunset-a), var(--sunset-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .accent, .hero :global(.rt-word) { background: linear-gradient(90deg, var(--sunset-a), var(--sunset-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero :global(.rt-word) { font-style: normal; }
+  .hero :global(.rt) { display: inline-block; min-width: 3.3em; text-align: left; }
+  .hero :global(.rt-caret) { color: var(--sunset-b); }
   .sub { color: var(--ink-3); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.5; max-width: 760px; margin: 0 auto 30px; }
 
   /* ask bar: a real input that hands the question to the site search */
