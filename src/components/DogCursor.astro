@@ -2,7 +2,7 @@
 // A small dog that trails the mouse. The real cursor stays visible for precision.
 // Off on touch-only devices or via the footer toggle; with reduced motion it follows without easing.
 // Tricks: wiggles over anything clickable, says "woof!" over the JG logo (or on a `dog:woof` event),
-// and curls up for a nap when the mouse sits still.
+// and curls up for a nap when the mouse sits still. Over the footer links it turns into a bone (a treat).
 ---
 <div class="dog" data-dog aria-hidden="true">
   <span class="dog-bubble">woof!</span>
@@ -23,6 +23,10 @@
     <path class="tongue" d="M30 44.5h4v3a2 2 0 0 1-4 0z" fill="#e8838c" />
     <circle cx="19" cy="38" r="2.6" fill="#f2a7a0" opacity=".55" /><circle cx="45" cy="38" r="2.6" fill="#f2a7a0" opacity=".55" />
   </svg>
+  <svg class="dog-bone" viewBox="0 0 64 32" width="40" height="20">
+    <path d="M14 10a6 6 0 1 1 6-6 6 6 0 0 1 4 4h16a6 6 0 0 1 4-4 6 6 0 1 1 6 6 6 6 0 0 1 0 12 6 6 0 1 1-6 6 6 6 0 0 1-4-4H24a6 6 0 0 1-4 4 6 6 0 1 1-6-6 6 6 0 0 1 0-12z" fill="#f6e7cf" stroke="#c99a62" stroke-width="2" stroke-linejoin="round" transform="translate(0 0)"/>
+    <path d="M24 13h16" stroke="#e3cba6" stroke-width="2" stroke-linecap="round"/>
+  </svg>
 </div>
 
 <style is:global>
@@ -30,6 +34,11 @@
   html.dog-on .dog { display: block; }
   .dog svg { display: block; transition: transform 0.25s var(--ease); filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.12)); }
   .dog .tongue { opacity: 0; transition: opacity 0.2s; }
+  /* treat mode: over the footer links the pup becomes a bone (the footer dog chases it) */
+  .dog .dog-bone { display: none; }
+  .dog.bone > svg:not(.dog-bone), .dog.bone .dog-bubble, .dog.bone .dog-z { display: none; }
+  .dog.bone .dog-bone { display: block; animation: bone-bob 0.9s ease-in-out infinite; }
+  @keyframes bone-bob { 0%, 100% { transform: rotate(-18deg) translateY(0); } 50% { transform: rotate(-8deg) translateY(-3px); } }
   .dog .ear { transform-box: fill-box; transition: transform 0.25s var(--ease); }
   .dog .ear.l { transform-origin: 80% 10%; } .dog .ear.r { transform-origin: 20% 10%; }
   .dog .eyes-shut { opacity: 0; }
@@ -108,6 +117,7 @@
   document.addEventListener('pointerover', (e) => {
     const t = e.target as HTMLElement;
     el.classList.toggle('happy', !!t.closest('a, button, [role="tab"], label, summary'));
+    el.classList.toggle('bone', !!t.closest('.footer-links a, .footer-links button, [data-nap-dog]'));
     const logo = !!t.closest('.mark');
     if (logo && !overLogo) woof();
     overLogo = logo;
