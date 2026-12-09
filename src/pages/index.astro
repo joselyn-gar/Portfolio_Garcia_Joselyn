@@ -1,22 +1,24 @@
 ---
 // Home: a personal hello, an "ask me anything" bar wired to the site search,
-// four doors into the work, then a featured-work carousel.
+// four doors into the work (each fans out its project covers), then a short About teaser.
 import Base from '../layouts/Base.astro';
 import RotatingText from '../components/RotatingText.astro';
-import { items, featuredSlugs } from '../data/projects';
+import { items } from '../data/projects';
 
 // see: marketing, use: human-computer interaction, trust: client relations, love: all of it
 const verbs = ['see.', 'use.', 'trust.', 'love.'];
 // questions the site search can answer, shown as tappable suggestions under the ask bar
 const prompts = ['Show me UX work', 'Show me marketing work', 'What are you studying?', 'How do I get in touch?'];
-const doors = [
-  { name: 'Human-Computer Interaction', about: 'Research, testing and redesigns', href: '/projects#human-computer-interaction', img: '/images/set/cover.webp' },
-  { name: 'Marketing & startups', about: 'A startup, a pitch and consumer research', href: '/projects#marketing', img: '/images/releaf/cover-card.webp' },
-  { name: 'Client work', about: 'Real clients, real deliverables', href: '/projects#client-work', img: '/images/skate/cover.webp' },
-  { name: 'Creative content', about: 'Reels, posters and prints', href: '/projects#creative-content', img: '/images/design/hero-reels.webp' },
-];
 const byslug = (s: string) => items.find((i) => i.slug === s)!;
-const featured = featuredSlugs.map(byslug);
+// same areas and order as the Projects page
+const doors = [
+  { name: 'Human-Computer Interaction', href: '/projects#human-computer-interaction', slugs: ['set-redesign', 'nursery-redesign', 'permissions-redesign'] },
+  { name: 'Marketing & startups', href: '/projects#marketing', slugs: ['releaf', 'lyft', 'lush'] },
+  { name: 'Client work', href: '/projects#client-work', slugs: ['skate-for-girls', 'circular-stl'] },
+  { name: 'Creative content', href: '/projects#creative-content', slugs: ['social', 'design'] },
+].map((d) => ({ ...d, list: d.slugs.map(byslug) }));
+// short names for the door lists
+const short = (t: string) => t.split(':')[0];
 ---
 <Base active="home">
   <section class="hero" aria-label="Intro">
@@ -31,41 +33,27 @@ const featured = featuredSlugs.map(byslug);
     </form>
   </section>
 
-  <!-- four doors: pick where to start -->
+  <!-- four doors: pick where to start; each fans out its project covers -->
   <section class="doors" aria-label="Pick where to start">
     {doors.map((d) => (
       <a class="door" href={d.href}>
         <b>{d.name}</b>
-        <small>{d.about}</small>
-        <span class="door-img"><img src={d.img} alt="" loading="lazy" /></span>
+        <em>{d.list.length} projects</em>
+        <small>{d.list.map((p) => short(p.title)).join(' · ')}</small>
+        <span class="fan" aria-hidden="true">
+          {d.list.slice(0, 3).map((p, i) => <img class={`f${i}`} src={p.cover} alt="" loading="lazy" />)}
+        </span>
       </a>
     ))}
   </section>
 
-  <!-- featured work carousel -->
-  <section class="feat" id="library" aria-labelledby="feat-h">
-    <div class="feat-head">
-      <h2 id="feat-h">Featured work</h2>
-      <div class="feat-ctrl">
-        <a class="pill" href="/projects">See all projects <span aria-hidden="true">→</span></a>
-        <button class="arrow" type="button" data-prev aria-label="Previous project">←</button>
-        <button class="arrow" type="button" data-next aria-label="Next project">→</button>
-      </div>
+  <!-- a short hello that points to About -->
+  <section class="tease" aria-label="About me">
+    <img src="/images/about/avatar.webp" alt="" width="110" height="110" loading="lazy" />
+    <div>
+      <p>I mix business with design at WashU. Off the clock, I’m making videos, designing clothes or watching the Dodgers.</p>
+      <a class="pill" href="/about">More about me <span aria-hidden="true">→</span></a>
     </div>
-    <div class="track" data-track tabindex="0" aria-label="Featured projects, scroll sideways">
-      {featured.map((p) => (
-        <a class="slide" href={p.href}>
-          <span class="s-img"><img src={p.cover} alt="" loading="lazy" /></span>
-          <span class="s-txt">
-            <span class="s-tag">{p.category} · {p.sub}</span>
-            <b>{p.title}</b>
-            <span class="s-sum" set:html={p.summary}></span>
-            <span class="s-go">Read the case study <span aria-hidden="true">→</span></span>
-          </span>
-        </a>
-      ))}
-    </div>
-    <div class="dots" data-dots aria-hidden="true">{featured.map(() => <i></i>)}</div>
   </section>
 
 </Base>
@@ -106,82 +94,51 @@ const featured = featuredSlugs.map(byslug);
 
   /* four doors */
   .doors { width: min(100% - 40px, 1200px); margin: 72px auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .door { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 270px; padding: 22px 22px 0; border-radius: 26px; background: var(--paper-2); color: var(--ink); text-decoration: none; text-align: left; transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+  .door { position: relative; isolation: isolate; overflow: hidden; min-width: 0; display: flex; flex-direction: column; min-height: 330px; padding: 22px 22px 0; border-radius: 26px; background: var(--paper-2); color: var(--ink); text-decoration: none; text-align: left; transition: transform 0.3s var(--ease), box-shadow 0.3s; }
   .door::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; background: linear-gradient(135deg, color-mix(in srgb, var(--sunset-a) 16%, transparent), color-mix(in srgb, var(--sunset-b) 10%, transparent)); transition: opacity 0.35s var(--ease); }
   .door:hover, .door:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1.5px var(--sunset-a); }
   .door:hover::before, .door:focus-visible::before { opacity: 1; }
   .door b { font-size: 1.25rem; letter-spacing: -0.025em; line-height: 1.15; }
-  .door small { margin-top: 6px; color: var(--ink-2); font-size: 0.92rem; line-height: 1.4; }
-  .door-img { display: block; margin-top: auto; padding-top: 20px; }
-  .door-img img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px 14px 0 0; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12); transition: transform 0.5s var(--ease); }
-  .door:hover .door-img img { transform: translateY(-6px); }
-  @media (prefers-reduced-motion: reduce) { .door:hover, .door:hover .door-img img { transform: none; } }
+  .door em { margin-top: 4px; font-style: normal; font-weight: 600; font-size: 0.88rem; background: linear-gradient(90deg, var(--sunset-a), var(--sunset-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .door small { margin-top: 8px; color: var(--ink-2); font-size: 0.92rem; line-height: 1.4; }
+  /* covers fanned like a hand of cards; they spread on hover */
+  .fan { position: relative; display: block; flex: none; margin-top: auto; height: 150px; }
+  .fan img { position: absolute; left: 50%; bottom: -12px; width: 78%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16); transition: transform 0.45s var(--ease); }
+  .fan .f0 { z-index: 3; transform: translateX(-50%); }
+  .fan .f1 { transform: translateX(-50%) translateX(-34px) rotate(-7deg); }
+  .fan .f2 { transform: translateX(-50%) translateX(34px) rotate(7deg); }
+  .door:hover .fan .f0, .door:focus-visible .fan .f0 { transform: translateX(-50%) translateY(-12px); }
+  .door:hover .fan .f1, .door:focus-visible .fan .f1 { transform: translateX(-50%) translateX(-64px) translateY(-10px) rotate(-12deg); }
+  .door:hover .fan .f2, .door:focus-visible .fan .f2 { transform: translateX(-50%) translateX(64px) translateY(-10px) rotate(12deg); }
+  @media (prefers-reduced-motion: reduce) { .door:hover, .door:focus-visible { transform: none; } .fan img { transition: none; } }
   .pill { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; background: var(--paper-2); color: var(--ink); font-weight: 600; font-size: 1.05rem; text-decoration: none; transition: background 0.2s, transform 0.2s var(--ease); }
   .pill:hover { transform: translateY(-1px); background: var(--surface-2); }
-  .pill.dark { background: var(--ink); color: var(--on-ink); }
-  .pill.dark:hover { background: var(--ink-2); }
 
-  /* featured carousel */
-  .feat { width: min(100% - 40px, 1280px); margin: 120px auto 0; }
-  .feat-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-  .feat-head h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700; letter-spacing: -0.04em; }
-  .feat-ctrl { display: flex; align-items: center; gap: 10px; }
-  .arrow { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 1.2rem; cursor: pointer; transition: background 0.2s; }
-  .arrow:hover { background: var(--paper-2); }
-  .arrow:disabled { opacity: 0.35; cursor: default; }
-  .track { display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 980px); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 8px; scrollbar-width: none; }
-  .track::-webkit-scrollbar { display: none; }
-  .slide { scroll-snap-align: start; display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: center; padding: 22px; border-radius: 32px; background: var(--paper-2); color: var(--ink); text-decoration: none; }
-  .s-img { display: block; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: var(--paper); }
-  .s-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
-  .slide:hover .s-img img { transform: scale(1.03); }
-  .s-txt { display: block; padding-right: 12px; }
-  .s-tag { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-  .s-txt b { display: block; margin: 8px 0 10px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -0.03em; line-height: 1.1; }
-  .s-sum { display: block; color: var(--ink-2); font-size: 1.05rem; line-height: 1.5; }
-  .s-go { display: inline-flex; margin-top: 22px; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-weight: 600; font-size: 0.95rem; }
-  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
-  .dots i { position: relative; width: 8px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; transition: width 0.3s var(--ease); }
-  .dots i.on { width: 34px; }
-  .dots i.on::after { content: ''; position: absolute; inset: 0; background: var(--ink); transform-origin: left; animation: dot-fill var(--dur, 5.5s) linear forwards; }
-  .feat.paused .dots i.on::after { animation-play-state: paused; }
-  @keyframes dot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-  /* motion: the active slide comes forward, its text rises in and its cover slowly zooms */
-  .slide { transform: scale(0.94); opacity: 0.5; transition: transform 0.7s var(--ease), opacity 0.7s var(--ease); }
-  .slide.is-active { transform: none; opacity: 1; }
-  .s-txt > * { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
-  .slide.is-active .s-txt > * { opacity: 1; transform: none; }
-  .slide.is-active .s-txt > :nth-child(2) { transition-delay: 0.08s; }
-  .slide.is-active .s-txt > :nth-child(3) { transition-delay: 0.16s; }
-  .slide.is-active .s-txt > :nth-child(4) { transition-delay: 0.24s; }
-  .slide.is-active .s-img img { animation: kenburns 9s ease-out forwards; }
-  .slide:hover .s-img img { animation-play-state: paused; }
-  @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
-  @media (prefers-reduced-motion: reduce) {
-    .slide, .slide .s-txt > * { transform: none !important; opacity: 1 !important; transition: none; }
-    .slide.is-active .s-img img, .dots i.on::after { animation: none; }
-    .dots i.on::after { transform: none; }
-  }
+  /* about teaser */
+  .tease { width: min(100% - 40px, 820px); margin: 110px auto 0; display: flex; align-items: center; gap: 28px; }
+  .tease img { flex: none; width: 110px; height: 110px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--sunset-a); }
+  .tease p { margin: 0 0 16px; font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.45; letter-spacing: -0.015em; }
 
   @media (max-width: 1000px) {
     .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .slide { grid-template-columns: 1fr; gap: 18px; }
   }
   @media (max-width: 640px) {
     .hero { padding-top: 120px; }
     .doors { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .door { min-height: 220px; padding: 16px 16px 0; border-radius: 20px; }
+    .door { min-height: 0; padding: 16px 16px 0; border-radius: 20px; }
     .door b { font-size: 1.05rem; }
+    .door small { display: none; }
+    .fan { height: 96px; margin-top: 14px; }
+    .fan img { width: 74%; border-radius: 8px; }
+    .fan .f1 { transform: translateX(-50%) translateX(-20px) rotate(-7deg); }
+    .fan .f2 { transform: translateX(-50%) translateX(20px) rotate(7deg); }
+    .tease { flex-direction: column; text-align: center; margin-top: 80px; }
     .ask kbd { display: none; }
     .now { display: inline-block; max-width: 100%; font-size: 0.85rem; line-height: 1.45; }
     .now i { display: inline-block; margin-right: 6px; vertical-align: 1px; }
     .asks { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px 4px; scrollbar-width: none; }
     .asks::-webkit-scrollbar { display: none; }
     .asks button { flex: none; }
-    .track { grid-auto-columns: 88%; gap: 14px; }
-    .slide { padding: 14px; border-radius: 24px; }
-    .feat-ctrl .arrow { display: none; }
   }
 </style>
 
@@ -196,55 +153,5 @@ const featured = featuredSlugs.map(byslug);
     const qs: string[] = JSON.parse(askIn.dataset.prompts || '[]');
     let k = 0;
     setInterval(() => { if (document.activeElement !== askIn) askIn.placeholder = `Try “${qs[k++ % qs.length]}”`; }, 3200);
-  }
-
-  // Featured carousel: arrows scroll one slide, dots follow the scroll position.
-  const track = document.querySelector<HTMLElement>('[data-track]');
-  const prev = document.querySelector<HTMLButtonElement>('[data-prev]');
-  const next = document.querySelector<HTMLButtonElement>('[data-next]');
-  const dots = [...document.querySelectorAll<HTMLElement>('[data-dots] i')];
-  if (track && prev && next) {
-    const slides = [...track.children] as HTMLElement[];
-    const step = () => slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
-    const feat = track.closest<HTMLElement>('.feat')!;
-    const DUR = 5500;
-    feat.style.setProperty('--dur', `${DUR}ms`);
-    let cur = -1;
-    const sync = () => {
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-      const i = atEnd ? slides.length - 1 : Math.round(track.scrollLeft / step());
-      if (i !== cur) {
-        cur = i;
-        slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
-        // restart the dot timer on the new slide
-        dots.forEach((d, j) => { d.classList.remove('on'); if (j === i) { void d.offsetWidth; d.classList.add('on'); } });
-      }
-      prev.disabled = track.scrollLeft < 4;
-      next.disabled = atEnd;
-    };
-    const go = (i: number) => track.scrollTo({ left: slides[(i + slides.length) % slides.length].offsetLeft - slides[0].offsetLeft });
-    prev.addEventListener('click', () => { go(cur - 1); restart(); });
-    next.addEventListener('click', () => { go(cur + 1); restart(); });
-    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-    addEventListener('resize', sync);
-    sync();
-
-    // autoplay: advances every DUR ms, loops back to the first slide,
-    // pauses on hover, keyboard focus, touch and while off-screen; off for reduced motion
-    const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    let timer = 0, hold = false, visible = false;
-    const stop = () => { clearInterval(timer); timer = 0; feat.classList.add('paused'); };
-    const start = () => {
-      if (calm.matches || hold || !visible || timer) return;
-      feat.classList.remove('paused');
-      timer = window.setInterval(() => go(cur + 1), DUR);
-    };
-    function restart() { stop(); start(); }
-    feat.addEventListener('mouseenter', () => { hold = true; stop(); });
-    feat.addEventListener('mouseleave', () => { hold = false; start(); });
-    feat.addEventListener('focusin', () => { hold = true; stop(); });
-    feat.addEventListener('focusout', () => { hold = false; start(); });
-    track.addEventListener('touchstart', () => { hold = true; stop(); }, { passive: true });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }, { threshold: 0.4 }).observe(feat);
   }
 </script>

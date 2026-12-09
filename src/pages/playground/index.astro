@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { playground } from '../../data/projects';
+import DogDressUp from '../../components/DogDressUp.astro';
 
 const pages = playground;
 
@@ -35,8 +36,9 @@ const alt: Record<string, string> = {
         </span>
       </a>
     ))}
-
   </section>
+
+  <div class="dress-wrap"><DogDressUp /></div>
 </Base>
 
 <style>
@@ -58,6 +60,7 @@ const alt: Record<string, string> = {
   .facts b { display: block; font-family: var(--serif); font-weight: 650; font-size: 2.4rem; line-height: 1; color: var(--ct); }
   .facts small { display: block; margin-top: 6px; font-size: 0.85rem; color: var(--ink-3); }
   .cta { font-weight: 700; color: var(--ct); }
+  .dress-wrap { margin-top: 140px; scroll-margin-top: 100px; }
   .sum.small { margin-top: 12px; font-size: 1.02rem; }
   .vid { display: block; max-width: 260px; margin-top: 22px; }
   .row:hover .cta { text-decoration: underline; text-underline-offset: 5px; }

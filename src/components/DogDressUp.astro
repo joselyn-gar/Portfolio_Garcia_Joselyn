@@ -1,0 +1,119 @@
+---
+// Dress up the cursor dog: pick a coat and one item per slot.
+// Choices go on <html> as data attributes (DogFace reads them) and are saved in localStorage ('dog-style').
+import DogFace from './DogFace.astro';
+
+const coats = [
+  { id: 'golden', name: 'Golden', fur: '#e9c9a3', ear: '#8a5a3c' },
+  { id: 'chocolate', name: 'Chocolate', fur: '#9b6440', ear: '#5a3520' },
+  { id: 'midnight', name: 'Midnight', fur: '#3a3436', ear: '#1f1a1b' },
+  { id: 'cream', name: 'Cream', fur: '#fbf3e6', ear: '#e6c8a0' },
+  { id: 'silver', name: 'Silver', fur: '#c4c8cf', ear: '#7b818c' },
+  { id: 'sunset', name: 'Sunset', fur: '#f7a98b', ear: '#b0125b' },
+];
+const slots = [
+  { key: 'hat', label: 'On its head', opts: [['none', 'Nothing'], ['party', 'Party hat'], ['beanie', 'Beanie'], ['crown', 'Crown'], ['flower', 'Flower']] },
+  { key: 'eyes', label: 'On its eyes', opts: [['none', 'Nothing'], ['round', 'Round glasses'], ['shades', 'Sunglasses'], ['hearts', 'Heart glasses']] },
+  { key: 'neck', label: 'Around its neck', opts: [['none', 'Nothing'], ['bandana', 'Bandana'], ['bow', 'Bow tie'], ['collar', 'Collar + tag']] },
+];
+---
+<section class="dress" id="dog" aria-labelledby="dress-h" data-dress>
+  <div class="stage">
+    <div class="dress-pup"><DogFace size={200} /></div>
+    <button class="btn-surprise" type="button" data-surprise>Surprise me</button>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">Dress up the dog</p>
+    <h2 id="dress-h">Make the cursor yours.</h2>
+    <p class="lede">The pup that follows your mouse around this site? Pick its coat and its outfit. It keeps them on every page.</p>
+
+    <fieldset>
+      <legend>Coat</legend>
+      <div class="swatches">
+        {coats.map((c) => (
+          <button type="button" data-k="coat" data-v={c.id} aria-pressed="false" title={c.name}>
+            <span class="sw" style={`--a:${c.fur};--b:${c.ear}`}></span><span class="nm">{c.name}</span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+
+    {slots.map((s) => (
+      <fieldset>
+        <legend>{s.label}</legend>
+        <div class="chips">
+          {s.opts.map(([v, n]) => <button type="button" data-k={s.key} data-v={v} aria-pressed="false">{n}</button>)}
+        </div>
+      </fieldset>
+    ))}
+
+    <p class="foot">
+      <button class="link" type="button" data-reset>Start over</button>
+      <span class="touch-note">The cursor dog shows up when you use a mouse.</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .dress { width: min(100% - 40px, 1100px); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+  .stage { position: relative; display: grid; place-items: center; gap: 22px; aspect-ratio: 1; border-radius: 32px; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--sunset-b) 14%, var(--paper-2)), var(--paper-2) 70%); }
+  .dress-pup { padding-top: 40px; }
+  .dress-pup :global(.dog-face) { filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.12)); transition: transform 0.35s var(--ease); }
+  .dress-pup.pop :global(.dog-face) { animation: pop 0.45s var(--ease); }
+  @keyframes pop { 40% { transform: scale(1.08) rotate(-4deg); } }
+  .btn-surprise { position: absolute; bottom: 22px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--ink); color: var(--on-ink); font: 600 0.95rem var(--sans); cursor: pointer; }
+  .panel h2 { margin: 6px 0 10px; font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: -0.04em; }
+  .panel .lede { margin: 0 0 22px; color: var(--ink-2); }
+  fieldset { margin: 0 0 18px; padding: 0; border: 0; }
+  legend { margin-bottom: 8px; padding: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .swatches, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatches button, .chips button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 500 0.92rem var(--sans); cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s; }
+  .swatches button { padding-left: 8px; }
+  .swatches button:hover, .chips button:hover { border-color: var(--sunset-a); color: var(--ink); }
+  .swatches button[aria-pressed='true'], .chips button[aria-pressed='true'] { border-color: var(--sunset-a); background: color-mix(in srgb, var(--sunset-a) 8%, var(--paper)); color: var(--ink); font-weight: 600; }
+  .sw { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 55%, var(--b) 55%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 6px 0 0; font-size: 0.9rem; color: var(--ink-3); }
+  .link { padding: 0; border: 0; background: none; color: var(--ink); font: 600 0.92rem var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  @media (any-hover: hover) and (any-pointer: fine) { .touch-note { display: none; } }
+  @media (max-width: 860px) {
+    .dress { grid-template-columns: 1fr; gap: 28px; }
+    .stage { aspect-ratio: auto; padding: 30px 0 80px; }
+    .dress-pup :global(.dog-face) { width: 150px; height: 150px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dress-pup.pop :global(.dog-face) { animation: none; } }
+</style>
+
+<script>
+  const KEY = 'dog-style';
+  const root = document.documentElement;
+  const box = document.querySelector<HTMLElement>('[data-dress]');
+  if (box) {
+    const btns = [...box.querySelectorAll<HTMLButtonElement>('button[data-k]')];
+    const pup = box.querySelector<HTMLElement>('.dress-pup')!;
+    const read = (): Record<string, string> => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+    const attr = (k: string) => 'dog' + k[0].toUpperCase() + k.slice(1);
+    const render = (s: Record<string, string>) => {
+      for (const k of ['coat', 'hat', 'eyes', 'neck']) {
+        const v = s[k];
+        if (v && v !== 'none' && v !== 'golden') root.dataset[attr(k)] = v; else delete root.dataset[attr(k)];
+      }
+      btns.forEach((b) => b.setAttribute('aria-pressed', String((s[b.dataset.k!] || (b.dataset.k === 'coat' ? 'golden' : 'none')) === b.dataset.v)));
+    };
+    const save = (s: Record<string, string>) => {
+      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+      render(s);
+      pup.classList.remove('pop'); void pup.offsetWidth; pup.classList.add('pop');
+    };
+    render(read());
+    btns.forEach((b) => b.addEventListener('click', () => save({ ...read(), [b.dataset.k!]: b.dataset.v! })));
+    box.querySelector('[data-reset]')?.addEventListener('click', () => save({}));
+    box.querySelector('[data-surprise]')?.addEventListener('click', () => {
+      const pick: Record<string, string> = {};
+      for (const k of ['coat', 'hat', 'eyes', 'neck']) {
+        const vs = btns.filter((b) => b.dataset.k === k).map((b) => b.dataset.v!);
+        pick[k] = vs[Math.floor(Math.random() * vs.length)];
+      }
+      save(pick);
+    });
+  }
+</script>

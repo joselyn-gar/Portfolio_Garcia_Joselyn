@@ -3,26 +3,20 @@
 // Off on touch-only devices or via the footer toggle; with reduced motion it follows without easing.
 // Tricks: wiggles over anything clickable, says "woof!" over the JG logo (or on a `dog:woof` event),
 // and curls up for a nap when the mouse sits still. Over the footer links it turns into a bone (a treat).
+// Its coat and accessories are picked in the Playground dress-up and saved in localStorage ('dog-style').
+import DogFace from './DogFace.astro';
 ---
+<script is:inline>
+  // put the saved outfit on before anything paints
+  try {
+    const s = JSON.parse(localStorage.getItem('dog-style') || '{}');
+    for (const k of ['coat', 'hat', 'eyes', 'neck']) if (s[k]) document.documentElement.dataset['dog' + k[0].toUpperCase() + k.slice(1)] = s[k];
+  } catch (e) {}
+</script>
 <div class="dog" data-dog aria-hidden="true">
   <span class="dog-bubble">woof!</span>
   <span class="dog-z"><i>z</i><i>z</i><i>z</i></span>
-  <svg viewBox="0 0 64 64" width="34" height="34">
-    <ellipse cx="32" cy="57" rx="14" ry="3" fill="rgba(0,0,0,.12)" />
-    <path class="ear l" d="M14 16c-6 2-9 12-6 22 2 6 8 5 9-1l3-17z" fill="#8a5a3c" />
-    <path class="ear r" d="M50 16c6 2 9 12 6 22-2 6-8 5-9-1l-3-17z" fill="#8a5a3c" />
-    <circle cx="32" cy="32" r="20" fill="#e9c9a3" />
-    <ellipse cx="32" cy="41" rx="11" ry="8.5" fill="#f7e6d2" />
-    <g class="eyes-open">
-      <circle cx="24.5" cy="30" r="3" fill="#2a1f1a" /><circle cx="39.5" cy="30" r="3" fill="#2a1f1a" />
-      <circle cx="25.5" cy="29" r="1" fill="#fff" /><circle cx="40.5" cy="29" r="1" fill="#fff" />
-    </g>
-    <path class="eyes-shut" d="M21.5 30.5q3 2.6 6 0M36.5 30.5q3 2.6 6 0" stroke="#2a1f1a" stroke-width="1.8" fill="none" stroke-linecap="round" />
-    <ellipse cx="32" cy="37.5" rx="3.6" ry="2.6" fill="#2a1f1a" />
-    <path d="M32 40v2.5M32 42.5q-3 3-5.5 1M32 42.5q3 3 5.5 1" stroke="#2a1f1a" stroke-width="1.6" fill="none" stroke-linecap="round" />
-    <path class="tongue" d="M30 44.5h4v3a2 2 0 0 1-4 0z" fill="#e8838c" />
-    <circle cx="19" cy="38" r="2.6" fill="#f2a7a0" opacity=".55" /><circle cx="45" cy="38" r="2.6" fill="#f2a7a0" opacity=".55" />
-  </svg>
+  <DogFace />
   <svg class="dog-bone" viewBox="0 0 64 32" width="40" height="20">
     <path d="M14 10a6 6 0 1 1 6-6 6 6 0 0 1 4 4h16a6 6 0 0 1 4-4 6 6 0 1 1 6 6 6 6 0 0 1 0 12 6 6 0 1 1-6 6 6 6 0 0 1-4-4H24a6 6 0 0 1-4 4 6 6 0 1 1-6-6 6 6 0 0 1 0-12z" fill="#f6e7cf" stroke="#c99a62" stroke-width="2" stroke-linejoin="round" transform="translate(0 0)"/>
     <path d="M24 13h16" stroke="#e3cba6" stroke-width="2" stroke-linecap="round"/>
