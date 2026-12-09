@@ -10,11 +10,11 @@ const groups = [
   ...categories.map((c) => ({ c, list: rest.filter((p) => p.category === c) })).filter((g) => g.list.length),
 ];
 ---
-<Base title="Projects" active="projects" description="Projects by Joselyn Garcia: startup work, client work, HCI, case competitions and creative content.">
+<Base title="Projects" active="projects" description="Projects by Joselyn Garcia: startup work, client work, human-computer interaction, case competitions and creative content.">
   <section class="wrap page-head">
     <p class="eyebrow">Projects</p>
     <h1>All projects.</h1>
-    <p class="lede">Startup work, client work, HCI, marketing, competitions and creative content. Looking for vibe-coded apps? They live in the <a href="/playground">Playground</a>.</p>
+    <p class="lede">Startup work, client work, human-computer interaction, marketing, competitions and creative content. Looking for vibe-coded apps? They live in the <a href="/playground">Playground</a>.</p>
     <nav class="jump" aria-label="Jump to a section">
       {groups.map((g) => <a href={`#${g.c.toLowerCase().replace(/\s+/g, '-')}`}>{g.c}</a>)}
     </nav>

@@ -5,7 +5,7 @@ export type Item = {
   title: string;
   short: string; // tile label
   kind: 'Project' | 'Playground';
-  category: 'Startup' | 'Client work' | 'HCI' | 'Marketing' | 'Competition' | 'Creative content' | 'Vibe coding';
+  category: 'Startup' | 'Client work' | 'Human-Computer Interaction' | 'Marketing' | 'Competition' | 'Creative content' | 'Vibe coding';
   sub: string; // what the work was, shown next to the category
   color: string; // CSS var prefix, e.g. 'lyft' -> --lyft, --lyft-tint, --lyft-text
   face: 1 | 2 | 3 | 4 | 5 | 6; // legacy ordering id
@@ -87,13 +87,13 @@ export const items: Item[] = [
     title: 'SET! Redesign',
     short: 'SET! Redesign',
     kind: 'Project',
-    category: 'HCI',
+    category: 'Human-Computer Interaction',
     sub: 'Cognitive load design',
     color: 'write',
     face: 3,
     summary: 'A tutorial that teaches <strong>first-time players</strong> the card game SET one feature at a time, designed around <strong>cognitive load</strong>.',
     role: 'Team lead, ideation, beginner flow, Figma prototype',
-    tags: ['HCI', 'Cognitive load', 'Prototyping'],
+    tags: ['Human-Computer Interaction', 'Cognitive load', 'Prototyping'],
     cover: '/images/set/cover.webp',
     stats: [['Beginner screens', '5'], ['Cognitive loads', '3'], ['Team', '4']],
   },
@@ -103,13 +103,13 @@ export const items: Item[] = [
     title: 'Nursery School Redesign',
     short: 'Nursery School',
     kind: 'Project',
-    category: 'HCI',
+    category: 'Human-Computer Interaction',
     sub: 'Information architecture',
     color: 'design',
     face: 4,
     summary: 'Reorganizing the WashU Nursery School website with an <strong>affinity diagram</strong> and three rounds of <strong>user testing</strong>.',
     role: 'Consensus builder, About + Summer Camp pages, front-end code',
-    tags: ['HCI', 'Information architecture', 'User testing'],
+    tags: ['Human-Computer Interaction', 'Information architecture', 'User testing'],
     cover: '/images/nursery/cover.webp',
     stats: [['Testing rounds', '3'], ['Help task', '0 → 2 of 3'], ['Team', '4']],
   },
@@ -119,13 +119,13 @@ export const items: Item[] = [
     title: 'Admin Permissions Redesign',
     short: 'Admin Permissions',
     kind: 'Project',
-    category: 'HCI',
+    category: 'Human-Computer Interaction',
     sub: 'Inclusive design',
     color: 'skate',
     face: 5,
     summary: 'Redesigning a file-permissions dialog for underserved users with <strong>cognitive facets</strong> and <strong>cognitive walkthroughs</strong>.',
     role: 'Facet analysis, walkthroughs, redesign',
-    tags: ['HCI', 'Inclusive design', 'Cognitive walkthrough'],
+    tags: ['Human-Computer Interaction', 'Inclusive design', 'Cognitive walkthrough'],
     cover: '/images/permissions/cover.webp',
     stats: [['Checkboxes → dropdown', '12 → 1'], ['Iterations', '2'], ['Facets', '4']],
   },
@@ -214,7 +214,7 @@ export const items: Item[] = [
 export const projects = items.filter((i) => i.kind === 'Project');
 // Featured case studies, in order: the Home carousel and the top of the Projects page.
 export const featuredSlugs = ['releaf', 'set-redesign', 'lyft', 'skate-for-girls', 'nursery-redesign'];
-export const categories = ['Startup', 'Client work', 'HCI', 'Marketing', 'Competition', 'Creative content'] as const;
+export const categories = ['Startup', 'Client work', 'Human-Computer Interaction', 'Marketing', 'Competition', 'Creative content'] as const;
 export const playground = items.filter((i) => i.kind === 'Playground');
 
 export function nextItem(slug: string) {
