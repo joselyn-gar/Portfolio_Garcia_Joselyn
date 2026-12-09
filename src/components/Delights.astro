@@ -1,0 +1,93 @@
+---
+// Small site-wide delights:
+// 1. Any "Email me" (mailto) link copies the address and bursts a handful of sunset leaves.
+// 2. Typing "woof" anywhere (outside a text field) sends a few pups trotting across the bottom.
+// Both stay quiet for people who prefer reduced motion: the copy toast still shows, the motion does not.
+---
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<style is:global>
+  .toast { position: fixed; left: 50%; bottom: 28px; z-index: 10000; transform: translate(-50%, 20px); padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 0.92rem; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.35s var(--ease); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .leaf { position: fixed; z-index: 10000; width: 10px; height: 10px; border-radius: 0 100% 0 100%; pointer-events: none; }
+  .pup { position: fixed; bottom: 6px; left: -60px; z-index: 9998; width: 40px; height: 40px; pointer-events: none; }
+  .pup svg { width: 100%; height: 100%; display: block; animation: pup-hop 0.32s ease-in-out infinite alternate; }
+  @keyframes pup-hop { to { transform: translateY(-7px) rotate(4deg); } }
+</style>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const toast = document.querySelector<HTMLElement>('[data-toast]')!;
+  let toastTimer = 0;
+  const say = (msg: string) => {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+  };
+
+  // --- 1. email: copy + leaf confetti ---
+  const COLORS = ['#b0125b', '#c2410c', '#e4607f', '#f08a3c', '#7a9a5c'];
+  const burst = (x: number, y: number) => {
+    if (calm.matches) return;
+    for (let i = 0; i < 22; i++) {
+      const leaf = document.createElement('span');
+      leaf.className = 'leaf';
+      leaf.style.left = `${x}px`;
+      leaf.style.top = `${y}px`;
+      leaf.style.background = COLORS[i % COLORS.length];
+      const s = 0.7 + Math.random() * 0.8;
+      leaf.style.width = leaf.style.height = `${10 * s}px`;
+      document.body.appendChild(leaf);
+      const a = Math.random() * Math.PI * 2;
+      const d = 60 + Math.random() * 90;
+      const dx = Math.cos(a) * d, dy = Math.sin(a) * d - 40;
+      const spin = (Math.random() - 0.5) * 720;
+      leaf.animate([
+        { transform: 'translate(-50%, -50%) rotate(0deg)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(calc(-50% + ${dx * 1.2}px), calc(-50% + ${dy + 120}px)) rotate(${spin}deg)`, opacity: 0 },
+      ], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => leaf.remove();
+    }
+  };
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="mailto:"]');
+    if (!a) return;
+    const email = a.getAttribute('href')!.replace(/^mailto:/, '').split('?')[0];
+    navigator.clipboard?.writeText(email).then(() => say('Email copied!'), () => {});
+    burst(e.clientX, e.clientY);
+  });
+
+  // --- 2. type "woof" for a pup parade ---
+  let typed = '';
+  const parade = () => {
+    dispatchEvent(new Event('dog:woof'));
+    if (calm.matches) { say('woof!'); return; }
+    const src = document.querySelector('[data-dog] svg');
+    if (!src) return;
+    for (let i = 0; i < 4; i++) {
+      const pup = document.createElement('div');
+      pup.className = 'pup';
+      pup.setAttribute('aria-hidden', 'true');
+      const svg = src.cloneNode(true) as SVGElement;
+      svg.removeAttribute('width'); svg.removeAttribute('height');
+      (svg.querySelector('.tongue') as SVGElement | null)?.setAttribute('style', 'opacity:1');
+      svg.querySelector('.eyes-shut')?.remove();
+      pup.appendChild(svg);
+      document.body.appendChild(pup);
+      const size = 30 + Math.random() * 16;
+      pup.style.width = pup.style.height = `${size}px`;
+      pup.animate([
+        { transform: 'translateX(0)' },
+        { transform: `translateX(${innerWidth + 120}px)` },
+      ], { duration: 5200 + i * 300, delay: i * 420, easing: 'linear', fill: 'both' }).onfinish = () => pup.remove();
+    }
+  };
+  addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('input, textarea, select, [contenteditable="true"]') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-4);
+    if (typed === 'woof') { typed = ''; parade(); }
+  });
+</script>

@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import DogCursor from '../components/DogCursor.astro';
 import SearchPalette from '../components/SearchPalette.astro';
 import { site } from '../data/site';
+import Delights from '../components/Delights.astro';
 
 interface Props {
   title?: string;
@@ -48,6 +49,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Footer />
     <SearchPalette />
     <DogCursor />
+    <Delights />
     <dialog class="lightbox" data-lightbox aria-label="Enlarged image">
       <button class="lightbox-close" type="button" aria-label="Close">×</button>
       <img alt="" data-lightbox-img />

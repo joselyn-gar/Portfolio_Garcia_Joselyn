@@ -1,16 +1,23 @@
 ---
 // A small dog that trails the mouse. The real cursor stays visible for precision.
 // Off on touch-only devices or via the footer toggle; with reduced motion it follows without easing.
+// Tricks: wiggles over anything clickable, says "woof!" over the JG logo (or on a `dog:woof` event),
+// and curls up for a nap when the mouse sits still.
 ---
 <div class="dog" data-dog aria-hidden="true">
+  <span class="dog-bubble">woof!</span>
+  <span class="dog-z"><i>z</i><i>z</i><i>z</i></span>
   <svg viewBox="0 0 64 64" width="34" height="34">
     <ellipse cx="32" cy="57" rx="14" ry="3" fill="rgba(0,0,0,.12)" />
     <path class="ear l" d="M14 16c-6 2-9 12-6 22 2 6 8 5 9-1l3-17z" fill="#8a5a3c" />
     <path class="ear r" d="M50 16c6 2 9 12 6 22-2 6-8 5-9-1l-3-17z" fill="#8a5a3c" />
     <circle cx="32" cy="32" r="20" fill="#e9c9a3" />
     <ellipse cx="32" cy="41" rx="11" ry="8.5" fill="#f7e6d2" />
-    <circle cx="24.5" cy="30" r="3" fill="#2a1f1a" /><circle cx="39.5" cy="30" r="3" fill="#2a1f1a" />
-    <circle cx="25.5" cy="29" r="1" fill="#fff" /><circle cx="40.5" cy="29" r="1" fill="#fff" />
+    <g class="eyes-open">
+      <circle cx="24.5" cy="30" r="3" fill="#2a1f1a" /><circle cx="39.5" cy="30" r="3" fill="#2a1f1a" />
+      <circle cx="25.5" cy="29" r="1" fill="#fff" /><circle cx="40.5" cy="29" r="1" fill="#fff" />
+    </g>
+    <path class="eyes-shut" d="M21.5 30.5q3 2.6 6 0M36.5 30.5q3 2.6 6 0" stroke="#2a1f1a" stroke-width="1.8" fill="none" stroke-linecap="round" />
     <ellipse cx="32" cy="37.5" rx="3.6" ry="2.6" fill="#2a1f1a" />
     <path d="M32 40v2.5M32 42.5q-3 3-5.5 1M32 42.5q3 3 5.5 1" stroke="#2a1f1a" stroke-width="1.6" fill="none" stroke-linecap="round" />
     <path class="tongue" d="M30 44.5h4v3a2 2 0 0 1-4 0z" fill="#e8838c" />
@@ -25,9 +32,32 @@
   .dog .tongue { opacity: 0; transition: opacity 0.2s; }
   .dog .ear { transform-box: fill-box; transition: transform 0.25s var(--ease); }
   .dog .ear.l { transform-origin: 80% 10%; } .dog .ear.r { transform-origin: 20% 10%; }
-  .dog.happy svg { transform: scale(1.25); }
+  .dog .eyes-shut { opacity: 0; }
+  .dog.happy svg { transform: scale(1.25); animation: dog-wiggle 0.5s ease-in-out infinite; }
   .dog.happy .tongue { opacity: 1; }
   .dog.happy .ear.l { transform: rotate(14deg); } .dog.happy .ear.r { transform: rotate(-14deg); }
+  @keyframes dog-wiggle { 0%, 100% { transform: scale(1.25) rotate(-7deg); } 50% { transform: scale(1.25) rotate(7deg); } }
+
+  /* woof bubble */
+  .dog-bubble { position: absolute; left: 26px; top: -26px; padding: 4px 9px; border-radius: 12px 12px 12px 3px; background: #fff; color: #111; font: 700 12px/1.2 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14); opacity: 0; transform: translateY(6px) scale(0.6); transform-origin: 0 100%; transition: opacity 0.2s, transform 0.25s var(--ease); }
+  .dog.woof .dog-bubble { opacity: 1; transform: none; }
+  .dog.woof svg { animation: dog-hop 0.35s var(--ease) 2; }
+  @keyframes dog-hop { 50% { transform: translateY(-6px); } }
+
+  /* nap */
+  .dog.nap svg { transform: rotate(-12deg) translateY(4px); }
+  .dog.nap .eyes-open { opacity: 0; } .dog.nap .eyes-shut { opacity: 1; }
+  .dog.nap .ear.l { transform: rotate(-10deg); } .dog.nap .ear.r { transform: rotate(10deg); }
+  .dog-z { position: absolute; left: 28px; top: -6px; display: none; font: 700 12px/1 system-ui, sans-serif; color: var(--sunset-a, #b0125b); }
+  .dog.nap .dog-z { display: block; }
+  .dog-z i { position: absolute; font-style: normal; opacity: 0; animation: dog-z 2.4s ease-in infinite; }
+  .dog-z i:nth-child(2) { animation-delay: 0.8s; font-size: 14px; } .dog-z i:nth-child(3) { animation-delay: 1.6s; font-size: 16px; }
+  @keyframes dog-z { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -22px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dog.happy svg, .dog.woof svg { animation: none; }
+    .dog-z i { animation: none; opacity: 1; position: static; }
+  }
 </style>
 
 <script>
@@ -52,11 +82,35 @@
     apply();
   });
 
+  // nap after the mouse sits still, wake on any movement
+  const NAP_MS = 9000;
+  let napTimer = 0;
+  const wake = () => {
+    el.classList.remove('nap');
+    clearTimeout(napTimer);
+    napTimer = window.setTimeout(() => el.classList.add('nap'), NAP_MS);
+  };
+
+  // woof: over the JG logo, or whenever something dispatches `dog:woof`
+  let woofTimer = 0;
+  const woof = () => {
+    el.classList.remove('nap');
+    el.classList.add('woof');
+    clearTimeout(woofTimer);
+    woofTimer = window.setTimeout(() => el.classList.remove('woof'), 1300);
+  };
+  addEventListener('dog:woof', woof);
+
   // follow a little behind and below-right of the pointer, leaning into the direction of travel
   let mx = -200, my = -200, x = -200, y = -200, lean = 0;
-  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; } }, { passive: true });
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; wake(); } }, { passive: true });
+  let overLogo = false;
   document.addEventListener('pointerover', (e) => {
-    el.classList.toggle('happy', !!(e.target as HTMLElement).closest('a, button, [role="tab"], label, summary'));
+    const t = e.target as HTMLElement;
+    el.classList.toggle('happy', !!t.closest('a, button, [role="tab"], label, summary'));
+    const logo = !!t.closest('.mark');
+    if (logo && !overLogo) woof();
+    overLogo = logo;
   });
   const tick = () => {
     const k = calm.matches ? 1 : 0.14;
