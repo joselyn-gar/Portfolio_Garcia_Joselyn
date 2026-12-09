@@ -14,7 +14,20 @@ const bar = color === 'ink' ? 'var(--white)' : `var(--${color})`;
 <header class="nav-shell" data-nav>
   <nav class="pill" aria-label="Main">
     <a class="mark" href="/" aria-label="Joselyn Garcia, home">
-      <img class="mark-pfp" src="/images/about/avatar.webp" alt="" width="28" height="28" />
+      <!-- photo flips to a dog house on hover: the name is the way home -->
+      <span class="mark-pfp" aria-hidden="true">
+        <span class="pfp-card">
+          <img class="pfp-front" src="/images/about/avatar.webp" alt="" width="28" height="28" />
+          <svg class="pfp-back" viewBox="0 0 28 28" width="28" height="28">
+            <circle cx="14" cy="14" r="14" class="pfp-sky" />
+            <path d="M7.5 12.5h13V22h-13z" fill="#f6b26b" />
+            <path d="M4.5 13.5L14 5.5l9.5 8" fill="none" stroke="#b0125b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.3 22v-3.6a2.7 2.7 0 0 1 5.4 0V22z" fill="#5a3520" />
+            <path d="M14 16.4l-1.7-1.6a1 1 0 0 1 1.7-1.2 1 1 0 0 1 1.7 1.2z" fill="#fff" />
+            <path d="M5 22h18" stroke="#c2410c" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+      </span>
       <script is:inline>
         // the photo is hidden on home; on the first page you open after home it fades in once
         try {
@@ -78,13 +91,27 @@ const bar = color === 'ink' ? 'var(--white)' : `var(--${color})`;
   .mark-name { font-weight: 700; letter-spacing: -0.02em; font-size: 1.02rem; white-space: nowrap; background: linear-gradient(90deg, var(--sunset-a), var(--sunset-b)) 0 0 / 0% 100% no-repeat, linear-gradient(var(--ink), var(--ink)); -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-size 0.4s var(--ease); }
   /* the name is the way home: on hover it fills with the sunset gradient */
   .mark:hover .mark-name, .mark:focus-visible .mark-name { background-size: 100% 100%, auto; }
-  .mark-pfp { flex: none; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--sunset-a); transition: transform 0.45s var(--ease), opacity 0.35s var(--ease), width 0.45s var(--ease), margin 0.45s var(--ease); }
-  /* home page: the big photo in the hello introduces you, so the nav photo waits until the hello scrolls away */
+  .mark-pfp { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; perspective: 160px; box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--sunset-a); transition: transform 0.45s var(--ease), opacity 0.35s var(--ease), width 0.45s var(--ease), margin 0.45s var(--ease); }
+  .pfp-card { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.55s var(--ease); }
+  .pfp-front, .pfp-back { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .pfp-front { object-fit: cover; }
+  .pfp-back { transform: rotateY(180deg); }
+  .pfp-sky { fill: #fde1d2; }
+  :global(html[data-theme='dark']) .pfp-sky { fill: #3a2230; }
+  .mark:hover .pfp-card, .mark:focus-visible .pfp-card { transform: rotateY(180deg); }
+  /* home page: the big photo in the hello introduces you, so the nav photo stays hidden there */
   :global(html.hero-face) .mark-pfp { width: 0; margin-right: -9px; opacity: 0; transform: translateY(10px) scale(0.4); }
   .mark:hover .mark-pfp { transform: scale(1.08); }
   :global(html.pfp-intro) .mark-pfp { animation: pfp-in 0.7s var(--ease) 0.2s backwards; }
   @keyframes pfp-in { from { width: 0; margin-right: -9px; opacity: 0; transform: translateY(10px) scale(0.4); } }
-  @media (prefers-reduced-motion: reduce) { :global(html.pfp-intro) .mark-pfp { animation: pfp-fade 0.4s ease backwards; } @keyframes pfp-fade { from { opacity: 0; } } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.pfp-intro) .mark-pfp { animation: pfp-fade 0.4s ease backwards; }
+    @keyframes pfp-fade { from { opacity: 0; } }
+    /* no flip: the house simply fades in */
+    .pfp-card, .mark:hover .pfp-card, .mark:focus-visible .pfp-card { transform: none; transition: none; }
+    .pfp-back { transform: none; opacity: 0; transition: opacity 0.2s; }
+    .mark:hover .pfp-back, .mark:focus-visible .pfp-back { opacity: 1; }
+  }
   .links { position: relative; display: flex; list-style: none; margin: 0; padding: 0; }
   .links a {
     position: relative; z-index: 1; display: block; padding: 8px 15px; border-radius: 999px;
