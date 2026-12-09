@@ -143,9 +143,7 @@ const short = (t: string) => t.split(':')[0];
 </style>
 
 <script>
-  // photo handoff: when the hello's photo scrolls out of view, the small photo slides into the nav
-  const face = document.querySelector('.face');
-  if (face) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('hero-face', e.isIntersecting), { rootMargin: '-70px 0px 0px 0px' }).observe(face);
+  // the nav photo stays hidden on home (html.hero-face, set inline in the hero); other pages show it
 
   // ask bar: the placeholder gently cycles through questions the search can answer
   const askIn = document.querySelector<HTMLInputElement>('[data-ask]');
