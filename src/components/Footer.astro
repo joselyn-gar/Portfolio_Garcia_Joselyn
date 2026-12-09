@@ -23,7 +23,10 @@ const words = signoff.split(' ').map((w) => [...w].map((ch) => ({ ch, i: n++ }))
   <div class="wrap footer-base">
     <SleepyDog />
     <span>Joselyn Garcia | Expected 2029 Grad</span>
-    <button class="chip" type="button" data-dog-toggle aria-pressed="true" hidden>🐶 Dog cursor</button>
+    <span class="base-chips">
+      <a class="chip" href="/playground#dog">🎀 Customize the dog</a>
+      <button class="chip" type="button" data-dog-toggle aria-pressed="true" hidden>🐶 Dog cursor</button>
+    </span>
   </div>
 </footer>
 
@@ -42,5 +45,7 @@ const words = signoff.split(' ').map((w) => [...w].map((ch) => ({ ch, i: n++ }))
   .wave .l { transition: color 0.4s calc(var(--i) * 35ms); }
   @keyframes wave { 40% { transform: translateY(-0.22em); } }
   @media (prefers-reduced-motion: reduce) { .wave:hover .l { animation: none; } }
+  .base-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .base-chips a.chip { text-decoration: none; }
   [data-dog-toggle][aria-pressed='false'] { opacity: 0.6; text-decoration: line-through; }
 </style>
