@@ -1,5 +1,5 @@
 ---
-// Home: a bold headline, a featured-work carousel, a statement that lights up as you scroll,
+// Home: a bold headline, a featured-work carousel,
 // and a grid of every side of the portfolio.
 import Base from '../layouts/Base.astro';
 import RotatingText from '../components/RotatingText.astro';
@@ -50,13 +50,6 @@ const featured = featuredSlugs.map(byslug);
     </div>
     <div class="dots" data-dots aria-hidden="true">{featured.map(() => <i></i>)}</div>
   </section>
-
-  <!-- statement -->
-  <section class="statement" data-lyrics>
-    <p class="l1">I love <span class="hot">client-facing work</span> and <span class="hot">creativity</span>.</p>
-    <p class="sub2">Turning an idea into something I can see and test. That’s how I’ve worked since founding ReLeaf Candles.</p>
-  </section>
-
 
   <!-- every side -->
   <section class="sides" aria-labelledby="sides-h">
@@ -127,32 +120,6 @@ const featured = featuredSlugs.map(byslug);
     .dots i.on::after { transform: none; }
   }
 
-  /* statement */
-  .statement { width: min(100% - 40px, 1180px); margin: 0 auto; padding: 150px 0 40px; }
-  .statement p { margin: 0; font-size: clamp(2.2rem, 4.6vw, 3.9rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.08; }
-  .statement .sub2 { margin-top: 0.3em; max-width: 980px; }
-  .statement .l1 { --final: var(--ink); }
-  .statement .sub2 { --final: var(--ink-3); }
-  /* lyrics-style reveal, line by line: --p fills the line left to right with the sunset gradient,
-     --d then eases it into its resting color while the next line fills. Set by the script below. */
-  .statement :global(.ln) {
-    display: block; --p: 0; --d: 0;
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--final) calc(var(--d) * 100%), transparent), color-mix(in srgb, var(--final) calc(var(--d) * 100%), transparent)),
-      linear-gradient(90deg, var(--sunset-a), var(--sunset-b)),
-      linear-gradient(var(--line), var(--line));
-    background-size: 100% 100%, calc(var(--p) * 100%) 100%, 100% 100%;
-    background-repeat: no-repeat;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .statement :global(.ln .hot) {
-    background-image: linear-gradient(90deg, color-mix(in srgb, var(--sunset-a) calc(var(--d) * 100%), transparent), color-mix(in srgb, var(--sunset-b) calc(var(--d) * 100%), transparent));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .statement:not(.ready) p { color: var(--ink); }
-  .statement:not(.ready) .sub2 { color: var(--ink-3); }
-  .statement:not(.ready) .hot { background: linear-gradient(90deg, var(--sunset-a), var(--sunset-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
   /* every side */
   .sides { width: min(100% - 40px, 1380px); margin: 0 auto; padding-top: 150px; text-align: center; }
   .sides h2 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700; letter-spacing: -0.05em; margin-bottom: 64px; }
@@ -189,59 +156,6 @@ const featured = featuredSlugs.map(byslug);
 </style>
 
 <script>
-  // Statement "lyrics": the text is regrouped into its visual lines, and each line fills with the
-  // sunset gradient as the section scrolls up, then settles into its resting color.
-  const lyr = document.querySelector<HTMLElement>('[data-lyrics]');
-  if (lyr && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const paras = [...lyr.querySelectorAll<HTMLElement>('p')];
-    const src = paras.map((p) => p.innerHTML);
-    let lines: HTMLElement[] = [];
-    const build = () => {
-      lines = [];
-      paras.forEach((p, k) => {
-        p.innerHTML = src[k];
-        // wrap every word (keeping .hot phrases' words marked) so we can measure where lines break
-        const words: { html: string; hot: boolean }[] = [];
-        p.childNodes.forEach((n) => {
-          const hot = n.nodeType === 1 && (n as HTMLElement).classList.contains('hot');
-          (n.textContent || '').split(/(\s+)/).filter(Boolean).forEach((t) => words.push({ html: t, hot }));
-        });
-        p.innerHTML = words.map((w) => `<span class="m${w.hot ? ' hot' : ''}">${w.html}</span>`).join('');
-        const groups: HTMLElement[][] = [];
-        let top = -1;
-        p.querySelectorAll<HTMLElement>('.m').forEach((m) => {
-          if (!m.textContent!.trim()) { groups[groups.length - 1]?.push(m); return; }
-          if (Math.abs(m.offsetTop - top) > 4) { groups.push([]); top = m.offsetTop; }
-          groups[groups.length - 1].push(m);
-        });
-        p.innerHTML = groups.map((g) => `<span class="ln">${g.map((m) => m.classList.contains('hot') ? `<span class="hot">${m.textContent}</span>` : m.textContent).join('')}</span>`).join('');
-        lines.push(...p.querySelectorAll<HTMLElement>('.ln'));
-      });
-      lyr.classList.add('ready');
-    };
-    let cur = 0, target = 0, raf = 0;
-    const measure = () => {
-      const r = lyr.getBoundingClientRect(), vh = innerHeight;
-      const t = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-      target = t * (lines.length + 1);
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-    const tick = () => {
-      cur += (target - cur) * 0.12; // ease toward the scroll position for a smooth, continuous fill
-      if (Math.abs(target - cur) < 0.001) cur = target;
-      lines.forEach((ln, i) => {
-        ln.style.setProperty('--p', Math.min(1, Math.max(0, cur - i)).toFixed(4));
-        ln.style.setProperty('--d', Math.min(1, Math.max(0, cur - i - 1)).toFixed(4));
-      });
-      raf = cur === target ? 0 : requestAnimationFrame(tick);
-    };
-    build();
-    measure();
-    addEventListener('scroll', measure, { passive: true });
-    let rt = 0;
-    addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { build(); measure(); }, 150); });
-  }
-
   // Featured carousel: arrows scroll one slide, dots follow the scroll position.
   const track = document.querySelector<HTMLElement>('[data-track]');
   const prev = document.querySelector<HTMLButtonElement>('[data-prev]');
