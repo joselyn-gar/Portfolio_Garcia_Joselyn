@@ -42,7 +42,7 @@ import DogFace from './DogFace.astro';
   @keyframes dog-wiggle { 0%, 100% { transform: scale(1.25) rotate(-7deg); } 50% { transform: scale(1.25) rotate(7deg); } }
 
   /* woof bubble */
-  .dog-bubble { position: absolute; left: 26px; top: -26px; padding: 4px 9px; border-radius: 12px 12px 12px 3px; background: #fff; color: #111; font: 700 12px/1.2 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14); opacity: 0; transform: translateY(6px) scale(0.6); transform-origin: 0 100%; transition: opacity 0.2s, transform 0.25s var(--ease); }
+  .dog-bubble { position: absolute; left: 30px; top: 34px; padding: 4px 9px; border-radius: 3px 12px 12px 12px; background: #fff; color: #111; font: 700 12px/1.2 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14); opacity: 0; transform: translateY(-6px) scale(0.6); transform-origin: 0 0; transition: opacity 0.2s, transform 0.25s var(--ease); }
   .dog.woof .dog-bubble { opacity: 1; transform: none; }
   .dog.woof svg { animation: dog-hop 0.35s var(--ease) 2; }
   @keyframes dog-hop { 50% { transform: translateY(-6px); } }

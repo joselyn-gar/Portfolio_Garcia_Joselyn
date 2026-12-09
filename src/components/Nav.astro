@@ -5,7 +5,6 @@ import { site } from '../data/site';
 interface Props { active?: string; color?: string; }
 const { active = '', color = 'ink' } = Astro.props;
 const links = [
-  { href: '/', label: 'Home', key: 'home' },
   { href: '/about', label: 'About Me', key: 'about' },
   { href: '/projects', label: 'Projects', key: 'projects' },
   { href: '/playground', label: 'Playground', key: 'playground' },
@@ -76,7 +75,9 @@ const bar = color === 'ink' ? 'var(--white)' : `var(--${color})`;
   }
   .nav-shell.small .pill { transform: scale(0.94); }
   .mark { display: flex; align-items: center; gap: 9px; text-decoration: none; margin-right: 8px; }
-  .mark-name { font-weight: 700; letter-spacing: -0.02em; font-size: 1.02rem; white-space: nowrap; }
+  .mark-name { font-weight: 700; letter-spacing: -0.02em; font-size: 1.02rem; white-space: nowrap; background: linear-gradient(90deg, var(--sunset-a), var(--sunset-b)) 0 0 / 0% 100% no-repeat, linear-gradient(var(--ink), var(--ink)); -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-size 0.4s var(--ease); }
+  /* the name is the way home: on hover it fills with the sunset gradient */
+  .mark:hover .mark-name, .mark:focus-visible .mark-name { background-size: 100% 100%, auto; }
   .mark-pfp { flex: none; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--sunset-a); transition: transform 0.45s var(--ease), opacity 0.35s var(--ease), width 0.45s var(--ease), margin 0.45s var(--ease); }
   /* home page: the big photo in the hello introduces you, so the nav photo waits until the hello scrolls away */
   :global(html.hero-face) .mark-pfp { width: 0; margin-right: -9px; opacity: 0; transform: translateY(10px) scale(0.4); }
