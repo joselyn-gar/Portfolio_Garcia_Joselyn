@@ -31,7 +31,7 @@
   /* running: a 10-frame sprite */
   .nd-run { position: absolute; left: 20px; bottom: 0; width: 84px; height: 70px; background: url('/images/dog/run.webp') 0 0 / 840px 70px no-repeat; opacity: 0; pointer-events: none; }
   .nap-dog.right .nd-run { transform: scaleX(-1); }
-  .nap-dog.walk .nd-run { opacity: 1; animation: nd-run 0.85s steps(10) infinite; }
+  .nap-dog.walk .nd-run { opacity: 1; animation: nd-run 0.65s steps(10) infinite; }
   @keyframes nd-run { to { background-position: -840px 0; } }
 
   /* sitting: body and tail are separate layers so the tail can wag */
@@ -74,7 +74,7 @@
     const canHover = matchMedia('(hover: hover) and (pointer: fine)');
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     let x = 0, arrive = 0, back = 0;
-    const SPEED = 190; // px per second, an easy trot
+    const SPEED = 340; // px per second
     const goTo = (target: number, then?: () => void) => {
       const max = base.clientWidth - d.offsetWidth;
       target = Math.max(0, Math.min(max, target));
