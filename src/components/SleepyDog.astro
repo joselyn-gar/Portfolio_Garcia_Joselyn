@@ -15,7 +15,7 @@
 </button>
 
 <style>
-  .nap-dog { position: absolute; left: 0; bottom: 100%; width: 150px; height: 84px; margin-bottom: -2px; padding: 0; border: 0; background: none; cursor: pointer; transform: translateX(var(--x, 0px)); transition: transform var(--dur, 0.6s) linear; }
+  .nap-dog { position: absolute; left: 0; bottom: 100%; width: 150px; height: 84px; margin-bottom: -2px; padding: 0; border: 0; background: none; cursor: pointer; transform: translateX(var(--x, 0px)); transition: transform var(--dur, 0.6s) cubic-bezier(.45,.05,.4,1); }
   .nap-dog:focus-visible { outline: 2px solid var(--sunset-a); outline-offset: 4px; border-radius: 12px; }
   .nap-dog img { display: block; }
 
@@ -31,7 +31,7 @@
   /* running: a 10-frame sprite */
   .nd-run { position: absolute; left: 20px; bottom: 0; width: 84px; height: 70px; background: url('/images/dog/run.webp') 0 0 / 840px 70px no-repeat; opacity: 0; pointer-events: none; }
   .nap-dog.right .nd-run { transform: scaleX(-1); }
-  .nap-dog.walk .nd-run { opacity: 1; animation: nd-run 0.6s steps(10) infinite; }
+  .nap-dog.walk .nd-run { opacity: 1; animation: nd-run 0.85s steps(10) infinite; }
   @keyframes nd-run { to { background-position: -840px 0; } }
 
   /* sitting: body and tail are separate layers so the tail can wag */
@@ -74,18 +74,22 @@
     const canHover = matchMedia('(hover: hover) and (pointer: fine)');
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     let x = 0, arrive = 0, back = 0;
-    const SPEED = 420; // px per second
+    const SPEED = 170; // px per second, an easy trot
     const goTo = (target: number, then?: () => void) => {
       const max = base.clientWidth - d.offsetWidth;
       target = Math.max(0, Math.min(max, target));
+      // if it is mid-run, start from where it is now
+      x = new DOMMatrix(getComputedStyle(d).transform).m41;
       const dist = Math.abs(target - x);
       clearTimeout(arrive);
       d.classList.remove('excited');
       if (dist < 4) { then?.(); return; }
       d.classList.toggle('right', target > x);
       d.classList.add('walk');
-      const dur = calm.matches ? 0 : dist / SPEED;
+      const dur = calm.matches ? 0 : Math.min(7, Math.max(0.9, dist / SPEED));
       d.style.setProperty('--dur', `${dur}s`);
+      d.style.setProperty('--x', `${x}px`);
+      void d.offsetWidth; // lock in the current spot before moving
       d.style.setProperty('--x', `${target}px`);
       x = target;
       arrive = window.setTimeout(() => { d.classList.remove('walk'); then?.(); }, dur * 1000);
