@@ -1,46 +1,63 @@
 ---
 // A pup napping on the footer line. It breathes and dreams (z z z); hover wakes it up with a wag,
-// click for a woof. Matches the dog cursor's colors.
+// click for a woof. Hover Email, LinkedIn or Resume and it gets up and trots over, excited,
+// then wanders back to its spot and lies down again. Matches the dog cursor's colors.
 ---
 <button class="nap-dog" type="button" aria-label="Wake the sleeping pup" data-nap-dog>
   <span class="nd-bubble" aria-hidden="true">woof!</span>
   <span class="nd-z" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
   <svg viewBox="0 0 140 62" width="150" height="66" aria-hidden="true">
     <ellipse cx="74" cy="59" rx="54" ry="3" fill="rgba(0,0,0,.10)" />
-    <path class="nd-tail" d="M112 46q16-4 20-18" stroke="#8a5a3c" stroke-width="6" fill="none" stroke-linecap="round" />
-    <g class="nd-body">
-      <ellipse cx="104" cy="52" rx="12" ry="6" fill="#dcb68c" />
-      <ellipse cx="82" cy="45" rx="33" ry="13" fill="#e9c9a3" />
-      <ellipse cx="94" cy="39" rx="10" ry="6" fill="#dcb68c" />
+    <g class="nd-legs">
+      <rect class="lg a" x="36" y="46" width="7" height="14" rx="3.5" fill="#dcb68c" />
+      <rect class="lg b" x="50" y="46" width="7" height="14" rx="3.5" fill="#e9c9a3" />
+      <rect class="lg b" x="94" y="46" width="7" height="14" rx="3.5" fill="#dcb68c" />
+      <rect class="lg a" x="107" y="46" width="7" height="14" rx="3.5" fill="#e9c9a3" />
     </g>
-    <ellipse cx="34" cy="56" rx="10" ry="4" fill="#f7e6d2" />
-    <ellipse cx="51" cy="57" rx="10" ry="4" fill="#f7e6d2" />
-    <g class="nd-head">
-      <path d="M27 24c-9 0-13 11-10 21 2 6 8 4 9-1z" fill="#8a5a3c" />
-      <circle cx="40" cy="38" r="17" fill="#e9c9a3" />
-      <path d="M53 25c8 2 10 13 6 21-2 4-8 3-8-3z" fill="#8a5a3c" />
-      <ellipse cx="35" cy="45" rx="10" ry="7" fill="#f7e6d2" />
-      <ellipse cx="29" cy="42" rx="3.4" ry="2.5" fill="#2a1f1a" />
-      <path class="nd-shut" d="M33 35q2.6 2 5.2 0M43 35q2.6 2 5.2 0" stroke="#2a1f1a" stroke-width="1.7" fill="none" stroke-linecap="round" />
-      <g class="nd-open">
-        <circle cx="35.6" cy="35" r="2.4" fill="#2a1f1a" /><circle cx="45.6" cy="35" r="2.4" fill="#2a1f1a" />
-        <circle cx="36.4" cy="34.2" r=".8" fill="#fff" /><circle cx="46.4" cy="34.2" r=".8" fill="#fff" />
+    <g class="nd-up">
+      <path class="nd-tail" d="M112 46q16-4 20-18" stroke="#8a5a3c" stroke-width="6" fill="none" stroke-linecap="round" />
+      <g class="nd-body">
+        <ellipse class="nd-hip" cx="104" cy="52" rx="12" ry="6" fill="#dcb68c" />
+        <ellipse cx="82" cy="45" rx="33" ry="13" fill="#e9c9a3" />
+        <ellipse cx="94" cy="39" rx="10" ry="6" fill="#dcb68c" />
       </g>
-      <path d="M31 48q3 2 6 0" stroke="#2a1f1a" stroke-width="1.4" fill="none" stroke-linecap="round" />
-      <circle cx="49" cy="42" r="2.4" fill="#f2a7a0" opacity=".55" />
+      <g class="nd-paws">
+        <ellipse cx="34" cy="56" rx="10" ry="4" fill="#f7e6d2" />
+        <ellipse cx="51" cy="57" rx="10" ry="4" fill="#f7e6d2" />
+      </g>
+      <g class="nd-head">
+        <path d="M27 24c-9 0-13 11-10 21 2 6 8 4 9-1z" fill="#8a5a3c" />
+        <circle cx="40" cy="38" r="17" fill="#e9c9a3" />
+        <path d="M53 25c8 2 10 13 6 21-2 4-8 3-8-3z" fill="#8a5a3c" />
+        <ellipse cx="35" cy="45" rx="10" ry="7" fill="#f7e6d2" />
+        <ellipse cx="29" cy="42" rx="3.4" ry="2.5" fill="#2a1f1a" />
+        <path class="nd-shut" d="M33 35q2.6 2 5.2 0M43 35q2.6 2 5.2 0" stroke="#2a1f1a" stroke-width="1.7" fill="none" stroke-linecap="round" />
+        <g class="nd-open">
+          <circle cx="35.6" cy="35" r="2.4" fill="#2a1f1a" /><circle cx="45.6" cy="35" r="2.4" fill="#2a1f1a" />
+          <circle cx="36.4" cy="34.2" r=".8" fill="#fff" /><circle cx="46.4" cy="34.2" r=".8" fill="#fff" />
+        </g>
+        <path class="nd-smile" d="M31 48q3 2 6 0" stroke="#2a1f1a" stroke-width="1.4" fill="none" stroke-linecap="round" />
+        <path class="nd-tongue" d="M31.5 49h4v3.5a2 2 0 0 1-4 0z" fill="#e8838c" />
+        <circle cx="49" cy="42" r="2.4" fill="#f2a7a0" opacity=".55" />
+      </g>
     </g>
   </svg>
 </button>
 
 <style>
-  .nap-dog { position: absolute; left: 0; bottom: 100%; margin-bottom: -4px; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; }
-  .nap-dog svg { display: block; overflow: visible; }
+  .nap-dog { position: absolute; left: 0; bottom: 100%; margin-bottom: -4px; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; transform: translateX(var(--x, 0px)); transition: transform var(--dur, 0.6s) linear; }
+  .nap-dog svg { display: block; overflow: visible; transition: transform 0.25s var(--ease); }
+  .nap-dog.right svg { transform: scaleX(-1); }
   .nap-dog:focus-visible { outline: 2px solid var(--sunset-a); outline-offset: 4px; border-radius: 12px; }
   .nd-body { transform-box: fill-box; transform-origin: 50% 100%; animation: nd-breathe 3.2s ease-in-out infinite; }
   @keyframes nd-breathe { 50% { transform: scaleY(1.06); } }
   .nd-head { transform-box: view-box; transform-origin: 40px 56px; transition: transform 0.35s var(--ease); }
   .nd-tail { transform-box: view-box; transform-origin: 112px 46px; }
-  .nd-open { opacity: 0; transition: opacity 0.2s; }
+  .nd-up { transition: transform 0.3s var(--ease); }
+  .nd-legs { opacity: 0; transition: opacity 0.2s; }
+  .lg { transform-box: fill-box; transform-origin: 50% 0; }
+  .nd-paws, .nd-hip { transition: opacity 0.2s; }
+  .nd-open, .nd-tongue { opacity: 0; transition: opacity 0.2s; }
   .nd-shut { transition: opacity 0.2s; }
   .nd-z { position: absolute; left: 42px; top: 4px; font: 700 12px/1 system-ui, sans-serif; color: var(--sunset-a); pointer-events: none; }
   .nd-z i { position: absolute; font-style: normal; opacity: 0; animation: nd-z 3s ease-in infinite; }
@@ -49,29 +66,87 @@
   @keyframes nd-z { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-16px, -24px); } }
   .nd-bubble { position: absolute; left: 60px; top: -22px; padding: 4px 9px; border-radius: 12px 12px 12px 3px; background: var(--white); color: var(--ink); font: 700 12px/1.2 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14); opacity: 0; transform: translateY(6px) scale(0.6); transform-origin: 0 100%; transition: opacity 0.2s, transform 0.25s var(--ease); pointer-events: none; }
 
-  /* awake: head lifts, eyes open, tail wags, the z's stop */
-  .nap-dog:hover .nd-head, .nap-dog:focus-visible .nd-head, .nap-dog.woof .nd-head { transform: translateY(-5px) rotate(-6deg); }
-  .nap-dog:hover .nd-open, .nap-dog:focus-visible .nd-open, .nap-dog.woof .nd-open { opacity: 1; }
-  .nap-dog:hover .nd-shut, .nap-dog:focus-visible .nd-shut, .nap-dog.woof .nd-shut { opacity: 0; }
-  .nap-dog:hover .nd-tail, .nap-dog:focus-visible .nd-tail, .nap-dog.woof .nd-tail { animation: nd-wag 0.28s ease-in-out infinite alternate; }
-  .nap-dog:hover .nd-z, .nap-dog:focus-visible .nd-z, .nap-dog.woof .nd-z { display: none; }
+  /* awake (hover, walking or excited): head lifts, eyes open, tail wags, the z's stop */
+  .nap-dog:is(:hover, :focus-visible, .woof, .walk, .excited) .nd-head { transform: translateY(-5px) rotate(-6deg); }
+  .nap-dog:is(:hover, :focus-visible, .woof, .walk, .excited) .nd-open { opacity: 1; }
+  .nap-dog:is(:hover, :focus-visible, .woof, .walk, .excited) .nd-shut { opacity: 0; }
+  .nap-dog:is(:hover, :focus-visible, .woof, .walk, .excited) .nd-tail { animation: nd-wag 0.28s ease-in-out infinite alternate; }
+  .nap-dog:is(:hover, :focus-visible, .woof, .walk, .excited) .nd-z { display: none; }
   @keyframes nd-wag { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }
-  .nap-dog.woof .nd-bubble { opacity: 1; transform: none; }
+  .nap-dog.woof .nd-bubble, .nap-dog.excited .nd-bubble { opacity: 1; transform: none; }
+
+  /* standing up to walk: body lifts onto four legs that step in turn */
+  .nap-dog:is(.walk, .excited) .nd-up { transform: translateY(-7px); }
+  .nap-dog:is(.walk, .excited) .nd-legs { opacity: 1; }
+  .nap-dog:is(.walk, .excited) :is(.nd-paws, .nd-hip) { opacity: 0; }
+  .nap-dog:is(.walk, .excited) .nd-body { animation: none; }
+  .nap-dog.walk .lg.a { animation: nd-step 0.26s ease-in-out infinite alternate; }
+  .nap-dog.walk .lg.b { animation: nd-step 0.26s ease-in-out infinite alternate-reverse; }
+  .nap-dog.walk svg { animation: nd-trot 0.26s ease-in-out infinite alternate; }
+  .nap-dog.right.walk svg { animation-name: nd-trot-r; }
+  @keyframes nd-step { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+  @keyframes nd-trot { to { transform: translateY(-3px); } }
+  @keyframes nd-trot-r { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateY(-3px); } }
+  /* arrived: little excited hops, tongue out */
+  .nap-dog.excited .nd-tongue { opacity: 1; }
+  .nap-dog.excited .nd-smile { opacity: 0; }
+  .nap-dog.excited svg { animation: nd-hop 0.5s var(--ease) infinite; }
+  .nap-dog.right.excited svg { animation-name: nd-hop-r; }
+  @keyframes nd-hop { 40% { transform: translateY(-9px); } }
+  @keyframes nd-hop-r { 0%, 100% { transform: scaleX(-1); } 40% { transform: scaleX(-1) translateY(-9px); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .nd-body, .nd-z i { animation: none; }
+    .nap-dog { transition: none; }
+    .nd-body, .nd-z i, .lg, .nap-dog svg { animation: none !important; }
     .nd-z { display: none; }
-    .nap-dog:hover .nd-tail, .nap-dog.woof .nd-tail { animation: none; }
+    .nap-dog .nd-tail { animation: none !important; }
   }
 </style>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-nap-dog]').forEach((d) => {
+    // click: a quick woof
     let t = 0;
     d.addEventListener('click', () => {
       d.classList.add('woof');
       clearTimeout(t);
       t = window.setTimeout(() => d.classList.remove('woof'), 1400);
+    });
+
+    // hovering a footer link: trot over to it, get excited, then wander back and nap
+    const footer = d.closest('footer');
+    const base = d.parentElement as HTMLElement;
+    const links = footer ? [...footer.querySelectorAll<HTMLElement>('.footer-links a, .footer-links button')] : [];
+    const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let x = 0, arrive = 0, back = 0;
+    const SPEED = 420; // px per second
+    const goTo = (target: number, then?: () => void) => {
+      const max = base.clientWidth - d.offsetWidth;
+      target = Math.max(0, Math.min(max, target));
+      const dist = Math.abs(target - x);
+      clearTimeout(arrive);
+      d.classList.remove('excited');
+      if (dist < 4) { then?.(); return; }
+      d.classList.toggle('right', target > x);
+      d.classList.add('walk');
+      const dur = calm.matches ? 0 : dist / SPEED;
+      d.style.setProperty('--dur', `${dur}s`);
+      d.style.setProperty('--x', `${target}px`);
+      x = target;
+      arrive = window.setTimeout(() => { d.classList.remove('walk'); then?.(); }, dur * 1000);
+    };
+    links.forEach((a) => {
+      a.addEventListener('mouseenter', () => {
+        if (!canHover.matches) return;
+        clearTimeout(back);
+        const r = a.getBoundingClientRect(), b = base.getBoundingClientRect();
+        goTo(r.left + r.width / 2 - b.left - d.offsetWidth / 2, () => d.classList.add('excited'));
+      });
+      a.addEventListener('mouseleave', () => {
+        clearTimeout(back);
+        back = window.setTimeout(() => goTo(0, () => d.classList.remove('right')), 900);
+      });
     });
   });
 </script>
