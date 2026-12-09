@@ -1,0 +1,30 @@
+---
+// A screen shown on a device: a laptop for web and desktop screens, a phone for mobile screens,
+// or plain (a soft shadow only) for slides, sketches and composite images.
+interface Props { src: string; alt: string; frame?: 'laptop' | 'phone' | 'plain'; fit?: 'contain' | 'top'; eager?: boolean }
+const { src, alt, frame = 'laptop', fit = 'contain', eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+{frame === 'laptop' && (
+  <div class="dv-lap">
+    <div class="dv-lid"><img class:list={['dv-screen', fit]} src={src} alt={alt} loading={loading} /></div>
+    <div class="dv-base" aria-hidden="true"></div>
+  </div>
+)}
+{frame === 'phone' && (
+  <div class="dv-phone"><img src={src} alt={alt} loading={loading} /></div>
+)}
+{frame === 'plain' && <img class="dv-plain" src={src} alt={alt} loading={loading} />}
+
+<style>
+  .dv-lap { width: 100%; }
+  .dv-lid { position: relative; padding: 2.2% 2.2% 2.6%; border-radius: 16px 16px 6px 6px; background: #0d0d0f; box-shadow: 0 0 0 1.5px #2b2b30 inset, 0 28px 56px rgba(0, 0, 0, 0.16); }
+  .dv-lid::before { content: ''; position: absolute; left: 50%; top: 2.2%; z-index: 2; width: 12%; height: 3%; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: #0d0d0f; }
+  .dv-screen { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 6px; background: #fff; object-fit: contain; }
+  .dv-screen.top { object-fit: cover; object-position: top; }
+  .dv-base { position: relative; height: clamp(8px, 1.4vw, 14px); margin: 0 -7%; border-radius: 2px 2px 14px 14px; background: linear-gradient(#e6e7ea, #b8bac0); box-shadow: 0 16px 24px rgba(0, 0, 0, 0.1); }
+  .dv-base::before { content: ''; position: absolute; left: 50%; top: 0; width: 16%; height: 40%; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: #a6a8ae; }
+  .dv-phone { width: min(300px, 70%); margin: 0 auto; padding: 10px; border-radius: 44px; background: #0d0d0f; box-shadow: 0 0 0 2px #3a3a3f inset, 0 30px 60px rgba(0, 0, 0, 0.2); }
+  .dv-phone img { display: block; width: 100%; border-radius: 34px; }
+  .dv-plain { display: block; width: 100%; border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); }
+</style>

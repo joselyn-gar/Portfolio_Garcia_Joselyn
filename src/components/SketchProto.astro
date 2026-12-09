@@ -1,0 +1,63 @@
+---
+// Click-through from paper sketch to prototype: a Sketch / Prototype switch and numbered screens.
+import Device from './Device.astro';
+interface Props { screens: { title: string; text: string; sketch: string; sketchAlt: string; proto: string; protoAlt: string }[]; frame?: 'laptop' | 'phone' }
+const { screens, frame = 'laptop' } = Astro.props;
+---
+<div class="sp" data-sp data-view="sketch">
+  <div class="sp-bar">
+    <div class="sp-seg" role="group" aria-label="Show sketch or prototype">
+      <button type="button" data-v="sketch" aria-pressed="true">Sketch</button>
+      <button type="button" data-v="proto" aria-pressed="false">Prototype</button>
+    </div>
+    {screens.length > 1 && (
+      <div class="sp-steps" role="group" aria-label="Screens">
+        {screens.map((_, i) => <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Screen ${i + 1}: ${screens[i].title}`}>{i + 1}</button>)}
+      </div>
+    )}
+  </div>
+  {screens.map((s, i) => (
+    <figure class="sp-item" data-item={i} hidden={i !== 0}>
+      <div class="sp-sketch"><img src={s.sketch} alt={s.sketchAlt} loading="lazy" /></div>
+      <div class="sp-proto"><Device src={s.proto} alt={s.protoAlt} frame={frame} /></div>
+      <figcaption><b>{i + 1}. {s.title}</b> {s.text}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .sp-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .sp-seg { display: inline-flex; padding: 4px; border-radius: 99px; background: rgba(0, 0, 0, 0.06); }
+  :global(html[data-theme='dark']) .sp-seg { background: rgba(255, 255, 255, 0.08); }
+  .sp-seg button, .sp-steps button { border: 0; background: none; color: var(--ink-2); font: 600 0.95rem var(--sans); cursor: pointer; }
+  .sp-seg button { padding: 8px 18px; border-radius: 99px; }
+  .sp-seg button[aria-pressed='true'] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+  .sp-steps { display: flex; gap: 4px; }
+  .sp-steps button { width: 36px; height: 36px; border-radius: 50%; }
+  .sp-steps button[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); }
+  .sp-item { margin: 0; }
+  .sp-sketch { display: grid; place-items: center; aspect-ratio: 16 / 10.6; }
+  .sp-sketch img { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); }
+  .sp-proto { display: none; }
+  [data-view='proto'] .sp-sketch { display: none; }
+  [data-view='proto'] .sp-proto { display: block; }
+  .sp figcaption { margin-top: 24px; text-align: center; font-size: 1rem; line-height: 1.5; color: var(--ink-3); }
+  .sp figcaption b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 700px) { .sp-bar { justify-content: center; } .sp-steps button { width: 32px; height: 32px; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sp]').forEach((root) => {
+    const segs = [...root.querySelectorAll<HTMLButtonElement>('[data-v]')];
+    const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-i]')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+    segs.forEach((b) => b.addEventListener('click', () => {
+      root.dataset.view = b.dataset.v;
+      segs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    steps.forEach((b) => b.addEventListener('click', () => {
+      items.forEach((it) => (it.hidden = it.dataset.item !== b.dataset.i));
+      steps.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+  });
+</script>

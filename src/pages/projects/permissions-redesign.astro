@@ -1,79 +1,74 @@
 ---
-import ProductLayout from '../../layouts/ProductLayout.astro';
+import CaseLayout from '../../layouts/CaseLayout.astro';
 import ShotTabs from '../../components/ShotTabs.astro';
 import Callouts from '../../components/Callouts.astro';
 
 const img = (f: string) => `/images/permissions/${f}.webp`;
-
-const facets = [
-  ['Attitude toward risk', 'Risk-averse users avoid clicking things they don’t understand. Risk-tolerant users try and see.'],
-  ['Information processing', 'Comprehensive users read everything before acting. Selective users act on the first promising cue.'],
-  ['Confidence', 'Users with low computer self-efficacy blame themselves when something goes wrong, and give up sooner.'],
-  ['Learning style', 'Tinkerers explore by clicking around. Process-oriented users want a clear path to follow.'],
-];
 ---
-<ProductLayout
+<CaseLayout
   slug="permissions-redesign"
-  eyebrow="Course project · HCI"
-  title="Admin Permissions Redesign"
-  tagline="Redesigning a file-permissions dialog for the users it left behind, using <strong>cognitive facets</strong> and <strong>cognitive walkthroughs</strong>."
+  name="Admin Permissions Redesign"
+  title="A permissions dialog for careful admins, not just tinkerers"
+  sub="Redesigning a file-permissions dialog for the users it left behind, using <strong>cognitive facets</strong> and <strong>cognitive walkthroughs</strong>."
+  meta={[['Role', 'Facet analysis, walkthroughs, redesign'], ['Methods', 'Cognitive facets, cognitive walkthroughs'], ['Focus', 'Admin permission settings'], ['Type', 'Human-centered design course']]}
   hero={img('final')}
   heroAlt="The final permissions dialog: an Add new user button and an inherit permissions toggle at the top, a table of users with an access level dropdown and a Remove button for each, and a collapsible Customizable Permissions section"
-  overview={[['Type', 'Human-centered design course'], ['Methods', 'Cognitive facets, cognitive walkthroughs'], ['Focus', 'Admin permission settings']]}
-  brief={{
-    goal: 'Make a permissions dialog work for <strong>careful, less confident admins</strong>, not just confident tinkerers.',
-    results: '<strong>12 checkboxes</strong> per user became <strong>1 access-level dropdown</strong>, with explanations on every permission and a warning before unsaved changes are lost.',
-  }}
+  heroFrame="plain"
 >
-  <section class="chapter">
-    <h2>12 checkboxes, zero guidance</h2>
-    <p class="lead">Built for one kind of user.</p>
+  <section>
+    <h2>Context</h2>
+    <p>Admins use a permissions dialog to decide who can read, write or change shared files. For my human-centered design course, the goal was to apply what we learned about <strong>cognitive facets</strong> to a real interface, then check our redesign with <strong>cognitive walkthroughs</strong>.</p>
+  </section>
+
+  <section>
+    <h2>Challenge</h2>
     <p>The original dialog is a grid of <strong>Allow and Deny checkboxes</strong> for six permissions. No explanations. No warning before you lose changes. Inheritance hides behind “Advanced.”</p>
     <p>That works if you’re confident and like to experiment. What about an admin who is careful, reads everything first, and worries about locking out their team?</p>
   </section>
 
-  <section class="chapter">
-    <h2>The design only served tinkerers</h2>
-    <p class="lead">Cognitive facets showed who it left behind.</p>
-    <p>People approach software differently. We used <strong>cognitive facets</strong> to find which users the interface underserves.</p>
-    <div class="band facets">
-      {facets.map(([k, v]) => <div><b>{k}</b><span>{v}</span></div>)}
-    </div>
-    <p>The original rewards the <strong>risk-tolerant tinkerer</strong>. It underserves users who are risk-averse, process-oriented, comprehensive and less confident.</p>
-  </section>
+  <figure class="panel">
+    <img class="flat" src={img('original')} alt="The original permissions dialog: a list of employees, Add and Remove buttons, and a grid of Allow and Deny checkboxes for six permissions" loading="lazy" />
+    <figcaption>The original: 12 checkboxes per user and no guidance.</figcaption>
+  </figure>
 
-  <section class="chapter">
-    <h2>Walkthroughs stood in for user tests</h2>
-    <p class="lead">Step through it as someone else.</p>
-    <p>When user testing isn’t feasible, UX designers use <strong>cognitive walkthroughs</strong>. We stepped through permission tasks as the underserved user and asked at every step:</p>
-    <ol class="band qs">
-      <li>Will they know what to do?</li>
-      <li>Will they see how to do it?</li>
-      <li>Will they understand the feedback?</li>
-    </ol>
-    <p>Every “no” became a design change.</p>
-  </section>
-
-  <section class="chapter">
-    <h2>Iteration 1 added labels and a safety net</h2>
-    <p class="lead">Explain, label, protect.</p>
-    <ul class="decide">
-      <li><b>Clearer labels.</b> “Add…” became <strong>Add new user</strong>, with a hint to select a user first.</li>
-      <li><b>Inheritance up front.</b> An <strong>Include inheritance</strong> toggle moved next to Add and Remove.</li>
-      <li><b>“?” on every permission.</b> Hover to read what Read, Write or Modify allows.</li>
-      <li><b>A safety net.</b> A <strong>Discard changes?</strong> pop-up stops you from losing unsaved edits.</li>
+  <section>
+    <h2>Approach</h2>
+    <p>People approach software differently. We used four cognitive facets to find who the interface underserves:</p>
+    <ul class="plain">
+      <li><b>Attitude toward risk.</b> Risk-averse users avoid clicking things they don’t understand. Risk-tolerant users try and see.</li>
+      <li><b>Information processing.</b> Comprehensive users read everything before acting. Selective users act on the first promising cue.</li>
+      <li><b>Confidence.</b> Users with low computer self-efficacy blame themselves when something goes wrong, and give up sooner.</li>
+      <li><b>Learning style.</b> Tinkerers explore by clicking around. Process-oriented users want a clear path to follow.</li>
     </ul>
+    <p>The original rewards the <strong>risk-tolerant tinkerer</strong>. It underserves users who are risk-averse, process-oriented, comprehensive and less confident.</p>
+    <p>Next, we ran cognitive walkthroughs. We stepped through permission tasks as the underserved user and asked three questions at every step: Will they know what to do? Will they see how to do it? Will they understand the feedback? Every “no” became a design change.</p>
+  </section>
+
+  <section>
+    <h2>Iteration 1</h2>
+    <p>The first pass explained, labeled and protected:</p>
+    <ul class="plain">
+      <li><b>Clearer labels.</b> “Add…” became Add new user, with a hint to select a user first.</li>
+      <li><b>Inheritance up front.</b> An Include inheritance toggle moved next to Add and Remove.</li>
+      <li><b>A “?” on every permission.</b> Hover to read what Read, Write or Modify allows.</li>
+      <li><b>A safety net.</b> A Discard changes pop-up stops you from losing unsaved edits.</li>
+    </ul>
+  </section>
+
+  <div class="panel">
     <ShotTabs tabs={[
       { label: 'User hint', src: img('iter-info'), alt: 'Iteration 1: an info tooltip next to Group or user names explaining that selecting a user shows their permissions and that group permissions apply to every member' },
       { label: 'Permission hint', src: img('iter-tooltip'), alt: 'Iteration 1: a tooltip on the Read permission saying it allows users to open and view files or folders, with the inheritance toggle switched on' },
       { label: 'Discard warning', src: img('iter-discard'), alt: 'Iteration 1: a Discard changes pop-up warning about unsaved permission changes, with Keep editing and Discard changes buttons' },
     ]} />
+  </div>
+
+  <section>
+    <h2>Solution</h2>
+    <p>The grid became a table. Each user gets <strong>one access-level dropdown</strong> and their own Remove button. The full checkboxes still live under Customizable Permissions, collapsed until needed. Simple by default, detailed on demand.</p>
   </section>
 
-  <section class="chapter">
-    <h2>The final design: one decision per user</h2>
-    <p class="lead">Simple by default, detailed on demand.</p>
-    <p>The grid became a table. Each user gets <strong>one access-level dropdown</strong> and their own Remove button. The full checkboxes still live under <strong>Customizable Permissions</strong>, collapsed until needed.</p>
+  <div class="panel">
     <Callouts src={img('final')} alt="The final dialog: an Add new user button and an inheritance toggle, a table with an access level dropdown and Remove button for each user, and a collapsed Customizable Permissions section" notes={[
       { x: 25.4, y: 14.5, text: '<strong>Add new user</strong>, labeled for what it does.' },
       { x: 49.3, y: 10.2, text: '<strong>Inheritance</strong> is a visible toggle, not buried in Advanced.' },
@@ -81,42 +76,33 @@ const facets = [
       { x: 69.2, y: 28.1, text: 'Each user has their own <strong>Remove</strong> button.' },
       { x: 36.8, y: 47.3, text: 'Fine-grained control waits under <strong>Customizable Permissions</strong>.' },
     ]} />
-    <p>Compare all three versions:</p>
+  </div>
+
+  <div class="panel">
     <ShotTabs tabs={[
       { label: 'Original', src: img('original'), alt: 'The original permissions dialog: a list of employees, Add and Remove buttons, and a grid of Allow and Deny checkboxes for six permissions' },
       { label: 'Iteration 1', src: img('iter-dialog'), alt: 'Iteration 1: the same grid with Add new user and Remove user buttons, an Include inheritance toggle and question mark icons beside every permission' },
       { label: 'Final', src: img('final'), alt: 'The final dialog: a user table with access level dropdowns, an inherit permissions toggle and collapsible custom permissions' },
     ]} />
-  </section>
+    <p class="cap">Compare all three versions.</p>
+  </div>
 
-  <section class="chapter">
-    <h2>Results and lessons</h2>
-    <p class="lead">Every change answers a facet.</p>
-    <ul class="decide">
-      <li><b>Risk-averse:</b> the discard warning and per-user Remove make every action clear and reversible.</li>
-      <li><b>Comprehensive:</b> tooltips explain right where the decision is made.</li>
-      <li><b>Less confident:</b> one dropdown replaces 12 checkboxes, so there’s less to get wrong.</li>
-      <li><b>Process-oriented:</b> a clear order. Add a user, pick a level, customize only if needed.</li>
-      <li><b>Tinkerers:</b> custom permissions and Advanced are still one click away.</li>
-    </ul>
-    <h3>What I learned</h3>
-    <ul class="decide">
-      <li><b>Design for the user who isn’t like you.</b> Facets made it obvious who the original quietly excluded.</li>
-      <li><b>Walkthroughs are a real research tool.</b> They surface problems even without live testing.</li>
-      <li><b>Inclusive design helps everyone.</b> Clearer labels and safety nets don’t slow down confident users.</li>
+  <section>
+    <h2>Impact</h2>
+    <p><strong>12 checkboxes</strong> per user became <strong>one access-level dropdown</strong>, with explanations on every permission and a warning before unsaved changes are lost. Every change answers a facet:</p>
+    <ul class="plain">
+      <li><b>Risk-averse.</b> The discard warning and per-user Remove make every action clear and reversible.</li>
+      <li><b>Comprehensive.</b> Tooltips explain right where the decision is made.</li>
+      <li><b>Less confident.</b> One dropdown replaces 12 checkboxes, so there’s less to get wrong.</li>
+      <li><b>Process-oriented.</b> A clear order. Add a user, pick a level, customize only if needed.</li>
+      <li><b>Tinkerers.</b> Custom permissions and Advanced are still one click away.</li>
     </ul>
   </section>
-</ProductLayout>
 
-<style>
-  .chapter h3 { margin: 32px 0 8px; font-size: 1.2rem; letter-spacing: -0.02em; }
-  .facets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .facets div { padding: 18px 20px; border-radius: 18px; background: var(--white); }
-  .facets b { display: block; margin-bottom: 4px; }
-  .facets span { color: var(--ink-2); line-height: 1.5; font-size: 0.98rem; }
-  .qs { padding-left: 1.3em; display: grid; gap: 6px; font-weight: 600; }
-  .decide { list-style: none; padding: 0; margin: 16px 0 24px; display: grid; gap: 14px; }
-  .decide li { padding-left: 16px; border-left: 3px solid var(--line); color: var(--ink-2); line-height: 1.55; }
-  .decide b { color: var(--ink); }
-  @media (max-width: 760px) { .facets { grid-template-columns: 1fr; } }
-</style>
+  <section class="lessons">
+    <h2>What I learned</h2>
+    <p><b>Design for the user who isn’t like you.</b> Facets made it obvious who the original quietly excluded.</p>
+    <p><b>Walkthroughs are a real research tool.</b> They surface problems even without live testing.</p>
+    <p><b>Inclusive design helps everyone.</b> Clearer labels and safety nets don’t slow down confident users.</p>
+  </section>
+</CaseLayout>

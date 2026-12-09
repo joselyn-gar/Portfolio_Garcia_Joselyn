@@ -1,221 +1,103 @@
 ---
-import ProductLayout from '../../layouts/ProductLayout.astro';
-import ShotTabs from '../../components/ShotTabs.astro';
-import Callouts from '../../components/Callouts.astro';
-import Phase from '../../components/Phase.astro';
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import Device from '../../components/Device.astro';
+import SketchProto from '../../components/SketchProto.astro';
+import SetCards from '../../components/SetCards.astro';
 
 const proto = 'https://www.figma.com/proto/dujyVQK4IhsJItflQMvmQF/Screens-for-high-fidelty?node-id=94-294&starting-point-node-id=94%3A294';
 const img = (f: string) => `/images/set/${f}.webp`;
 
-// Each beginner screen: the paper sketch, the Figma screen, and how it handles each load.
 const screens = [
-  {
-    n: 1, title: 'What is a SET?',
-    lofi: 'Sketch: three blank cards beside a table of the four features and a Let’s practice button',
-    hifi: 'fig-what-is', hifiAlt: 'Figma screen: three example cards and a panel listing color, shape, number and shading, with a Let’s practice button',
-    loads: ['Shows a feature summary, not the full rules, so the first step stays small.', 'The rules sit on the same screen as the cards. No separate tab to hunt for.', 'Example cards start a mental model of same and different.'],
-  },
-  {
-    n: 2, title: 'Complete a set',
-    lofi: 'Sketch: two cards and a blank third card with a question mark, a checklist of features already filled in, and three color circles',
-    hifi: 'fig-complete', hifiAlt: 'Figma screen: two cards and a gray third card, a What’s filled in checklist for shape, number and shading, and red, green and purple buttons',
-    loads: ['Only one feature, color, is tested. The other three are already filled in.', 'The checklist holds the solved features, so players don’t keep them in working memory.', 'Players predict the color from the pattern, which builds the all-same-or-all-different rule.'],
-  },
-  {
-    n: 3, title: 'Name the pattern',
-    lofi: 'Sketch: three cards outlined in green under Great job you completed a set, and four feature buttons asking what is different',
-    hifi: 'fig-pattern', hifiAlt: 'Figma screen: a green Great job banner over three completed cards, asking which feature is different, with color, shape, number and shading buttons',
-    loads: ['The follow-up stays on the same three cards, so complexity doesn’t grow.', 'A green highlight and short text confirm success with nothing extra to read.', 'Naming the feature that changed turns a lucky guess into understanding.'],
-  },
-  {
-    n: 4, title: 'Recover from a mistake',
-    lofi: 'Sketch: Not quite try again, the wrong card and color circle highlighted in pink, and a hint box asking which color has not been used',
-    hifi: 'hint', hifiAlt: 'Figma screen: a red Not quite banner, the wrong card and red option outlined, and an open hint asking which color has not been used',
-    loads: ['The task doesn’t change on a wrong answer, and the hint narrows the problem.', 'The error is marked where it happened. No restart, and the hint shows only when asked.', 'The hint prompts players to reason it out instead of handing them the answer.'],
-  },
-  {
-    n: 5, title: 'Build the whole card',
-    lofi: 'Sketch: card plus card equals a blank card, selectors for color, shape, number and shading, and a progress tracker of five circles',
-    hifi: 'fig-build', hifiAlt: 'Figma screen: card plus card equals your card, grouped selectors for the four features, and a Your progress tracker with five circles',
-    loads: ['Difficulty rises only now, after each feature was learned on its own.', 'Selectors are grouped by feature with icons, and the tracker shows progress without text.', 'Combining all four pulls the practice into one rule. Five in a row moves it into long-term memory.'],
-  },
+  { title: 'What is a SET?', text: 'The four features sit right next to the cards.', sketch: img('lofi-1'), sketchAlt: 'Sketch: three blank cards beside a table of the four features and a Let’s practice button', proto: img('fig-what-is'), protoAlt: 'Figma screen: three example cards and a panel listing color, shape, number and shading, with a Let’s practice button' },
+  { title: 'Complete a set', text: 'Only color is tested. The other three features are filled in.', sketch: img('lofi-2'), sketchAlt: 'Sketch: two cards and a blank third card, a checklist of features already filled in, and three color circles', proto: img('fig-complete'), protoAlt: 'Figma screen: two cards and a gray third card, a What’s filled in checklist, and red, green and purple buttons' },
+  { title: 'Name the pattern', text: 'A follow-up question turns a lucky guess into understanding.', sketch: img('lofi-3'), sketchAlt: 'Sketch: three cards outlined in green under Great job, and four feature buttons asking what is different', proto: img('fig-pattern'), protoAlt: 'Figma screen: a green Great job banner over three completed cards, asking which feature is different' },
+  { title: 'Recover from a mistake', text: 'The error is marked in place, and the hint opens only when asked.', sketch: img('lofi-4'), sketchAlt: 'Sketch: Not quite try again, the wrong card highlighted, and a hint box asking which color has not been used', proto: img('hint'), protoAlt: 'Figma screen: a red Not quite banner, the wrong card outlined, and a hint asking which color has not been used' },
+  { title: 'Build the whole card', text: 'All four features together, with progress tracked.', sketch: img('lofi-5'), sketchAlt: 'Sketch: card plus card equals a blank card, selectors for the four features, and five progress circles', proto: img('fig-build'), protoAlt: 'Figma screen: card plus card equals your card, grouped selectors for the four features, and a progress tracker' },
 ];
 ---
-<ProductLayout
+<CaseLayout
   slug="set-redesign"
-  eyebrow="Course project · HCI"
-  title="SET! Redesign"
-  tagline="A tutorial that teaches <strong>first-time players</strong> the card game SET one feature at a time, designed around <strong>cognitive load</strong>."
+  name="SET! Redesign"
+  title="Teaching SET one feature at a time"
+  sub="A beginner tutorial for the card game SET, designed around <strong>cognitive load</strong> so new players learn the rules and keep them."
+  meta={[['Role', 'Team lead'], ['Team', '4 students'], ['Tools', 'Paper, Figma'], ['Type', 'Human-centered design final']]}
   hero={img('fig-complete')}
   heroAlt="The redesigned SET tutorial: two cards and a blank third, a checklist of the features already filled in, and red, green and purple choices for the missing color"
-  links={[['Try the Figma prototype →', proto]]}
-  overview={[['Type', 'CLT final project'], ['Team', '4 students'], ['My role', 'Team lead, beginner flow, lo-fi to hi-fi, Figma prototype'], ['Tools', 'Paper, Figma']]}
-  brief={{
-    goal: 'Help <strong>first-time players</strong> learn SET’s rules and keep them, without overloading working memory.',
-    results: 'A clickable <strong>3-stage tutorial</strong> in Figma. Each of its <strong>5 beginner screens</strong> was scored on all three cognitive loads before it was built.',
-  }}
+  links={[['Try the Figma prototype ↗', proto]]}
 >
-  <Phase n={1} title="Discover" sub="Why new players give up on SET." />
-<section class="chapter split">
-    <h2>Initial research</h2>
-    <p>SET looks simple. Every card has four features: <strong>color, shape, number and shading</strong>. A SET is three cards where each feature is all the same or all different. Easy to say. Hard to hold in your head while scanning 12 cards.</p>
-    <p>The online version we started from made it even harder for beginners.</p>
-    <Callouts src={img('original-game')} alt="The original SET game on smart-games.org: a Rules link in the top bar, a 12-card board, and a pink banner that says It's not a set" notes={[
-      { x: 27.5, y: 6, text: 'The rules sit behind a <strong>separate tab</strong>, so players must remember them.' },
-      { x: 51.5, y: 48, text: 'Beginners face the <strong>full 12-card board</strong> on their first try.' },
-      { x: 74, y: 89.4, text: '“It’s not a set.” <strong>No explanation</strong> of what went wrong.' },
-    ]} caption="The original game on smart-games.org." />
+  <section>
+    <h2>Context</h2>
+    <p>SET is a card game. Every card has four features: color, shape, number and shading. A SET is three cards where each feature is all the same or all different.</p>
+    <p>This was our final project for my human-centered design class. My team of four redesigned how SET teaches new players, and the focus was <strong>the why behind every change</strong>. I led the group through ideation and quick prototyping, and I designed the beginner flow from paper sketches to a Figma prototype.</p>
   </section>
 
-<section class="chapter split">
-    <h2>Pain points</h2>
-    <p>We looked at where first-time players get stuck and found four pain points.</p>
-    <ul class="pains band">
-      <li>They can’t <strong>retain the rules</strong> and the four features</li>
-      <li>They have trouble <strong>spotting valid combinations</strong></li>
-      <li>They lean on <strong>trial and error</strong></li>
-      <li>A full 12-card board <strong>overloads</strong> them</li>
+  <section>
+    <h2>Challenge</h2>
+    <p>The rules are simple to say and hard to hold in your head. The online version we started from made it harder. The rules sat behind a separate tab, beginners saw the full 12-card board on their first try, and a wrong guess only said “It’s not a set.”</p>
+    <p>We found four pain points. New players:</p>
+    <ul class="plain">
+      <li>can’t retain the rules and the four features</li>
+      <li>have trouble spotting valid combinations</li>
+      <li>lean on trial and error</li>
+      <li>get overloaded by a full 12-card board</li>
     </ul>
   </section>
 
-  <Phase n={2} title="Define" sub="What we needed to solve, and how we planned it." />
-  <section class="chapter split">
-    <h2>Problem and solution</h2>
-    <div class="ps band">
-      <div><b>The problem</b><p>First-time players can’t hold four features and the rules in their head while scanning 12 cards. When they guess wrong, the game doesn’t say why.</p></div>
-      <div><b>The solution</b><p>A beginner tutorial that teaches one feature at a time, keeps the rules on screen and explains every mistake.</p></div>
-    </div>
-    <p class="hmw"><b>How might we</b> help first-time players learn SET’s rules and keep them?</p>
+  <figure class="panel">
+    <Device src={img('original-game')} alt="The original SET game on smart-games.org: a Rules link in the top bar, a 12-card board, and a pink banner that says It’s not a set" />
+    <figcaption>The original game. Rules behind a tab, 12 cards at once, and no reason for a wrong guess.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Approach</h2>
+    <p>Learning a game means building memory. So I brought <strong>cognitive load theory</strong> from my human-centered design course into the project, and every screen had to answer to all three loads:</p>
+    <ul class="plain">
+      <li><b>Intrinsic.</b> How hard the material is. We added difficulty one step at a time.</li>
+      <li><b>Extraneous.</b> Effort the interface wastes. We kept the rules on screen and the feedback in place.</li>
+      <li><b>Germane.</b> Effort that builds memory. We spent it on follow-up questions and hints.</li>
+    </ul>
+    <p>I led the team through quick paper sketches. Before a screen moved to Figma, we checked it against all three loads. Flip between the sketch and the prototype for each of the five beginner screens.</p>
   </section>
 
-<section class="chapter split">
-    <h2>Design principles</h2>
-    <p>Learning a game means building memory. So I brought <strong>cognitive load theory</strong> from my human-centered design course into the project. Every screen had to answer to all three loads.</p>
-    <ul class="band loads">
-      <li><b>Intrinsic</b><span>How hard the material is. <strong>Add difficulty one step at a time.</strong></span></li>
-      <li><b>Extraneous</b><span>Effort the interface wastes. <strong>Cut it:</strong> rules on screen, feedback in place.</span></li>
-      <li><b>Germane</b><span>Effort that builds memory. <strong>Spend it</strong> on follow-up questions and hints.</span></li>
+  <div class="panel"><SketchProto screens={screens} /></div>
+
+  <section>
+    <h2>Solution</h2>
+    <p>A three-stage tutorial. Players first learn what a SET is, with the four features on screen. Then they practice one feature at a time: complete a card, name the pattern, and recover from mistakes with hints. Finally, they build the whole card. Five in a row earns a Mastered badge and opens the real game.</p>
+    <p>Every change had to have a reason. Here are the ones that mattered most:</p>
+    <ul class="plain">
+      <li><b>Rules on the same screen.</b> Why: players shouldn’t have to remember rules from another tab.</li>
+      <li><b>One feature at a time.</b> Why: small steps keep the material from overwhelming working memory.</li>
+      <li><b>Real deck colors.</b> Why: red, green and purple carry straight over to the real game.</li>
+      <li><b>Hints stay closed until asked.</b> Why: players try to reason first, which builds memory.</li>
+      <li><b>Only the wrong feature is outlined.</b> Why: players see exactly what to fix, without starting over.</li>
     </ul>
   </section>
 
-  <section class="chapter split">
-    <h2>User flow</h2>
-    <p>We split the tutorial into three stages. Players only move on once the current stage sticks.</p>
-    <ol class="band stages">
-      <li><b>Learn</b><span>What a SET is, with the four features on screen.</span></li>
-      <li><b>One feature at a time</b><span>Complete a card, name the pattern, recover with hints. Repeats for all four features.</span></li>
-      <li><b>Put it together</b><span>Build the whole card. Five in a row earns a Mastered badge and opens the full game.</span></li>
-    </ol>
+  <figure class="panel">
+    <Device src={img('fig-try-again')} alt="Figma screen: Try again. The built card is outlined in red, the wrong shading choice is outlined in red, a hint explains the rule, and the progress tracker shows 1 of 5" />
+    <figcaption>A mistake is marked where it happened, with a hint, and progress is kept.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Testing</h2>
+    <p>We ran user tests with friends who had never played SET, to see if the tutorial alone could teach them the game.</p>
   </section>
 
-  <Phase n={3} title="Design" sub="From paper sketches to Figma screens." />
-<section class="chapter split">
-    <h2>Sketches and screens</h2>
-    <p>I led the team through quick paper sketches. Before a screen moved to Figma, we checked it against all three loads. Use the tabs to compare each <strong>sketch</strong> with its <strong>Figma</strong> version.</p>
-    {screens.map((s) => (
-      <div class="band step">
-        <h3><span class="sn">{s.n}</span> {s.title}</h3>
-        <ShotTabs tabs={[
-          { label: 'Sketch', src: img(`lofi-${s.n}`), alt: s.lofi },
-          { label: 'Figma', src: img(s.hifi), alt: s.hifiAlt },
-        ]} />
-        <dl class="why">
-          <div><dt class="in">Intrinsic</dt><dd>{s.loads[0]}</dd></div>
-          <div><dt class="ex">Extraneous</dt><dd>{s.loads[1]}</dd></div>
-          <div><dt class="ge">Germane</dt><dd>{s.loads[2]}</dd></div>
-        </dl>
-      </div>
-    ))}
-  </section>
-
-<section class="chapter split">
-    <h2>Refining in Figma</h2>
-    <p>The sketches set the logic. Figma is where we worked out the details. Four changes made the biggest difference.</p>
-    <ul class="decide">
-      <li><b>Real game colors.</b> Red, green and blue became red, green and purple, to match the real deck.</li>
-      <li><b>Hints stay closed until asked.</b> Players try first and open the hint only when stuck.</li>
-      <li><b>Mistakes point to the exact choice.</b> Each wrong feature gets its own red outline.</li>
-      <li><b>One clear next step.</b> “Let’s practice”, “Check My Card”, “Continue”: one button per screen.</li>
-    </ul>
-    <Callouts src={img('fig-try-again')} alt="Figma screen: Try again. The built card is outlined in red, the wrong shading choice is outlined in red, a hint explains that color, shape and number match so shading must differ, and the progress tracker shows 1 of 5" notes={[
-      { x: 61.1, y: 36.6, text: 'The card turns <strong>red</strong>, so the error is marked where it happened.' },
-      { x: 66.7, y: 78, text: 'Only the <strong>wrong feature</strong> is outlined. Correct choices stay selected.' },
-      { x: 94.6, y: 58.6, text: 'The <strong>hint</strong> explains the rule for this exact card, without giving the answer.' },
-      { x: 92.5, y: 26.7, text: '<strong>Progress</strong> is kept. A mistake never sends players back to the start.' },
+  <section>
+    <h2>Impact</h2>
+    <p>By the end of the tutorial, our testers understood the game well enough to <strong>play the real game on their own</strong>.</p>
+    <p><a class="link" href={proto} target="_blank" rel="noopener">Try the Figma prototype ↗</a></p>
+    <SetCards cards={[
+      { shape: 'oval', color: 'green', count: 2, big: '3', label: 'tutorial stages' },
+      { shape: 'squiggle', color: 'purple', count: 3, big: '4-person', label: 'team I led' },
     ]} />
   </section>
 
-  <Phase n={4} title="Deliver" sub="A clickable Figma prototype of the beginner flow." />
-  <section class="chapter split">
-    <h2>Feedback states</h2>
-    <p>Every answer gets a clear response, right or wrong.</p>
-    <ShotTabs tabs={[
-      { label: 'Right answer', src: img('fig-pattern-right'), alt: 'Great job banner in green, with Color outlined in green as the feature that differs across all three cards', caption: 'Green confirms success at a glance.' },
-      { label: 'Wrong answer', src: img('fig-pattern-wrong'), alt: 'Not quite banner in red, with Number outlined in red and a hint asking players to compare the color on all three cards', caption: 'A hint prompts reasoning instead of handing over the answer.' },
-      { label: 'Next stage', src: img('fig-next-stage'), alt: 'Great work, you identified all four features. Now it’s time to put all features together, with a Start Step 8 button', caption: 'A clear handoff before difficulty rises.' },
-      { label: 'Progress', src: img('fig-correct-1of5'), alt: 'Bring every feature together screen with a correct card built and a message saying 1 of 5 complete', caption: 'Five in a row moves the rule into long-term memory.' },
-    ]} />
-  </section>
-
-  <section class="chapter split">
-    <h2>High-fidelity prototype</h2>
-    <p>Once players finish all five rounds, the tutorial sends them straight into the real game.</p>
-    <Callouts src={img('fig-mastered')} alt="Congrats, you mastered this skill: all five progress dots filled in green, a gold trophy with 5/5 Mastered, and a Continue button to play the game" notes={[
-      { x: 76, y: 21, text: 'All <strong>five</strong> progress dots filled.' },
-      { x: 76, y: 32.2, text: 'A <strong>5/5 Mastered</strong> badge rewards the skill.' },
-      { x: 59.7, y: 96.7, text: '<strong>Continue</strong> leads straight into the real game.' },
-    ]} />
-    <p>My teammates designed the other half: a <strong>timed practice round</strong> for advanced players that reuses the beginner strategy, pick two cards and predict the third.</p>
-    <p><a href={proto} target="_blank" rel="noopener">Try the Figma prototype ↗</a></p>
-  </section>
-
-  <Phase n={5} title="Next steps" />
-  <section class="chapter split">
-    <h2>Testing and more skills</h2>
-    <p>We didn’t get to run user tests, so that comes first. Would first-time players still remember the rules a day later?</p>
-    <ul class="decide">
-      <li><b>Usability test</b> the beginner flow with people who have never played SET.</li>
-      <li><b>Add more skills,</b> like spotting a board with no SET.</li>
-    </ul>
-  </section>
-
-  <section class="chapter">
+  <section class="lessons">
     <h2>What I learned</h2>
-    <ul class="learned3 band">
-      <li><b>Design with intention</b><span>Every choice needs a reason. Scoring screens on three loads made us explain why each element earned its place.</span></li>
-      <li><b>Theory works in practice</b><span>I turned what I learned about cognitive load in my human-centered design course into real screens.</span></li>
-      <li><b>Leading a team</b><span>Leading a group of 4 taught me how to keep a team moving through ideation and quick prototyping.</span></li>
-    </ul>
+    <p><b>Design with intention.</b> Every choice needs a reason. Scoring screens on three loads made us explain why each element earned its place.</p>
+    <p><b>Theory works in practice.</b> I turned what I learned about cognitive load into real screens.</p>
+    <p><b>Leading a team.</b> Leading a group of four taught me how to keep a team moving through ideation and quick prototyping.</p>
   </section>
-</ProductLayout>
-
-<style>
-  .chapter h3 { margin: 0 0 12px; font-size: 1.2rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
-  .hmw { margin-top: 20px !important; padding: 16px 20px; border-radius: 16px; background: var(--white); color: var(--ink) !important; }
-  .pains { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .pains li { padding: 16px 18px; border-radius: 16px; background: var(--white); color: var(--ink-2); line-height: 1.5; }
-  .pains strong { color: var(--ink); }
-  .loads { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .loads li { padding: 22px; border-radius: 20px; background: var(--white); border-top: 4px solid var(--c); }
-  .loads li:nth-child(1) { --c: #c0392b; } .loads li:nth-child(2) { --c: #7d3c98; } .loads li:nth-child(3) { --c: #2e7d32; }
-  .loads b { display: block; font-size: 1.15rem; margin-bottom: 6px; }
-  .loads span { color: var(--ink-2); line-height: 1.5; }
-  .step { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--line); }
-  .sn { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-size: 0.85rem; font-weight: 700; }
-  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; }
-  .why div { padding: 14px 16px; border-radius: 14px; background: var(--white); }
-  .why dt { display: inline-block; margin-bottom: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; }
-  .why dt.in { background: #c0392b; } .why dt.ex { background: #7d3c98; } .why dt.ge { background: #2e7d32; }
-  .why dd { margin: 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.5; }
-  .shot { border: 1px solid var(--line); border-radius: 12px; }
-  .stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; counter-reset: s; }
-  .stages li { counter-increment: s; padding: 18px; border-radius: 18px; background: var(--white); }
-  .stages li::before { content: 'Stage ' counter(s); display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
-  .stages b { display: block; margin-bottom: 4px; }
-  .stages span { color: var(--ink-2); line-height: 1.5; font-size: 0.96rem; }
-  .decide { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
-  .decide li { padding-left: 16px; border-left: 3px solid var(--line); color: var(--ink-2); line-height: 1.55; }
-  .decide b { color: var(--ink); }
-  @media (max-width: 860px) { .why, .stages { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .pains, .loads { grid-template-columns: 1fr; } }
-</style>
+</CaseLayout>

@@ -1,0 +1,35 @@
+---
+// Project facts drawn as SET cards: each card is a real card from the game, with the fact underneath.
+interface Props { cards: { shape: 'diamond' | 'oval' | 'squiggle'; color: 'red' | 'green' | 'purple'; count: 1 | 2 | 3; big: string; label: string }[] }
+const { cards } = Astro.props;
+const colors = { red: '#e3242b', green: '#3aa655', purple: '#6a4cb8' };
+const paths = {
+  diamond: '<path d="M5 20 L40 4 L75 20 L40 36 Z"/>',
+  oval: '<rect x="4" y="5" width="72" height="30" rx="15"/>',
+  squiggle: '<path d="M8 28 C4 14 18 4 32 10 C42 15 48 16 58 8 C70 0 80 12 72 24 C66 34 52 32 44 28 C34 23 26 26 18 32 C12 36 9 32 8 28 Z"/>',
+};
+---
+<div class="setcards" style={`--n:${cards.length}`}>
+  {cards.map((c) => (
+    <figure>
+      <div class="face" aria-hidden="true">
+        <div class="sh">{Array.from({ length: c.count }).map(() => <svg viewBox="0 0 80 40" fill={colors[c.color]} set:html={paths[c.shape]}></svg>)}</div>
+      </div>
+      <figcaption><b>{c.big}</b> {c.label}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .setcards { display: grid; grid-template-columns: repeat(var(--n), 150px); justify-content: center; gap: 56px; margin: 40px 0 12px; }
+  figure { margin: 0; }
+  .face { aspect-ratio: 5 / 7; display: grid; place-items: center; border: 1px solid #e4e4e1; border-radius: 14px; background: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); transition: transform 0.25s ease; }
+  figure:nth-child(odd) .face { transform: rotate(-3deg); }
+  figure:nth-child(even) .face { transform: rotate(3deg); }
+  figure:hover .face { transform: translateY(-6px) rotate(0); }
+  .sh { display: flex; flex-direction: column; gap: 10px; width: 56%; }
+  svg { display: block; width: 100%; }
+  figcaption { margin: 18px -30px 0; text-align: center; font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+  figcaption b { color: var(--ink); font-weight: 650; }
+  @media (max-width: 700px) { .setcards { grid-template-columns: repeat(var(--n), 120px); gap: 30px; } .sh { gap: 7px; } figcaption { margin: 14px -12px 0; font-size: 0.92rem; } }
+</style>

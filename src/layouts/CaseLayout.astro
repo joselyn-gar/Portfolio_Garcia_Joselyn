@@ -1,0 +1,137 @@
+---
+// Clean case study: one readable column, plain section labels (Context, Challenge, Approach,
+// Solution, Impact, What I learned), and visuals in soft gray panels that run wider than the text.
+import Base from './Base.astro';
+import Device from '../components/Device.astro';
+import { items, nextItem } from '../data/projects';
+
+interface Props {
+  slug: string;
+  name: string; // project name, shown small above the headline
+  title: string; // outcome headline
+  sub: string; // one-sentence summary (may contain <strong>)
+  meta: [string, string][]; // facts row: Role, Team, Tools, Type
+  hero: string;
+  heroAlt: string;
+  heroFrame?: 'laptop' | 'phone' | 'plain';
+  links?: [string, string][];
+  section?: 'projects' | 'playground';
+}
+const { slug, name, title, sub, meta, hero, heroAlt, heroFrame = 'laptop', links = [], section = 'projects' } = Astro.props;
+const item = items.find((i) => i.slug === slug)!;
+const next = nextItem(slug);
+---
+<Base title={name} description={sub.replace(/<[^>]+>/g, '')} active={section} color={item.color} image={hero}>
+  <article class="cs">
+    <div class="cs-progress" aria-hidden="true"><span data-progress></span></div>
+    <header class="cs-head">
+      <p class="cs-name">{name}</p>
+      <h1>{title}</h1>
+      <p class="cs-sub" set:html={sub}></p>
+      {links.length > 0 && (
+        <p class="cs-links">{links.map(([label, href]) => <a href={href} target="_blank" rel="noopener">{label}</a>)}</p>
+      )}
+      <dl class="cs-meta">
+        {meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </header>
+
+    <div class="panel"><Device src={hero} alt={heroAlt} frame={heroFrame} eager /></div>
+
+    <div class="cs-body">
+      <slot />
+    </div>
+
+    <a class="cs-next" href={next.href}>
+      <span class="cs-next-img"><img src={next.cover} alt="" loading="lazy" /></span>
+      <span>
+        <span class="cs-name">Next project</span>
+        <span class="cs-next-title">{next.title}</span>
+        <span class="cs-next-cta">{next.kind === 'Project' ? 'Read the case study' : 'Take a look'} →</span>
+      </span>
+    </a>
+  </article>
+</Base>
+
+<style is:global>
+  .cs { --col: 740px; --wide: 1000px; --frame: #f2f2f0; }
+  html[data-theme='dark'] .cs { --frame: #1c1c1f; }
+  .cs-head, .cs-body > section, .cs-next { width: min(var(--col), calc(100% - 40px)); margin-left: auto; margin-right: auto; }
+  .cs-head { padding-top: 128px; }
+  .cs-name { display: block; margin: 0 0 12px; font-size: 0.95rem; font-weight: 600; color: var(--ink-3); }
+  .cs h1 { margin: 0 0 16px; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.06; letter-spacing: -0.045em; font-weight: 650; }
+  .cs-sub { margin: 0 0 30px; font-size: clamp(1.1rem, 1.8vw, 1.32rem); line-height: 1.55; color: var(--ink-2); }
+  .cs-sub strong { color: var(--ink); font-weight: 600; }
+  .cs-links { display: flex; flex-wrap: wrap; gap: 22px; margin: -8px 0 30px; }
+  .cs-links a, .cs a.link { font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--sunset-a); padding-bottom: 2px; }
+  .cs-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; margin: 0; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cs-meta dt { font-size: 0.85rem; color: var(--ink-3); margin-bottom: 4px; }
+  .cs-meta dd { margin: 0; font-size: 1.02rem; font-weight: 550; line-height: 1.4; }
+
+  /* the wide gray panel that holds every visual */
+  .panel { width: min(var(--wide), calc(100% - 40px)); margin: 56px auto; padding: clamp(20px, 4.5vw, 52px); border-radius: 22px; background: var(--frame); }
+  .panel > figcaption, .panel .cap { margin: 22px 0 0; text-align: center; font-size: 0.98rem; line-height: 1.5; color: var(--ink-3); }
+  .panel .grid { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); gap: clamp(16px, 3vw, 32px); align-items: start; }
+  .panel .grid figure { margin: 0; }
+  .panel .grid figcaption { margin-top: 12px; text-align: center; font-size: 0.95rem; color: var(--ink-3); }
+  .panel .grid figcaption strong { color: var(--ink); }
+  .panel img.flat { width: 100%; border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); }
+
+  /* body: plain labels and calm, readable text */
+  .cs-body > section { margin-top: 64px; }
+  .cs-body > section + section { margin-top: 56px; }
+  .cs-body h2 { margin: 0 0 14px; font-size: clamp(1.3rem, 2vw, 1.45rem); font-weight: 650; letter-spacing: -0.02em; }
+  .cs-body h3 { margin: 32px 0 10px; font-size: 1.15rem; font-weight: 650; letter-spacing: -0.01em; }
+  .cs-body p { margin: 0 0 18px; font-size: clamp(1.06rem, 1.4vw, 1.19rem); line-height: 1.7; color: var(--ink-2); }
+  .cs-body p strong, .cs-body li strong { color: var(--ink); font-weight: 600; }
+  .cs-body ul.plain, .cs-body ol.plain { margin: 6px 0 20px; padding: 0; list-style: none; }
+  .cs-body .plain li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: clamp(1.04rem, 1.4vw, 1.15rem); line-height: 1.6; color: var(--ink-2); }
+  .cs-body .plain li:first-child { border-top: 1px solid var(--line); }
+  .cs-body .plain b { color: var(--ink); font-weight: 600; }
+  .cs-body .lessons p b { color: var(--ink); font-weight: 600; }
+  .cs-body a:not(.link) { color: var(--ink); }
+
+  /* facts in a quiet row of numbers */
+  .cs-body .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin: 10px 0 24px; }
+  .cs-body .nums b { display: block; font-size: clamp(1.9rem, 3.4vw, 2.4rem); font-weight: 650; letter-spacing: -0.04em; color: var(--ink); line-height: 1.1; }
+  .cs-body .nums span { display: block; margin-top: 6px; font-size: 0.98rem; line-height: 1.45; color: var(--ink-3); }
+  .cs-body .note { font-size: 0.95rem; color: var(--ink-3); }
+
+  /* shared components restyled for the clean layout */
+  .cs .shot-tabs { margin: 0; }
+  .cs .st-list { display: flex; width: fit-content; margin: 0 auto 26px; background: rgba(0, 0, 0, 0.06); }
+  html[data-theme='dark'] .cs .st-list { background: rgba(255, 255, 255, 0.08); }
+  .cs .st-list button[aria-selected='true'] { background: var(--paper) !important; color: var(--ink) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+  .cs .shot-tabs img { border: 0; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); }
+  .cs .shot-tabs figcaption { text-align: center; color: var(--ink-3); margin-top: 18px; }
+  .cs .callouts .co-img img { border: 0; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); }
+  .cs .co-list { margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 24px; }
+  .cs .co-list li { background: none; padding: 2px 0 2px 36px; }
+  .cs .co-list li::before { left: 0; top: 1px; }
+  .cs .vid figcaption { text-align: center; }
+
+  .cs-next { display: flex; align-items: center; gap: 28px; margin-top: 110px; margin-bottom: 30px; padding-top: 44px; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .cs-next-img { flex: none; width: 200px; aspect-ratio: 16 / 11; padding: 10px; border-radius: 16px; background: var(--frame); }
+  .cs-next-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+  .cs-next-title { display: block; margin-bottom: 10px; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 650; letter-spacing: -0.035em; }
+  .cs-next-cta { font-weight: 600; border-bottom: 1.5px solid var(--sunset-a); }
+
+  .cs-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 120; height: 3px; pointer-events: none; }
+  .cs-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--sunset-a), var(--sunset-b)); }
+
+  @media (max-width: 700px) {
+    .cs-head { padding-top: 96px; }
+    .panel { width: calc(100% - 24px); margin: 40px auto; border-radius: 18px; }
+    .panel .grid { grid-template-columns: 1fr; }
+    .panel .grid.keep { grid-template-columns: repeat(var(--n, 2), 1fr); }
+    .cs-meta { grid-template-columns: 1fr 1fr; }
+    .cs-next { flex-direction: column; align-items: flex-start; }
+    .cs-next-img { width: 100%; }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const tick = () => { if (!bar) return; const h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%'; };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+</script>

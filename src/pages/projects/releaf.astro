@@ -1,114 +1,115 @@
 ---
-import ProductLayout from '../../layouts/ProductLayout.astro';
-import WhatIDid from '../../components/WhatIDid.astro';
+import CaseLayout from '../../layouts/CaseLayout.astro';
 import Video from '../../components/Video.astro';
 ---
-<ProductLayout
+<CaseLayout
   slug="releaf"
-  eyebrow="Startup · Founder"
-  title="ReLeaf Candles"
-  tagline="Candles that have a second life. <strong>Burn it, twist it, grow it.</strong>"
+  name="ReLeaf Candles"
+  title="Candles that have a second life"
+  sub="<strong>Burn it, twist it, grow it.</strong> A candle jar that becomes a planter, taken from a class project to a startup."
+  meta={[['Role', 'Founder + CEO'], ['Team', 'Founding team'], ['Tools', 'Excel, Canva, PowerPoint'], ['Type', 'Class project turned startup']]}
   hero="/images/releaf/cover.webp"
   heroAlt="The Canduela candle on a wood slice beside the same jar turned into a lavender planter"
-  overview={[['Context', 'Class project turned startup'], ['Deliverable', 'Product, brand + go-to-market'], ['Tools', 'Excel, Canva, PowerPoint'], ['Team', 'Founding team']]}
+  heroFrame="plain"
 >
-  <WhatIDid heading='Founder, start to finish.' items={[
-    ['Founded it', 'Took a <strong>class project</strong> to a startup, owning <strong>product</strong>, <strong>branding</strong> and <strong>go-to-market</strong>.'],
-    ['Talked to customers', '<strong>146 survey responses</strong> and discovery interviews, which shaped the twist-open jar. <strong>26 customers</strong> so far.'],
-    ['Pitched it', '<strong>4th</strong> in an international business plan competition, then <strong>Top 16 of 131</strong> at the Skandalaris Venture Competition.'],
-  ]} />
-
-  <section class="chapter">
-    <h2>Why this problem</h2>
-    <p class="pull">As an avid candle user, I had <span class="hl">no use for my jars</span> once the candle was gone. That’s why the duality is perfect.</p>
-    <p>It began as a <strong>class project</strong> and grew into a <strong>passion startup</strong>.</p>
+  <section>
+    <h2>Context</h2>
+    <p>ReLeaf began as a <strong>class project</strong> and grew into a passion startup. As founder, I owned <strong>product</strong>, <strong>branding</strong> and <strong>go-to-market</strong>.</p>
   </section>
 
-  <section class="chapter tinted">
-    <h2>Process</h2>
-    <p class="lead">Problem first, product second.</p>
+  <section>
+    <h2>Challenge</h2>
+    <p>As an avid candle user, I had <strong>no use for my jars</strong> once the candle was gone. That’s why the duality is perfect: a candle that doesn’t end as waste.</p>
+  </section>
+
+  <section>
+    <h2>Approach</h2>
     <p>We didn’t start with a candle. We started with a <strong>problem in the world</strong>, found through research and observation.</p>
-    <ol class="band ideas" style="--n:5">
-      <li><span class="n">01</span><b>Identify</b><span>Research + observation</span></li>
-      <li><span class="n">02</span><b>Ideate</b><span>Many ideas, fast</span></li>
-      <li><span class="n">03</span><b>Stress-test</b><span>Until we were happy</span></li>
-      <li><span class="n">04</span><b>Build</b><span>Business plan + brand kit</span></li>
-      <li class="kept"><span class="n">05</span><b>Show it</b><span>Mock trade shows</span></li>
-    </ol>
-    <div class="learn"><b>What I learned</b><p>Stress-test an idea before you fall in love with it.</p></div>
+    <ul class="plain">
+      <li><b>Identify.</b> Research and observation.</li>
+      <li><b>Ideate.</b> Many ideas, fast.</li>
+      <li><b>Stress-test.</b> Until we were happy with one.</li>
+      <li><b>Build.</b> A business plan and a brand kit.</li>
+      <li><b>Show it.</b> Mock trade shows.</li>
+    </ul>
+    <p>It didn’t work the first time. Some days nothing worked. I learned <strong>manufacturing</strong>, <strong>patenting</strong> and <strong>Excel projections</strong> along the way.</p>
   </section>
 
-  <section class="chapter">
-    <h2>The product</h2>
-    <p class="lead">Light it. Twist it. Grow it.</p>
-    <p>The base twists open to reveal <strong>seeds and drainage</strong>. The lid becomes a water plate. Or bury the whole jar: it’s <strong>biodegradable</strong>.</p>
-    <figure class="band"><img src="/images/releaf/how-it-works.webp" alt="Illustrated three-step guide: light the candle, twist the bottom to reveal seeds, add soil and watch it grow" loading="lazy" /></figure>
-    <figure class="band"><img src="/images/releaf/lineup.webp" alt="Four ReLeaf candles, Spearmint, Rosemary, Calendula and Lavender, on a podium with mailer boxes" loading="lazy" class="square" /><figcaption>Rosemary, spearmint, lavender, and calendula.</figcaption></figure>
-  </section>
-
-  <section class="chapter tinted">
-    <h2>Iteration</h2>
-    <p class="lead">It didn’t work the first time.</p>
-    <p>Some days nothing worked. I learned <strong>manufacturing</strong>, <strong>patenting</strong>, and <strong>Excel projections</strong> along the way.</p>
-    <div class="band cols three">
-      <figure><img src="/images/releaf/cad.webp" alt="3D CAD models of several jar, lid and base variations" loading="lazy" /><figcaption><strong>Idea:</strong> 3D models</figcaption></figure>
-      <figure><img src="/images/releaf/first-print.webp" alt="Early clay-toned prototype jars" loading="lazy" /><figcaption><strong>First print</strong></figcaption></figure>
-      <figure><img src="/images/releaf/hero.webp" alt="Refined Canduela candle and lavender planter" loading="lazy" /><figcaption><strong>Refined</strong></figcaption></figure>
+  <div class="panel">
+    <div class="grid" style="--n:3">
+      <figure><img class="flat" src="/images/releaf/cad.webp" alt="3D CAD models of several jar, lid and base variations" loading="lazy" /><figcaption><strong>Idea:</strong> 3D models</figcaption></figure>
+      <figure><img class="flat" src="/images/releaf/first-print.webp" alt="Early clay-toned prototype jars" loading="lazy" /><figcaption><strong>First print</strong></figcaption></figure>
+      <figure><img class="flat" src="/images/releaf/hero.webp" alt="Refined Canduela candle and lavender planter" loading="lazy" /><figcaption><strong>Refined</strong></figcaption></figure>
     </div>
-    <div class="learn"><b>What I learned</b><p>Failure is part of the process. Each broken prototype got me closer.</p></div>
+  </div>
+
+  <section>
+    <h2>Solution</h2>
+    <p>Light it. Twist it. Grow it. The base twists open to reveal <strong>seeds and drainage</strong>. The lid becomes a water plate. Or bury the whole jar: it’s <strong>biodegradable</strong>.</p>
   </section>
 
-  <section class="chapter">
-    <h2>Validation</h2>
-    <p class="lead">Real people, real feedback.</p>
-    <p><strong>Customer discovery</strong> validated the idea before I built more of it.</p>
-    <div class="band bigstats four">
+  <figure class="panel">
+    <img class="flat" src="/images/releaf/how-it-works.webp" alt="Illustrated three-step guide: light the candle, twist the bottom to reveal seeds, add soil and watch it grow" loading="lazy" />
+  </figure>
+
+  <figure class="panel">
+    <img class="flat narrow" src="/images/releaf/lineup.webp" alt="Four ReLeaf candles, Spearmint, Rosemary, Calendula and Lavender, on a podium with mailer boxes" loading="lazy" />
+    <figcaption>Rosemary, spearmint, lavender and calendula.</figcaption>
+  </figure>
+
+  <section>
+    <p>The brand is a flame that becomes a leaf. I built the brand kit, packaging and social, and ran ReLeaf’s <strong>Instagram and TikTok</strong>.</p>
+  </section>
+
+  <figure class="panel">
+    <img class="flat" src="/images/releaf/brand-guide.webp" alt="Brand guide: logos, six-color palette, RoxboroughCF and Belleza fonts" loading="lazy" />
+    <figcaption>RoxboroughCF for headings, Belleza for body.</figcaption>
+  </figure>
+
+  <div class="panel">
+    <div class="grid">
+      <figure><img class="flat" src="/images/releaf/packaging.webp" alt="Packaging: mailer box with a candle-to-plant cycle graphic and a lid card" loading="lazy" /><figcaption><strong>Packaging</strong></figcaption></figure>
+      <figure><img class="flat" src="/images/releaf/social.webp" alt="ReLeaf Instagram: tradeshow story, profile, and launch post" loading="lazy" /><figcaption><strong>Social</strong></figcaption></figure>
+    </div>
+  </div>
+
+  <section>
+    <h2>Testing</h2>
+    <p><strong>Customer discovery</strong> validated the idea before I built more of it. Our survey and interviews shaped the twist-open jar.</p>
+    <div class="nums">
       <div><b>146</b><span>survey responses</span></div>
       <div><b>6</b><span>discovery interviews</span></div>
       <div><b>26</b><span>customers from trade shows</span></div>
       <div><b>3</b><span>potential investors</span></div>
     </div>
-    <div class="band cols">
-      <figure><img src="/images/releaf/tradeshow.webp" alt="The ReLeaf team in green polos at their trade show booth" loading="lazy" /><figcaption>Our <strong>trade show booth</strong></figcaption></figure>
+  </section>
+
+  <div class="panel">
+    <div class="grid">
+      <figure><img class="flat" src="/images/releaf/tradeshow.webp" alt="The ReLeaf team in green polos at their trade show booth" loading="lazy" /><figcaption>Our <strong>trade show booth</strong></figcaption></figure>
       <Video name="releaf-booth" label="Walkthrough of the ReLeaf trade show booth" caption="Booth walkthrough" />
     </div>
-    <div class="learn"><b>What I learned</b><p>Listen for pain points. People tell you what they need if you ask.</p></div>
-  </section>
+  </div>
 
-  <section class="chapter tinted">
-    <h2>Brand</h2>
-    <p class="lead">A flame that becomes a leaf.</p>
-    <figure class="band"><img src="/images/releaf/logo.webp" alt="ReLeaf Candles primary logo" loading="lazy" class="logo" /></figure>
-    <figure class="band"><img src="/images/releaf/brand-guide.webp" alt="Brand guide: logos, six-color palette, RoxboroughCF and Belleza fonts" loading="lazy" /><figcaption><strong>RoxboroughCF</strong> for headings, <strong>Belleza</strong> for body.</figcaption></figure>
-    <figure class="band"><img src="/images/releaf/packaging.webp" alt="Packaging: mailer box with a candle-to-plant cycle graphic and a lid card" loading="lazy" /></figure>
-    <figure class="band"><img src="/images/releaf/social.webp" alt="ReLeaf Instagram: tradeshow story, profile, and launch post" loading="lazy" /><figcaption>I ran ReLeaf’s <strong>Instagram and TikTok</strong>.</figcaption></figure>
-  </section>
-
-  <section class="chapter">
-    <h2>Traction</h2>
-    <p class="lead">From class project to WashU finals.</p>
-    <div class="band bigstats">
+  <section>
+    <h2>Impact</h2>
+    <div class="nums">
       <div><b>4th</b><span>Virtual Enterprise International business plan competition</span></div>
       <div><b>Top 16</b><span>of 131, Skandalaris Venture Competition finalist</span></div>
       <div><b>Winner</b><span>IdeaBounce, live pitch</span></div>
     </div>
-    <div class="band mycall">
-      <h3>What I’m proud of</h3>
-      <p class="pull">I kept going with the idea. I came out of my comfort zone and talked to customers and investors <span class="hl">without fear</span>.</p>
-    </div>
+    <p>What I’m proud of: I kept going with the idea. I came out of my comfort zone and talked to customers and investors <strong>without fear</strong>.</p>
   </section>
 
-  <section class="chapter tinted">
+  <section class="lessons">
     <h2>What I learned</h2>
-    <ol class="band takeaways-big" style="max-width:var(--text)">
-      <li>Start with a real problem, not a product.</li>
-      <li>Validate with real people early.</li>
-      <li>Confidence is built by pitching, again and again.</li>
-    </ol>
+    <p><b>Start with a real problem, not a product.</b> Stress-test an idea before you fall in love with it.</p>
+    <p><b>Validate with real people early.</b> People tell you what they need if you ask.</p>
+    <p><b>Failure is part of the process.</b> Each broken prototype got me closer.</p>
+    <p><b>Confidence is built by pitching,</b> again and again.</p>
   </section>
-</ProductLayout>
+</CaseLayout>
 
 <style>
-  img.square { max-width: 620px; margin: 0 auto; }
-  img.logo { max-width: 360px; margin: 0 auto; }
+  img.narrow { max-width: 620px; margin: 0 auto; }
 </style>
