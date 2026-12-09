@@ -15,7 +15,7 @@ const bar = color === 'ink' ? 'var(--white)' : `var(--${color})`;
 <header class="nav-shell" data-nav>
   <nav class="pill" aria-label="Main">
     <a class="mark" href="/" aria-label="Joselyn Garcia, home">
-      <span class="mark-die" aria-hidden="true">JG</span>
+      <img class="mark-pfp" src="/images/about/avatar.webp" alt="" width="28" height="28" />
       <span class="mark-name">Joselyn Garcia</span>
     </a>
     <ul class="links" data-links>
@@ -70,7 +70,8 @@ const bar = color === 'ink' ? 'var(--white)' : `var(--${color})`;
   .nav-shell.small .pill { transform: scale(0.94); }
   .mark { display: flex; align-items: center; gap: 9px; text-decoration: none; margin-right: 8px; }
   .mark-name { font-weight: 700; letter-spacing: -0.02em; font-size: 1.02rem; white-space: nowrap; }
-  .mark-die { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--ink); color: var(--on-ink); font: 700 0.62rem var(--sans); letter-spacing: -0.02em; }
+  .mark-pfp { flex: none; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--sunset-a); transition: transform 0.3s var(--ease); }
+  .mark:hover .mark-pfp { transform: scale(1.08); }
   .links { position: relative; display: flex; list-style: none; margin: 0; padding: 0; }
   .links a {
     position: relative; z-index: 1; display: block; padding: 8px 15px; border-radius: 999px;
