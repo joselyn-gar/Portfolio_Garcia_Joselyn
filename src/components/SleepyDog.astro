@@ -40,10 +40,10 @@
   .nd-tail { transform-origin: 80% 87%; }
 
   /* awake (hover, tap, or arrived at a link): sit up and wag */
-  .nap-dog:is(:hover, :focus-visible, .woof, .excited):not(.walk) .nd-sit { opacity: 1; animation: nd-sit-in 0.25s var(--ease); }
-  .nap-dog:is(:hover, :focus-visible, .woof, .excited):not(.walk) .nd-tail { animation: nd-wag 0.22s ease-in-out infinite alternate; }
-  .nap-dog:is(:hover, :focus-visible, .woof, .excited, .walk) .nd-sleep { opacity: 0; }
-  .nap-dog:is(:hover, :focus-visible, .woof, .excited, .walk) .nd-z { display: none; }
+  .nap-dog:is(:focus-visible, .woof, .excited):not(.walk) .nd-sit { opacity: 1; animation: nd-sit-in 0.25s var(--ease); }
+  .nap-dog:is(:focus-visible, .woof, .excited):not(.walk) .nd-tail { animation: nd-wag 0.22s ease-in-out infinite alternate; }
+  .nap-dog:is(:focus-visible, .woof, .excited, .walk) .nd-sleep { opacity: 0; }
+  .nap-dog:is(:focus-visible, .woof, .excited, .walk) .nd-z { display: none; }
   @keyframes nd-wag { from { transform: rotate(-16deg); } to { transform: rotate(14deg); } }
   @keyframes nd-sit-in { from { transform: translateY(6px) scale(0.92); } }
 

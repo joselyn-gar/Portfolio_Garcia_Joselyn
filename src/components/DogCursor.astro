@@ -117,7 +117,7 @@
   document.addEventListener('pointerover', (e) => {
     const t = e.target as HTMLElement;
     el.classList.toggle('happy', !!t.closest('a, button, [role="tab"], label, summary'));
-    el.classList.toggle('bone', !!t.closest('.footer-links a, .footer-links button, [data-nap-dog]'));
+    el.classList.toggle('bone', !!t.closest('.footer-links a, .footer-links button'));
     const logo = !!t.closest('.mark');
     if (logo && !overLogo) woof();
     overLogo = logo;
