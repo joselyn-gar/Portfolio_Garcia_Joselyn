@@ -1,0 +1,20 @@
+---
+// A big numbered phase band (1. Discover, 2. Define ...) that splits a case study into stages.
+interface Props { n: number; title: string; sub?: string }
+const { n, title, sub } = Astro.props;
+---
+<div class="phase" role="separator" aria-label={`Phase ${n}: ${title}`}>
+  <span class="ph-n">{n}</span>
+  <div>
+    <p class="ph-t">{title}</p>
+    {sub && <p class="ph-s">{sub}</p>}
+  </div>
+</div>
+
+<style>
+  .phase { width: min(100% - 40px, var(--band, 1040px)); margin: 72px auto 8px; display: flex; align-items: center; gap: 20px; padding: 26px 30px; border-radius: 28px; background: var(--paper-2); }
+  .ph-n { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg, var(--sunset-a), var(--sunset-b)); color: #fff; font-size: 1.6rem; font-weight: 700; box-shadow: 0 10px 22px rgba(176, 18, 91, 0.22); }
+  .ph-t { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.03em; text-transform: uppercase; }
+  .ph-s { margin: 2px 0 0; color: var(--ink-2); font-size: 1rem; }
+  @media (max-width: 640px) { .phase { padding: 18px 20px; gap: 14px; margin-top: 52px; } .ph-n { width: 46px; height: 46px; font-size: 1.3rem; border-radius: 14px; } }
+</style>

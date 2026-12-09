@@ -2,6 +2,7 @@
 import ProductLayout from '../../layouts/ProductLayout.astro';
 import ShotTabs from '../../components/ShotTabs.astro';
 import Callouts from '../../components/Callouts.astro';
+import Phase from '../../components/Phase.astro';
 
 const proto = 'https://www.figma.com/proto/dujyVQK4IhsJItflQMvmQF/Screens-for-high-fidelty?node-id=94-294&starting-point-node-id=94%3A294';
 const img = (f: string) => `/images/set/${f}.webp`;
@@ -54,8 +55,9 @@ const screens = [
     results: 'A clickable <strong>3-stage tutorial</strong> in Figma. Each of its <strong>5 beginner screens</strong> was scored on all three cognitive loads before it was built.',
   }}
 >
-  <section class="chapter">
-    <h2>SET overloads new players</h2>
+  <Phase n={1} title="Discover" sub="Why new players give up on SET." />
+<section class="chapter split">
+    <h2>Initial research</h2>
     <p class="lead">Simple rules. Heavy on memory.</p>
     <p>Every card has four features: <strong>color, shape, number and shading</strong>. A SET is three cards where each feature is all the same or all different. Easy to say. Hard to hold in your head while scanning 12 cards.</p>
     <p>The original game made it harder:</p>
@@ -66,8 +68,8 @@ const screens = [
     ]} caption="The original game on smart-games.org." />
   </section>
 
-  <section class="chapter">
-    <h2>We found 4 pain points</h2>
+<section class="chapter split">
+    <h2>Pain points</h2>
     <p class="lead">What first-time players struggle with.</p>
     <ul class="pains band">
       <li>They can’t <strong>retain the rules</strong> and the four features</li>
@@ -75,11 +77,20 @@ const screens = [
       <li>They lean on <strong>trial and error</strong></li>
       <li>A full 12-card board <strong>overloads</strong> them</li>
     </ul>
+  </section>
+
+  <Phase n={2} title="Define" sub="The problem, the rules we designed by, and the flow." />
+  <section class="chapter split">
+    <h2>Problem and solution</h2>
+    <div class="ps band">
+      <div><b>The problem</b><p>First-time players can’t hold four features and the rules in their head while scanning 12 cards. When they guess wrong, the game doesn’t say why.</p></div>
+      <div><b>The solution</b><p>A beginner tutorial that teaches one feature at a time, keeps the rules on screen and explains every mistake.</p></div>
+    </div>
     <p class="hmw"><b>How might we</b> help first-time players learn SET’s rules and keep them?</p>
   </section>
 
-  <section class="chapter">
-    <h2>Three loads became our rules</h2>
+<section class="chapter split">
+    <h2>Design principles</h2>
     <p class="lead">Learning is building memory.</p>
     <p>I brought <strong>cognitive load theory</strong> from my human-centered design course into the project. Every screen had to answer to all three loads.</p>
     <ul class="band loads">
@@ -89,8 +100,19 @@ const screens = [
     </ul>
   </section>
 
-  <section class="chapter">
-    <h2>I sketched and scored 5 screens</h2>
+  <section class="chapter split">
+    <h2>User flow</h2>
+    <p class="lead">Three stages. Difficulty rises only when the last stage sticks.</p>
+    <ol class="band stages">
+      <li><b>Learn</b><span>What a SET is, with the four features on screen.</span></li>
+      <li><b>One feature at a time</b><span>Complete a card, name the pattern, recover with hints. Repeats for all four features.</span></li>
+      <li><b>Put it together</b><span>Build the whole card. Five in a row earns a Mastered badge and opens the full game.</span></li>
+    </ol>
+  </section>
+
+  <Phase n={3} title="Design" sub="Paper sketches, scored, then built in Figma." />
+<section class="chapter split">
+    <h2>Sketches to screens</h2>
     <p class="lead">Paper first, then Figma.</p>
     <p>I led the team through quick sketches. Each screen had to justify itself on all three loads before it moved to Figma. Switch between the <strong>sketch</strong> and the <strong>Figma</strong> version of each.</p>
     {screens.map((s) => (
@@ -109,8 +131,8 @@ const screens = [
     ))}
   </section>
 
-  <section class="chapter">
-    <h2>Figma sharpened 4 details</h2>
+<section class="chapter split">
+    <h2>Refining in Figma</h2>
     <p class="lead">Sketches set the logic. Figma set the details.</p>
     <ul class="decide">
       <li><b>Real game colors.</b> Red, green and blue became red, green and purple, to match the real deck.</li>
@@ -126,36 +148,47 @@ const screens = [
     ]} />
   </section>
 
-  <section class="chapter">
-    <h2>The tutorial ends in the real game</h2>
-    <p class="lead">Three stages, built to stick.</p>
-    <ol class="band stages">
-      <li><b>Learn</b><span>What a SET is, with the four features on screen.</span></li>
-      <li><b>One feature at a time</b><span>Complete a card, name the pattern, recover with hints. Repeats for all four features.</span></li>
-      <li><b>Put it together</b><span>Build the whole card. Five in a row earns a Mastered badge and opens the full game.</span></li>
-    </ol>
+  <Phase n={4} title="Deliver" sub="A clickable Figma prototype of the beginner flow." />
+  <section class="chapter split">
+    <h2>Feedback states</h2>
+    <p class="lead">Every answer gets a clear response.</p>
     <ShotTabs tabs={[
       { label: 'Right answer', src: img('fig-pattern-right'), alt: 'Great job banner in green, with Color outlined in green as the feature that differs across all three cards', caption: 'Green confirms success at a glance.' },
       { label: 'Wrong answer', src: img('fig-pattern-wrong'), alt: 'Not quite banner in red, with Number outlined in red and a hint asking players to compare the color on all three cards', caption: 'A hint prompts reasoning instead of handing over the answer.' },
       { label: 'Next stage', src: img('fig-next-stage'), alt: 'Great work, you identified all four features. Now it’s time to put all features together, with a Start Step 8 button', caption: 'A clear handoff before difficulty rises.' },
       { label: 'Progress', src: img('fig-correct-1of5'), alt: 'Bring every feature together screen with a correct card built and a message saying 1 of 5 complete', caption: 'Five in a row moves the rule into long-term memory.' },
     ]} />
+  </section>
+
+  <section class="chapter split">
+    <h2>High-fidelity prototype</h2>
+    <p class="lead">The tutorial ends in the real game.</p>
     <Callouts src={img('fig-mastered')} alt="Congrats, you mastered this skill: all five progress dots filled in green, a gold trophy with 5/5 Mastered, and a Continue button to play the game" notes={[
       { x: 76, y: 21, text: 'All <strong>five</strong> progress dots filled.' },
       { x: 76, y: 32.2, text: 'A <strong>5/5 Mastered</strong> badge rewards the skill.' },
       { x: 59.7, y: 96.7, text: '<strong>Continue</strong> leads straight into the real game.' },
     ]} />
     <p>My teammates designed the other half: a <strong>timed practice round</strong> for advanced players that reuses the beginner strategy, pick two cards and predict the third.</p>
+    <p><a href={proto} target="_blank" rel="noopener">Try the Figma prototype ↗</a></p>
+  </section>
+
+  <Phase n={5} title="Next steps" />
+  <section class="chapter split">
+    <h2>What comes next</h2>
+    <p class="lead">Test it with real beginners.</p>
+    <p>We didn’t run user tests. Would first-time players actually remember the rules a day later? That’s the next question.</p>
+    <ul class="decide">
+      <li><b>Usability test</b> the beginner flow with people who have never played SET.</li>
+      <li><b>Add more skills,</b> like spotting a board with no SET.</li>
+    </ul>
   </section>
 
   <section class="chapter">
-    <h2>Results and lessons</h2>
-    <p class="lead">A playable tutorial, and three lessons.</p>
-    <p>We delivered a <a href={proto} target="_blank" rel="noopener">clickable Figma prototype ↗</a> of the full beginner flow. We didn’t run user tests, so the next step is to test it with first-time players, along with more skills like spotting a board with no SET.</p>
-    <ul class="decide">
-      <li><b>Design with intention.</b> Every design choice needs a reason. Scoring screens on three loads made us explain why each element earned its place.</li>
-      <li><b>Theory works in practice.</b> I turned what I learned about cognitive load into real screens.</li>
-      <li><b>Leading a team.</b> Leading a group of 4 taught me how to keep a team moving through ideation and quick prototyping.</li>
+    <h2>What I learned</h2>
+    <ul class="learned3 band">
+      <li><b>Design with intention</b><span>Every choice needs a reason. Scoring screens on three loads made us explain why each element earned its place.</span></li>
+      <li><b>Theory works in practice</b><span>I turned what I learned about cognitive load in my human-centered design course into real screens.</span></li>
+      <li><b>Leading a team</b><span>Leading a group of 4 taught me how to keep a team moving through ideation and quick prototyping.</span></li>
     </ul>
   </section>
 </ProductLayout>
