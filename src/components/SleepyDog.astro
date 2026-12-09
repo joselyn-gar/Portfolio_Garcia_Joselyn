@@ -1,0 +1,77 @@
+---
+// A pup napping on the footer line. It breathes and dreams (z z z); hover wakes it up with a wag,
+// click for a woof. Matches the dog cursor's colors.
+---
+<button class="nap-dog" type="button" aria-label="Wake the sleeping pup" data-nap-dog>
+  <span class="nd-bubble" aria-hidden="true">woof!</span>
+  <span class="nd-z" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
+  <svg viewBox="0 0 140 62" width="150" height="66" aria-hidden="true">
+    <ellipse cx="74" cy="59" rx="54" ry="3" fill="rgba(0,0,0,.10)" />
+    <path class="nd-tail" d="M112 46q16-4 20-18" stroke="#8a5a3c" stroke-width="6" fill="none" stroke-linecap="round" />
+    <g class="nd-body">
+      <ellipse cx="104" cy="52" rx="12" ry="6" fill="#dcb68c" />
+      <ellipse cx="82" cy="45" rx="33" ry="13" fill="#e9c9a3" />
+      <ellipse cx="94" cy="39" rx="10" ry="6" fill="#dcb68c" />
+    </g>
+    <ellipse cx="34" cy="56" rx="10" ry="4" fill="#f7e6d2" />
+    <ellipse cx="51" cy="57" rx="10" ry="4" fill="#f7e6d2" />
+    <g class="nd-head">
+      <path d="M27 24c-9 0-13 11-10 21 2 6 8 4 9-1z" fill="#8a5a3c" />
+      <circle cx="40" cy="38" r="17" fill="#e9c9a3" />
+      <path d="M53 25c8 2 10 13 6 21-2 4-8 3-8-3z" fill="#8a5a3c" />
+      <ellipse cx="35" cy="45" rx="10" ry="7" fill="#f7e6d2" />
+      <ellipse cx="29" cy="42" rx="3.4" ry="2.5" fill="#2a1f1a" />
+      <path class="nd-shut" d="M33 35q2.6 2 5.2 0M43 35q2.6 2 5.2 0" stroke="#2a1f1a" stroke-width="1.7" fill="none" stroke-linecap="round" />
+      <g class="nd-open">
+        <circle cx="35.6" cy="35" r="2.4" fill="#2a1f1a" /><circle cx="45.6" cy="35" r="2.4" fill="#2a1f1a" />
+        <circle cx="36.4" cy="34.2" r=".8" fill="#fff" /><circle cx="46.4" cy="34.2" r=".8" fill="#fff" />
+      </g>
+      <path d="M31 48q3 2 6 0" stroke="#2a1f1a" stroke-width="1.4" fill="none" stroke-linecap="round" />
+      <circle cx="49" cy="42" r="2.4" fill="#f2a7a0" opacity=".55" />
+    </g>
+  </svg>
+</button>
+
+<style>
+  .nap-dog { position: absolute; left: 0; bottom: 100%; margin-bottom: -4px; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; }
+  .nap-dog svg { display: block; overflow: visible; }
+  .nap-dog:focus-visible { outline: 2px solid var(--sunset-a); outline-offset: 4px; border-radius: 12px; }
+  .nd-body { transform-box: fill-box; transform-origin: 50% 100%; animation: nd-breathe 3.2s ease-in-out infinite; }
+  @keyframes nd-breathe { 50% { transform: scaleY(1.06); } }
+  .nd-head { transform-box: view-box; transform-origin: 40px 56px; transition: transform 0.35s var(--ease); }
+  .nd-tail { transform-box: view-box; transform-origin: 112px 46px; }
+  .nd-open { opacity: 0; transition: opacity 0.2s; }
+  .nd-shut { transition: opacity 0.2s; }
+  .nd-z { position: absolute; left: 42px; top: 4px; font: 700 12px/1 system-ui, sans-serif; color: var(--sunset-a); pointer-events: none; }
+  .nd-z i { position: absolute; font-style: normal; opacity: 0; animation: nd-z 3s ease-in infinite; }
+  .nd-z i:nth-child(2) { animation-delay: 1s; font-size: 14px; }
+  .nd-z i:nth-child(3) { animation-delay: 2s; font-size: 16px; }
+  @keyframes nd-z { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-16px, -24px); } }
+  .nd-bubble { position: absolute; left: 60px; top: -22px; padding: 4px 9px; border-radius: 12px 12px 12px 3px; background: var(--white); color: var(--ink); font: 700 12px/1.2 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14); opacity: 0; transform: translateY(6px) scale(0.6); transform-origin: 0 100%; transition: opacity 0.2s, transform 0.25s var(--ease); pointer-events: none; }
+
+  /* awake: head lifts, eyes open, tail wags, the z's stop */
+  .nap-dog:hover .nd-head, .nap-dog:focus-visible .nd-head, .nap-dog.woof .nd-head { transform: translateY(-5px) rotate(-6deg); }
+  .nap-dog:hover .nd-open, .nap-dog:focus-visible .nd-open, .nap-dog.woof .nd-open { opacity: 1; }
+  .nap-dog:hover .nd-shut, .nap-dog:focus-visible .nd-shut, .nap-dog.woof .nd-shut { opacity: 0; }
+  .nap-dog:hover .nd-tail, .nap-dog:focus-visible .nd-tail, .nap-dog.woof .nd-tail { animation: nd-wag 0.28s ease-in-out infinite alternate; }
+  .nap-dog:hover .nd-z, .nap-dog:focus-visible .nd-z, .nap-dog.woof .nd-z { display: none; }
+  @keyframes nd-wag { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }
+  .nap-dog.woof .nd-bubble { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nd-body, .nd-z i { animation: none; }
+    .nd-z { display: none; }
+    .nap-dog:hover .nd-tail, .nap-dog.woof .nd-tail { animation: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-nap-dog]').forEach((d) => {
+    let t = 0;
+    d.addEventListener('click', () => {
+      d.classList.add('woof');
+      clearTimeout(t);
+      t = window.setTimeout(() => d.classList.remove('woof'), 1400);
+    });
+  });
+</script>
