@@ -1,35 +1,30 @@
 ---
 // A pup napping on the footer line. It breathes and dreams (z z z); hover wakes it up with a wag,
 // click for a woof. Hover Email, LinkedIn or Resume and it gets up and trots over, excited,
-// then wanders back to its spot and lies down again. Matches the dog cursor's colors.
+// then wanders back to its spot and lies down again. The run uses a 10-frame sprite (public/images/dog/run.webp).
 ---
 <button class="nap-dog" type="button" aria-label="Wake the sleeping pup" data-nap-dog>
   <span class="nd-bubble" aria-hidden="true">woof!</span>
+  <span class="nd-run" aria-hidden="true"></span>
   <span class="nd-z" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
   <svg viewBox="0 0 140 62" width="150" height="66" aria-hidden="true">
     <ellipse cx="74" cy="59" rx="54" ry="3" fill="rgba(0,0,0,.10)" />
-    <g class="nd-legs">
-      <rect class="lg a" x="36" y="46" width="7" height="14" rx="3.5" fill="#dcb68c" />
-      <rect class="lg b" x="50" y="46" width="7" height="14" rx="3.5" fill="#e9c9a3" />
-      <rect class="lg b" x="94" y="46" width="7" height="14" rx="3.5" fill="#dcb68c" />
-      <rect class="lg a" x="107" y="46" width="7" height="14" rx="3.5" fill="#e9c9a3" />
-    </g>
     <g class="nd-up">
-      <path class="nd-tail" d="M112 46q16-4 20-18" stroke="#8a5a3c" stroke-width="6" fill="none" stroke-linecap="round" />
+      <path class="nd-tail" d="M112 46q16-4 20-18" stroke="#a1633c" stroke-width="6" fill="none" stroke-linecap="round" />
       <g class="nd-body">
-        <ellipse class="nd-hip" cx="104" cy="52" rx="12" ry="6" fill="#dcb68c" />
-        <ellipse cx="82" cy="45" rx="33" ry="13" fill="#e9c9a3" />
-        <ellipse cx="94" cy="39" rx="10" ry="6" fill="#dcb68c" />
+        <ellipse class="nd-hip" cx="104" cy="52" rx="12" ry="6" fill="#dba069" />
+        <ellipse cx="82" cy="45" rx="33" ry="13" fill="#efbd85" />
+        <ellipse cx="94" cy="39" rx="10" ry="6" fill="#dba069" />
       </g>
       <g class="nd-paws">
-        <ellipse cx="34" cy="56" rx="10" ry="4" fill="#f7e6d2" />
-        <ellipse cx="51" cy="57" rx="10" ry="4" fill="#f7e6d2" />
+        <ellipse cx="34" cy="56" rx="10" ry="4" fill="#f6dcb4" />
+        <ellipse cx="51" cy="57" rx="10" ry="4" fill="#f6dcb4" />
       </g>
       <g class="nd-head">
-        <path d="M27 24c-9 0-13 11-10 21 2 6 8 4 9-1z" fill="#8a5a3c" />
-        <circle cx="40" cy="38" r="17" fill="#e9c9a3" />
-        <path d="M53 25c8 2 10 13 6 21-2 4-8 3-8-3z" fill="#8a5a3c" />
-        <ellipse cx="35" cy="45" rx="10" ry="7" fill="#f7e6d2" />
+        <path d="M27 24c-9 0-13 11-10 21 2 6 8 4 9-1z" fill="#a1633c" />
+        <circle cx="40" cy="38" r="17" fill="#efbd85" />
+        <path d="M53 25c8 2 10 13 6 21-2 4-8 3-8-3z" fill="#a1633c" />
+        <ellipse cx="35" cy="45" rx="10" ry="7" fill="#f6dcb4" />
         <ellipse cx="29" cy="42" rx="3.4" ry="2.5" fill="#2a1f1a" />
         <path class="nd-shut" d="M33 35q2.6 2 5.2 0M43 35q2.6 2 5.2 0" stroke="#2a1f1a" stroke-width="1.7" fill="none" stroke-linecap="round" />
         <g class="nd-open">
@@ -46,16 +41,13 @@
 
 <style>
   .nap-dog { position: absolute; left: 0; bottom: 100%; margin-bottom: -4px; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; transform: translateX(var(--x, 0px)); transition: transform var(--dur, 0.6s) linear; }
-  .nap-dog svg { display: block; overflow: visible; transition: transform 0.25s var(--ease); }
-  .nap-dog.right svg { transform: scaleX(-1); }
+  .nap-dog svg { display: block; overflow: visible; transition: opacity 0.15s; }
   .nap-dog:focus-visible { outline: 2px solid var(--sunset-a); outline-offset: 4px; border-radius: 12px; }
   .nd-body { transform-box: fill-box; transform-origin: 50% 100%; animation: nd-breathe 3.2s ease-in-out infinite; }
   @keyframes nd-breathe { 50% { transform: scaleY(1.06); } }
   .nd-head { transform-box: view-box; transform-origin: 40px 56px; transition: transform 0.35s var(--ease); }
   .nd-tail { transform-box: view-box; transform-origin: 112px 46px; }
   .nd-up { transition: transform 0.3s var(--ease); }
-  .nd-legs { opacity: 0; transition: opacity 0.2s; }
-  .lg { transform-box: fill-box; transform-origin: 50% 0; }
   .nd-paws, .nd-hip { transition: opacity 0.2s; }
   .nd-open, .nd-tongue { opacity: 0; transition: opacity 0.2s; }
   .nd-shut { transition: opacity 0.2s; }
@@ -75,29 +67,22 @@
   @keyframes nd-wag { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }
   .nap-dog.woof .nd-bubble, .nap-dog.excited .nd-bubble { opacity: 1; transform: none; }
 
-  /* standing up to walk: body lifts onto four legs that step in turn */
-  .nap-dog:is(.walk, .excited) .nd-up { transform: translateY(-7px); }
-  .nap-dog:is(.walk, .excited) .nd-legs { opacity: 1; }
-  .nap-dog:is(.walk, .excited) :is(.nd-paws, .nd-hip) { opacity: 0; }
-  .nap-dog:is(.walk, .excited) .nd-body { animation: none; }
-  .nap-dog.walk .lg.a { animation: nd-step 0.26s ease-in-out infinite alternate; }
-  .nap-dog.walk .lg.b { animation: nd-step 0.26s ease-in-out infinite alternate-reverse; }
-  .nap-dog.walk svg { animation: nd-trot 0.26s ease-in-out infinite alternate; }
-  .nap-dog.right.walk svg { animation-name: nd-trot-r; }
-  @keyframes nd-step { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
-  @keyframes nd-trot { to { transform: translateY(-3px); } }
-  @keyframes nd-trot-r { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateY(-3px); } }
-  /* arrived: little excited hops, tongue out */
-  .nap-dog.excited .nd-tongue { opacity: 1; }
-  .nap-dog.excited .nd-smile { opacity: 0; }
-  .nap-dog.excited svg { animation: nd-hop 0.5s var(--ease) infinite; }
-  .nap-dog.right.excited svg { animation-name: nd-hop-r; }
-  @keyframes nd-hop { 40% { transform: translateY(-9px); } }
-  @keyframes nd-hop-r { 0%, 100% { transform: scaleX(-1); } 40% { transform: scaleX(-1) translateY(-9px); } }
+  /* walking: the napping drawing hides and a 10-frame running sprite takes over */
+  .nd-run { position: absolute; left: 14px; bottom: 2px; width: 84px; height: 70px; background: url('/images/dog/run.webp') 0 0 / 840px 70px no-repeat; opacity: 0; pointer-events: none; }
+  .nap-dog.right .nd-run { transform: scaleX(-1); }
+  .nap-dog:is(.walk, .excited) svg { opacity: 0; }
+  .nap-dog:is(.walk, .excited) .nd-run { opacity: 1; }
+  .nap-dog.walk .nd-run { animation: nd-run 0.6s steps(10) infinite; }
+  /* arrived: prances in place with little hops */
+  .nap-dog.excited .nd-run { animation: nd-run 1s steps(10) infinite, nd-hop 0.5s var(--ease) infinite; }
+  .nap-dog.right.excited .nd-run { animation: nd-run 1s steps(10) infinite, nd-hop-r 0.5s var(--ease) infinite; }
+  @keyframes nd-run { to { background-position: -840px 0; } }
+  @keyframes nd-hop { 40% { transform: translateY(-8px); } }
+  @keyframes nd-hop-r { 0%, 100% { transform: scaleX(-1); } 40% { transform: scaleX(-1) translateY(-8px); } }
 
   @media (prefers-reduced-motion: reduce) {
     .nap-dog { transition: none; }
-    .nd-body, .nd-z i, .lg, .nap-dog svg { animation: none !important; }
+    .nd-body, .nd-z i, .nd-run { animation: none !important; }
     .nd-z { display: none; }
     .nap-dog .nd-tail { animation: none !important; }
   }
