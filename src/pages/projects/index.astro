@@ -1,65 +1,129 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects, categories, featuredSlugs } from '../../data/projects';
+import { projects } from '../../data/projects';
 
-// Large rows: text on the left, cover on the right. Featured first, then the rest by category.
-const featured = featuredSlugs.map((s) => projects.find((p) => p.slug === s)!).filter(Boolean);
-const rest = projects.filter((p) => !featuredSlugs.includes(p.slug));
-const groups = [
-  { c: 'Featured', list: featured },
-  ...categories.map((c) => ({ c, list: rest.filter((p) => p.category === c) })).filter((g) => g.list.length),
-];
+// Projects grouped by area, each with a one-line explainer. Every card shows a short hook and my role.
+// Hover: a sunset spotlight follows the cursor, the edge glows and the title fills with the gradient.
+const hooks: Record<string, [string, string]> = {
+  'set-redesign': ['SET! Redesign', 'A tutorial that teaches SET one feature at a time.'],
+  'nursery-redesign': ['Nursery School Redesign', 'Helping parents find answers on the first try.'],
+  'permissions-redesign': ['Admin Permissions Redesign', 'A permissions dialog for careful admins.'],
+  releaf: ['ReLeaf Candles', 'The candle jar that becomes a planter.'],
+  lyft: ['Lyft Explore', 'Turning bike rides into city adventures.'],
+  lush: ['LUSH Packaging', 'Why a $45 spray looks like a cleaner.'],
+  'skate-for-girls': ['SKATE for Girls', 'Making giving easy to find.'],
+  'circular-stl': ['#AroundSTL', 'Helping St. Louis see unused stuff as value.'],
+  social: ['Social Media', 'Four years of reels, recaps and posts.'],
+  design: ['Design', 'Posters, a banner and a print.'],
+};
+const areas = [
+  { name: 'Human-Computer Interaction', id: 'human-computer-interaction', about: 'Research, user testing and interface redesigns.', slugs: ['set-redesign', 'nursery-redesign', 'permissions-redesign'] },
+  { name: 'Marketing & startups', id: 'marketing', about: 'A startup I founded, a case competition and consumer research.', slugs: ['releaf', 'lyft', 'lush'] },
+  { name: 'Client work', id: 'client-work', about: 'Real clients, real deliverables.', slugs: ['skate-for-girls', 'circular-stl'] },
+  { name: 'Creative content', id: 'creative-content', about: 'Social media and graphic design.', slugs: ['social', 'design'] },
+].map((a) => ({ ...a, list: a.slugs.map((s) => projects.find((p) => p.slug === s)!).filter(Boolean) }));
+const total = areas.reduce((n, a) => n + a.list.length, 0);
 ---
-<Base title="Projects" active="projects" description="Projects by Joselyn Garcia: startup work, client work, human-computer interaction, case competitions and creative content.">
-  <section class="wrap page-head">
-    <p class="eyebrow">Projects</p>
-    <h1>All projects.</h1>
-    <p class="lede">Startup work, client work, human-computer interaction, marketing, competitions and creative content. Looking for vibe-coded apps? They live in the <a href="/playground">Playground</a>.</p>
-    <nav class="jump" aria-label="Jump to a section">
-      {groups.map((g) => <a href={`#${g.c.toLowerCase().replace(/\s+/g, '-')}`}>{g.c}</a>)}
-    </nav>
+<Base title="Projects" active="projects" description="Projects by Joselyn Garcia across human-computer interaction, marketing and startups, client work and creative content.">
+  <section class="wrap head">
+    <h1>Projects</h1>
+    <p class="lede"><strong>{total} projects across {areas.length} areas.</strong> Each one is a case study: the problem, what I did and what happened. Pick one to read it.</p>
+    <div class="chips" role="group" aria-label="Filter projects by area">
+      <button type="button" data-f="all" aria-pressed="true">All <i>{total}</i></button>
+      {areas.map((a) => <button type="button" data-f={a.id} aria-pressed="false">{a.name} <i>{a.list.length}</i></button>)}
+    </div>
+    <p class="aside">Looking for vibe-coded apps? They live in the <a href="/playground">Playground</a>.</p>
   </section>
 
-  {groups.map((g) => (
-    <section class="wrap group" id={g.c.toLowerCase().replace(/\s+/g, '-')} aria-label={g.c}>
-      <h2 class="sec-h">{g.c}</h2>
-      {g.list.map((p) => (
-        <article class="row">
-          <div class="txt">
-            <span class="tags">{p.category} · {p.sub}</span>
-            <h3><a href={p.href}>{p.title}</a></h3>
-            <p class="sum" set:html={p.summary}></p>
-            <a class="btn" href={p.href} aria-hidden="true" tabindex="-1">Read the case study →</a>
-          </div>
-          <a class="pic" href={p.href} tabindex="-1" aria-hidden="true"><img src={p.cover} alt="" loading="lazy" /></a>
-        </article>
-      ))}
+  {areas.map((a) => (
+    <section class="wrap area" id={a.id} data-area={a.id} aria-labelledby={`${a.id}-h`}>
+      <div class="area-side">
+        <h2 id={`${a.id}-h`}>{a.name}</h2>
+        <p>{a.about}</p>
+        <span class="count">{a.list.length} projects</span>
+      </div>
+      <div class="cards">
+        {a.list.map((p) => (
+          <a class="card" href={p.href}>
+            <span class="cv"><img src={p.cover} alt="" loading="lazy" /></span>
+            <b>{hooks[p.slug]?.[0] ?? p.title}</b>
+            <span class="hook">{hooks[p.slug]?.[1]}</span>
+            <span class="role"><span>My role</span><em>{p.role}</em></span>
+          </a>
+        ))}
+      </div>
     </section>
   ))}
 </Base>
 
 <style>
-  .page-head { padding: 130px 0 10px; }
-  .page-head h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -0.045em; }
-  .lede a { color: var(--ink); text-underline-offset: 3px; }
-  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-  .jump a { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
-  .jump a:hover { border-color: var(--ink); color: var(--ink); }
-  .group { padding-top: 56px; scroll-margin-top: 90px; }
-  .sec-h { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-  .row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; padding: 40px 0; border-bottom: 1px solid var(--line); }
-  .tags { display: block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-  .row h3 { margin: 8px 0 12px; font-size: clamp(1.6rem, 2.6vw, 2.1rem); letter-spacing: -0.03em; line-height: 1.12; }
-  .row h3 a { color: var(--ink); text-decoration: none; }
-  .row h3 a::after { content: ''; position: absolute; inset: 0; }
-  .row { position: relative; }
-  .sum { margin: 0 0 22px; color: var(--ink-2); font-size: 1.05rem; line-height: 1.55; max-width: 520px; }
-  .pic { display: block; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; background: var(--paper-2); }
-  .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
-  .row:hover .pic img { transform: scale(1.03); }
-  .row:hover h3 a { text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 860px) {
-    .row { grid-template-columns: 1fr; gap: 20px; padding: 32px 0; }
-    .pic { order: -1; }
+  .head { padding: 130px 0 18px; }
+  .head h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); letter-spacing: -0.045em; margin: 0 0 14px; }
+  .lede { max-width: 700px; margin: 0 0 28px; font-size: clamp(1.08rem, 1.6vw, 1.25rem); line-height: 1.5; color: var(--ink-2); }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { padding: 9px 16px; border: 0; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); font: 600 0.92rem var(--sans); cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .chips button:hover { color: var(--ink); }
+  .chips button[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); }
+  .chips i { margin-left: 4px; font-style: normal; font-weight: 500; opacity: 0.6; }
+  .aside { margin: 18px 0 0; font-size: 0.95rem; color: var(--ink-3); }
+  .aside a { color: var(--ink-2); text-underline-offset: 3px; }
+
+  .area { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+  .area:first-of-type { margin-top: 26px; }
+  .area[hidden] { display: none; }
+  .area-side h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.2vw, 1.75rem); letter-spacing: -0.03em; line-height: 1.12; }
+  .area-side p { margin: 0; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+  .count { display: block; margin-top: 12px; font-size: 0.88rem; color: var(--ink-3); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+  /* card + hover: sunset spotlight follows the cursor (--mx/--my set by script), the edge glows, the title fills */
+  .card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 12px 12px 18px; border-radius: 22px; color: var(--ink); text-decoration: none; transition: transform 0.3s var(--ease); --mx: 50%; --my: 50%; }
+  .card::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transition: opacity 0.35s var(--ease);
+    background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--sunset-a) 22%, transparent), color-mix(in srgb, var(--sunset-b) 12%, transparent) 40%, transparent 70%), var(--paper-2); }
+  .card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; opacity: 0; transition: opacity 0.35s var(--ease); pointer-events: none;
+    background: radial-gradient(260px circle at var(--mx) var(--my), var(--sunset-a), var(--sunset-b) 45%, transparent 75%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .card:hover, .card:focus-visible { transform: translateY(-3px); }
+  .card:hover::before, .card:hover::after, .card:focus-visible::before, .card:focus-visible::after { opacity: 1; }
+  .card:hover b, .card:focus-visible b { background: linear-gradient(90deg, var(--sunset-a), var(--sunset-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cv { display: block; aspect-ratio: 16 / 11; border-radius: 14px; overflow: hidden; background: var(--paper-2); }
+  .cv img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .card:hover .cv img { transform: scale(1.04); }
+  .card b { display: block; margin: 14px 4px 4px; font-size: 1.12rem; letter-spacing: -0.02em; line-height: 1.25; }
+  .hook { display: block; min-height: 2.9em; margin: 0 4px 14px; color: var(--ink-2); font-size: 0.96rem; line-height: 1.45; }
+  .role { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; margin: 0 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .role > span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .role em { font-style: normal; font-size: 0.88rem; line-height: 1.45; color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .card:hover, .card:focus-visible { transform: none; } .card:hover .cv img { transform: none; } }
+
+  @media (max-width: 1000px) {
+    .area { grid-template-columns: 1fr; gap: 20px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 </style>
+
+<script>
+  // spotlight follows the pointer
+  document.querySelectorAll<HTMLElement>('.card').forEach((c) => {
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+  // filter chips: show one area or all; a #hash link opens that area's filter
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-f]')];
+  const areas = [...document.querySelectorAll<HTMLElement>('[data-area]')];
+  const show = (f: string) => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
+    areas.forEach((a) => (a.hidden = f !== 'all' && a.dataset.area !== f));
+  };
+  chips.forEach((c) => c.addEventListener('click', () => {
+    show(c.dataset.f!);
+    history.replaceState(null, '', c.dataset.f === 'all' ? location.pathname : `#${c.dataset.f}`);
+  }));
+  const h = location.hash.slice(1);
+  if (areas.some((a) => a.dataset.area === h)) show(h);
+</script>
